@@ -35,6 +35,10 @@ class ComponentTransport(httpx.AsyncBaseTransport):
                 },
                 request=request,
             )
+        if request.url.path.startswith("/_internal/v1/writing/completions/"):
+            from fpl_thought.http_stream import stream_component
+
+            return await stream_component(component, request)
         return await httpx.ASGITransport(app=component).handle_async_request(request)
 
 

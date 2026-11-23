@@ -189,7 +189,11 @@ def create_models(root, access, pool):
                     yield writing_event("complete")
             except asyncio.CancelledError:
                 if "task" in locals():
-                    await pool.call(current, "task.cancel", {"id": task["id"]})
+                    import anyio
+
+                    with anyio.CancelScope(shield=True):
+                        with anyio.move_on_after(4):
+                            await pool.call(current, "task.cancel", {"id": task["id"]})
                 raise
 
         return StreamingResponse(events(), media_type="text/event-stream")
