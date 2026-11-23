@@ -1,0 +1,5354 @@
+[
+  {
+    "operation_id": "attachments_v1_thought_workshop_attachments_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/attachments",
+    "operation": {
+      "operationId": "attachments_v1_thought_workshop_attachments_post",
+      "parameters": [
+        {
+          "description": "独立 Thought 服务用于上传重试；恢复网站暂不去重。",
+          "in": "header",
+          "name": "Idempotency-Key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "独立 Thought 服务用于上传重试；恢复网站暂不去重。",
+            "title": "Idempotency-Key"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_attachments_v1_thought_workshop_attachments_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtAttachmentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Attachments",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "backup_v1_thought_workshop_backup_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/backup",
+    "operation": {
+      "operationId": "backup_v1_thought_workshop_backup_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "knowledge_base_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge Base Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Backup",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "favorites_v1_thought_workshop_community_favorites_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/favorites",
+    "operation": {
+      "operationId": "favorites_v1_thought_workshop_community_favorites_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoritesOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "Favorites",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "favorite_v1_thought_workshop_community_favorites__namespace___resource_id__put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/community/favorites/{namespace}/{resource_id}",
+    "operation": {
+      "operationId": "favorite_v1_thought_workshop_community_favorites__namespace___resource_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "namespace",
+          "required": true,
+          "schema": {
+            "title": "Namespace",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "resource_id",
+          "required": true,
+          "schema": {
+            "title": "Resource Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/FavoriteInput"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoritesOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Favorite",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "config_v1_thought_workshop_community_libraries__library_id__publication_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/libraries/{library_id}/publication",
+    "operation": {
+      "operationId": "config_v1_thought_workshop_community_libraries__library_id__publication_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "library_id",
+          "required": true,
+          "schema": {
+            "title": "Library Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicationConfig"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Config",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "publish_v1_thought_workshop_community_libraries__library_id__publication_put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/community/libraries/{library_id}/publication",
+    "operation": {
+      "operationId": "publish_v1_thought_workshop_community_libraries__library_id__publication_put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "library_id",
+          "required": true,
+          "schema": {
+            "title": "Library Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PublishInput"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicationConfig"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Publish",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "import_official_v1_thought_workshop_community_official_import_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/community/official-import",
+    "operation": {
+      "operationId": "import_official_v1_thought_workshop_community_official_import_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SeedImportInput"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtImportOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Import Official",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "import_preview_v1_thought_workshop_community_official_import_preview_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/official-import/preview",
+    "operation": {
+      "operationId": "import_preview_v1_thought_workshop_community_official_import_preview_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeedPreview"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "Import Preview",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "import_receipt_v1_thought_workshop_community_official_import__request_id__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/official-import/{request_id}",
+    "operation": {
+      "operationId": "import_receipt_v1_thought_workshop_community_official_import__request_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "request_id",
+          "required": true,
+          "schema": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtImportOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Import Receipt",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "legacy_link_v1_thought_workshop_community_official_links__library_key__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/official-links/{library_key}",
+    "operation": {
+      "operationId": "legacy_link_v1_thought_workshop_community_official_links__library_key__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "library_key",
+          "required": true,
+          "schema": {
+            "title": "Library Key",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "document_key",
+          "required": false,
+          "schema": {
+            "default": "",
+            "title": "Document Key",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/LegacyTarget"
+                },
+                "title": "Response Legacy Link V1 Thought Workshop Community Official Links  Library Key  Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Legacy Link",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "listing_v1_thought_workshop_community_publications_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications",
+    "operation": {
+      "operationId": "listing_v1_thought_workshop_community_publications_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 240,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "official",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official"
+          }
+        },
+        {
+          "in": "query",
+          "name": "mine",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Mine",
+            "type": "boolean"
+          }
+        },
+        {
+          "in": "query",
+          "name": "favorites",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Favorites",
+            "type": "boolean"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 24,
+            "maximum": 48,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/PublicationOut"
+                },
+                "title": "Response Listing V1 Thought Workshop Community Publications Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Listing",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "directory_v1_thought_workshop_community_publications__publication_id__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}",
+    "operation": {
+      "operationId": "directory_v1_thought_workshop_community_publications__publication_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityDirectory"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Directory",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "asset_v1_thought_workshop_community_publications__publication_id__assets__asset_id__content_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/assets/{asset_id}/content",
+    "operation": {
+      "operationId": "asset_v1_thought_workshop_community_publications__publication_id__assets__asset_id__content_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "asset_id",
+          "required": true,
+          "schema": {
+            "title": "Asset Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "note_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Id"
+          }
+        },
+        {
+          "in": "query",
+          "name": "size",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  128,
+                  320,
+                  640,
+                  1280
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Asset",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "cover_v1_thought_workshop_community_publications__publication_id__cover_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/cover",
+    "operation": {
+      "operationId": "cover_v1_thought_workshop_community_publications__publication_id__cover_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "size",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  128,
+                  320,
+                  640,
+                  1280
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Cover",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "export_v1_thought_workshop_community_publications__publication_id__export_snapshot_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/export-snapshot",
+    "operation": {
+      "operationId": "export_v1_thought_workshop_community_publications__publication_id__export_snapshot_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunitySnapshot"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Export",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "management_v1_thought_workshop_community_publications__publication_id__management_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/management",
+    "operation": {
+      "operationId": "management_v1_thought_workshop_community_publications__publication_id__management_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityManagement"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Management",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "manage_v1_thought_workshop_community_publications__publication_id__management_put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/management",
+    "operation": {
+      "operationId": "manage_v1_thought_workshop_community_publications__publication_id__management_put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PublishInput"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicationConfig"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Manage",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "note_v1_thought_workshop_community_publications__publication_id__notes__note_id__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}",
+    "operation": {
+      "operationId": "note_v1_thought_workshop_community_publications__publication_id__notes__note_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityNote"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Note",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "save_v1_thought_workshop_community_publications__publication_id__notes__note_id__put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}",
+    "operation": {
+      "operationId": "save_v1_thought_workshop_community_publications__publication_id__notes__note_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CommunityNotePut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityNote"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Save",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "backlinks_v1_thought_workshop_community_publications__publication_id__notes__note_id__backlinks_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}/backlinks",
+    "operation": {
+      "operationId": "backlinks_v1_thought_workshop_community_publications__publication_id__notes__note_id__backlinks_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/CommunityArticle"
+                },
+                "title": "Response Backlinks V1 Thought Workshop Community Publications  Publication Id  Notes  Note Id  Backlinks Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Backlinks",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "structure_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}/multitable",
+    "operation": {
+      "operationId": "structure_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "parent_note_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Note Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Structure"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Structure",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "conversion_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_conversion_preview_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}/multitable/conversion-preview",
+    "operation": {
+      "operationId": "conversion_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_conversion_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "parent_note_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Note Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ConversionIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversionOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Conversion",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "operations_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_operations_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}/multitable/operations",
+    "operation": {
+      "operationId": "operations_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_operations_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "parent_note_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Note Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Operations",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "records_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_tables__table_id__query_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}/multitable/tables/{table_id}/query",
+    "operation": {
+      "operationId": "records_v1_thought_workshop_community_publications__publication_id__notes__note_id__multitable_tables__table_id__query_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "table_id",
+          "required": true,
+          "schema": {
+            "title": "Table Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "parent_note_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Note Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/QueryIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordPage"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Records",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "upload_v1_thought_workshop_community_publications__publication_id__notes__note_id__uploads_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/notes/{note_id}/uploads",
+    "operation": {
+      "operationId": "upload_v1_thought_workshop_community_publications__publication_id__notes__note_id__uploads_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_upload_v1_thought_workshop_community_publications__publication_id__notes__note_id__uploads_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtAttachmentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Upload",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "settings_v1_thought_workshop_community_publications__publication_id__permissions_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/permissions",
+    "operation": {
+      "operationId": "settings_v1_thought_workshop_community_publications__publication_id__permissions_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2000,
+            "minItems": 1,
+            "title": "Note Id",
+            "type": "array"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ArticleConfig"
+                },
+                "title": "Response Settings V1 Thought Workshop Community Publications  Publication Id  Permissions Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Settings",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "permissions_v1_thought_workshop_community_publications__publication_id__permissions_put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/permissions",
+    "operation": {
+      "operationId": "permissions_v1_thought_workshop_community_publications__publication_id__permissions_put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PermissionInput"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ArticleConfig"
+                },
+                "title": "Response Permissions V1 Thought Workshop Community Publications  Publication Id  Permissions Put",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Permissions",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "references_v1_thought_workshop_community_publications__publication_id__references_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/community/publications/{publication_id}/references",
+    "operation": {
+      "operationId": "references_v1_thought_workshop_community_publications__publication_id__references_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "publication_id",
+          "required": true,
+          "schema": {
+            "title": "Publication Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResolveReferences"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/CommunityReferenceTarget"
+                },
+                "title": "Response References V1 Thought Workshop Community Publications  Publication Id  References Post",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "References",
+      "tags": [
+        "knowledge-community"
+      ]
+    }
+  },
+  {
+    "operation_id": "upload_image_v1_thought_workshop_images_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/images",
+    "operation": {
+      "operationId": "upload_image_v1_thought_workshop_images_post",
+      "parameters": [
+        {
+          "description": "独立 Thought 服务用于上传重试；恢复网站暂不去重。",
+          "in": "header",
+          "name": "Idempotency-Key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "独立 Thought 服务用于上传重试；恢复网站暂不去重。",
+            "title": "Idempotency-Key"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_upload_image_v1_thought_workshop_images_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtImageOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Upload Image",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "imports_v1_thought_workshop_imports_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/imports",
+    "operation": {
+      "operationId": "imports_v1_thought_workshop_imports_post",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "knowledge_base_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge Base Id"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Revision"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_imports_v1_thought_workshop_imports_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtImportOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Imports",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "knowledge_bases_v1_thought_workshop_knowledge_bases_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/knowledge-bases",
+    "operation": {
+      "operationId": "knowledge_bases_v1_thought_workshop_knowledge_bases_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 240,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "trash",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Trash",
+            "type": "boolean"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/KnowledgeBaseOut"
+                },
+                "title": "Response Knowledge Bases V1 Thought Workshop Knowledge Bases Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Knowledge Bases",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_knowledge_base_v1_thought_workshop_knowledge_bases_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/knowledge-bases",
+    "operation": {
+      "operationId": "create_knowledge_base_v1_thought_workshop_knowledge_bases_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/KnowledgeBaseIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeBaseOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Knowledge Base",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "trash_knowledge_base_v1_thought_workshop_knowledge_bases__project_id__delete",
+    "method": "DELETE",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}",
+    "operation": {
+      "operationId": "trash_knowledge_base_v1_thought_workshop_knowledge_bases__project_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeBaseOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Trash Knowledge Base",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "knowledge_base_v1_thought_workshop_knowledge_bases__project_id__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}",
+    "operation": {
+      "operationId": "knowledge_base_v1_thought_workshop_knowledge_bases__project_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeBaseOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Knowledge Base",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "update_knowledge_base_v1_thought_workshop_knowledge_bases__project_id__put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}",
+    "operation": {
+      "operationId": "update_knowledge_base_v1_thought_workshop_knowledge_bases__project_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/KnowledgeBasePut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeBaseOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Update Knowledge Base",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "directory_v1_thought_workshop_knowledge_bases__project_id__directory_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}/directory",
+    "operation": {
+      "operationId": "directory_v1_thought_workshop_knowledge_bases__project_id__directory_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtDirectoryOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Directory",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_document_v1_thought_workshop_knowledge_bases__project_id__documents_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}/documents",
+    "operation": {
+      "operationId": "create_document_v1_thought_workshop_knowledge_bases__project_id__documents_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/KnowledgeNoteCreate"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Document",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "library_export_snapshot_v1_thought_workshop_knowledge_bases__project_id__export_snapshot_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}/export-snapshot",
+    "operation": {
+      "operationId": "library_export_snapshot_v1_thought_workshop_knowledge_bases__project_id__export_snapshot_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LibraryExportSnapshot"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Library Export Snapshot",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "move_entry_v1_thought_workshop_knowledge_bases__project_id__move_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}/move",
+    "operation": {
+      "operationId": "move_entry_v1_thought_workshop_knowledge_bases__project_id__move_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtMoveIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtDirectoryOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Move Entry",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "restore_knowledge_base_v1_thought_workshop_knowledge_bases__project_id__restore_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/knowledge-bases/{project_id}/restore",
+    "operation": {
+      "operationId": "restore_knowledge_base_v1_thought_workshop_knowledge_bases__project_id__restore_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtRevisionIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeBaseOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Restore Knowledge Base",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "link_preview_v1_thought_workshop_link_preview_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/link-preview",
+    "operation": {
+      "operationId": "link_preview_v1_thought_workshop_link_preview_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "schema": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtLinkPreview"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Link Preview",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "convert_markdown_v1_thought_workshop_markdown_convert_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/markdown/convert",
+    "operation": {
+      "operationId": "convert_markdown_v1_thought_workshop_markdown_convert_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtMarkdownIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtMarkdownOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Convert Markdown",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "writing_models_v1_thought_workshop_models_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/models",
+    "operation": {
+      "operationId": "writing_models_v1_thought_workshop_models_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ThoughtModelOut"
+                },
+                "title": "Response Writing Models V1 Thought Workshop Models Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "Writing Models",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_notes_v1_thought_workshop_notes_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes",
+    "operation": {
+      "operationId": "list_notes_v1_thought_workshop_notes_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "knowledge_base_id",
+          "required": true,
+          "schema": {
+            "title": "Knowledge Base Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 240,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "parent_id",
+          "required": false,
+          "schema": {
+            "default": "",
+            "title": "Parent Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "tag",
+          "required": false,
+          "schema": {
+            "default": "",
+            "title": "Tag",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "view",
+          "required": false,
+          "schema": {
+            "default": "all",
+            "enum": [
+              "all",
+              "recent",
+              "favorites",
+              "pinned",
+              "trash"
+            ],
+            "title": "View",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "sort",
+          "required": false,
+          "schema": {
+            "default": "updated",
+            "enum": [
+              "updated",
+              "title"
+            ],
+            "title": "Sort",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteList"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Notes",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_note_v1_thought_workshop_notes_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes",
+    "operation": {
+      "operationId": "create_note_v1_thought_workshop_notes_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtNoteCreate"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Note",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_note_v1_thought_workshop_notes__note_id__delete",
+    "method": "DELETE",
+    "path": "/v1/thought-workshop/notes/{note_id}",
+    "operation": {
+      "operationId": "delete_note_v1_thought_workshop_notes__note_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "permanent",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Permanent",
+            "type": "boolean"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_knowledge_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Knowledge Revision",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "cascade_children",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Cascade Children",
+            "type": "boolean"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Note",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_note_v1_thought_workshop_notes__note_id__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}",
+    "operation": {
+      "operationId": "get_note_v1_thought_workshop_notes__note_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Note",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "put_note_v1_thought_workshop_notes__note_id__put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/notes/{note_id}",
+    "operation": {
+      "operationId": "put_note_v1_thought_workshop_notes__note_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtNotePut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Put Note",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "assistant_v1_thought_workshop_notes__note_id__assistant_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/assistant",
+    "operation": {
+      "operationId": "assistant_v1_thought_workshop_notes__note_id__assistant_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtAssistantIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            },
+            "text/event-stream": {
+              "schema": {
+                "properties": {
+                  "message": {
+                    "default": "",
+                    "title": "Message",
+                    "type": "string"
+                  },
+                  "text": {
+                    "default": "",
+                    "title": "Text",
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "delta",
+                      "complete",
+                      "error"
+                    ],
+                    "title": "Type",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "title": "ThoughtAssistantEvent",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Assistant",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "note_backlinks_v1_thought_workshop_notes__note_id__backlinks_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/backlinks",
+    "operation": {
+      "operationId": "note_backlinks_v1_thought_workshop_notes__note_id__backlinks_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ThoughtNoteSummary"
+                },
+                "title": "Response Note Backlinks V1 Thought Workshop Notes  Note Id  Backlinks Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Note Backlinks",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "checkpoints_v1_thought_workshop_notes__note_id__checkpoints_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/checkpoints",
+    "operation": {
+      "operationId": "checkpoints_v1_thought_workshop_notes__note_id__checkpoints_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/CheckpointOut"
+                },
+                "title": "Response Checkpoints V1 Thought Workshop Notes  Note Id  Checkpoints Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Checkpoints",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_checkpoint_v1_thought_workshop_notes__note_id__checkpoints_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/checkpoints",
+    "operation": {
+      "operationId": "create_checkpoint_v1_thought_workshop_notes__note_id__checkpoints_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CheckpointIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckpointOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Checkpoint",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_checkpoint_v1_thought_workshop_notes__note_id__checkpoints__checkpoint_id__delete",
+    "method": "DELETE",
+    "path": "/v1/thought-workshop/notes/{note_id}/checkpoints/{checkpoint_id}",
+    "operation": {
+      "operationId": "delete_checkpoint_v1_thought_workshop_notes__note_id__checkpoints__checkpoint_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "checkpoint_id",
+          "required": true,
+          "schema": {
+            "title": "Checkpoint Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "204": {
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Checkpoint",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "rename_checkpoint_v1_thought_workshop_notes__note_id__checkpoints__checkpoint_id__put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/notes/{note_id}/checkpoints/{checkpoint_id}",
+    "operation": {
+      "operationId": "rename_checkpoint_v1_thought_workshop_notes__note_id__checkpoints__checkpoint_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "checkpoint_id",
+          "required": true,
+          "schema": {
+            "title": "Checkpoint Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CheckpointPut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckpointOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Rename Checkpoint",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "copy_snapshot_v1_thought_workshop_notes__note_id__copy_snapshot_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/copy-snapshot",
+    "operation": {
+      "operationId": "copy_snapshot_v1_thought_workshop_notes__note_id__copy_snapshot_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "subtree",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Subtree",
+            "type": "boolean"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateSnapshot"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Copy Snapshot",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "duplicate_document_v1_thought_workshop_notes__note_id__duplicate_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/duplicate",
+    "operation": {
+      "operationId": "duplicate_document_v1_thought_workshop_notes__note_id__duplicate_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DuplicateIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Duplicate Document",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "export_note_content_v1_thought_workshop_notes__note_id__export_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/export",
+    "operation": {
+      "operationId": "export_note_content_v1_thought_workshop_notes__note_id__export_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "format",
+          "required": false,
+          "schema": {
+            "default": "md",
+            "enum": [
+              "md",
+              "html"
+            ],
+            "title": "Format",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Export Note Content",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "state_v1_thought_workshop_notes__note_id__external_sync_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/external-sync",
+    "operation": {
+      "operationId": "state_v1_thought_workshop_notes__note_id__external_sync_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleSyncState"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "State",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "unbind_v1_thought_workshop_notes__note_id__external_sync_binding_delete",
+    "method": "DELETE",
+    "path": "/v1/thought-workshop/notes/{note_id}/external-sync/binding",
+    "operation": {
+      "operationId": "unbind_v1_thought_workshop_notes__note_id__external_sync_binding_delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "204": {
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Unbind",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "bind_v1_thought_workshop_notes__note_id__external_sync_binding_put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/notes/{note_id}/external-sync/binding",
+    "operation": {
+      "operationId": "bind_v1_thought_workshop_notes__note_id__external_sync_binding_put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ArticleBindingInput"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleBindingOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Bind",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_v1_thought_workshop_notes__note_id__external_sync_preview_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/external-sync/preview",
+    "operation": {
+      "operationId": "preview_v1_thought_workshop_notes__note_id__external_sync_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ArticlePreviewInput"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleSyncPreview"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "submit_v1_thought_workshop_notes__note_id__external_sync_tasks_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/external-sync/tasks",
+    "operation": {
+      "operationId": "submit_v1_thought_workshop_notes__note_id__external_sync_tasks_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ArticleSyncSubmit"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "202": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleSyncTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Submit",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "task_v1_thought_workshop_notes__note_id__external_sync_tasks__task_id__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/external-sync/tasks/{task_id}",
+    "operation": {
+      "operationId": "task_v1_thought_workshop_notes__note_id__external_sync_tasks__task_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "task_id",
+          "required": true,
+          "schema": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleSyncTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Task",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "reconcile_v1_thought_workshop_notes__note_id__external_sync_tasks__task_id__reconcile_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/external-sync/tasks/{task_id}/reconcile",
+    "operation": {
+      "operationId": "reconcile_v1_thought_workshop_notes__note_id__external_sync_tasks__task_id__reconcile_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "task_id",
+          "required": true,
+          "schema": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ArticleSyncReconcile"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleSyncReconcileOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Reconcile",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "note_history_v1_thought_workshop_notes__note_id__history_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/history",
+    "operation": {
+      "operationId": "note_history_v1_thought_workshop_notes__note_id__history_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "cursor",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 36,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 30,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtHistoryList"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Note History",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "note_history_detail_v1_thought_workshop_notes__note_id__history__history_id__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/history/{history_id}",
+    "operation": {
+      "operationId": "note_history_detail_v1_thought_workshop_notes__note_id__history__history_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "history_id",
+          "required": true,
+          "schema": {
+            "title": "History Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtHistoryDetail"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Note History Detail",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "restore_note_history_v1_thought_workshop_notes__note_id__history__history_id__restore_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/history/{history_id}/restore",
+    "operation": {
+      "operationId": "restore_note_history_v1_thought_workshop_notes__note_id__history__history_id__restore_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "history_id",
+          "required": true,
+          "schema": {
+            "title": "History Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtRevisionIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Restore Note History",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "structure_v1_thought_workshop_notes__note_id__multitable_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable",
+    "operation": {
+      "operationId": "structure_v1_thought_workshop_notes__note_id__multitable_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Structure"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Structure",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "conversion_v1_thought_workshop_notes__note_id__multitable_conversion_preview_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/conversion-preview",
+    "operation": {
+      "operationId": "conversion_v1_thought_workshop_notes__note_id__multitable_conversion_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ConversionIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversionOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Conversion",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "csv_preview_v1_thought_workshop_notes__note_id__multitable_csv_preview_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/csv-preview",
+    "operation": {
+      "operationId": "csv_preview_v1_thought_workshop_notes__note_id__multitable_csv_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CsvSource"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CsvPreview"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Csv Preview",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "history_v1_thought_workshop_notes__note_id__multitable_history_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/history",
+    "operation": {
+      "operationId": "history_v1_thought_workshop_notes__note_id__multitable_history_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ChangeSummary"
+                },
+                "title": "Response History V1 Thought Workshop Notes  Note Id  Multitable History Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "History",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "detail_v1_thought_workshop_notes__note_id__multitable_history__revision__get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/history/{revision}",
+    "operation": {
+      "operationId": "detail_v1_thought_workshop_notes__note_id__multitable_history__revision__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "revision",
+          "required": true,
+          "schema": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Snapshot"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Detail",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "restore_v1_thought_workshop_notes__note_id__multitable_history__revision__restore_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/history/{revision}/restore",
+    "operation": {
+      "operationId": "restore_v1_thought_workshop_notes__note_id__multitable_history__revision__restore_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "revision",
+          "required": true,
+          "schema": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RestoreIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Restore",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "operations_v1_thought_workshop_notes__note_id__multitable_operations_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/operations",
+    "operation": {
+      "operationId": "operations_v1_thought_workshop_notes__note_id__multitable_operations_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Operations",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "csv_export_v1_thought_workshop_notes__note_id__multitable_tables__table_id__csv_export_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/tables/{table_id}/csv-export",
+    "operation": {
+      "operationId": "csv_export_v1_thought_workshop_notes__note_id__multitable_tables__table_id__csv_export_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "table_id",
+          "required": true,
+          "schema": {
+            "title": "Table Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/QueryIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Csv Export",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "csv_import_v1_thought_workshop_notes__note_id__multitable_tables__table_id__csv_import_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/tables/{table_id}/csv-import",
+    "operation": {
+      "operationId": "csv_import_v1_thought_workshop_notes__note_id__multitable_tables__table_id__csv_import_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "table_id",
+          "required": true,
+          "schema": {
+            "title": "Table Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CsvIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Csv Import",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "records_v1_thought_workshop_notes__note_id__multitable_tables__table_id__query_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/multitable/tables/{table_id}/query",
+    "operation": {
+      "operationId": "records_v1_thought_workshop_notes__note_id__multitable_tables__table_id__query_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "table_id",
+          "required": true,
+          "schema": {
+            "title": "Table Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/QueryIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordPage"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Records",
+      "tags": [
+        "thought-workshop",
+        "thought-multitable"
+      ]
+    }
+  },
+  {
+    "operation_id": "apply_note_operations_v1_thought_workshop_notes__note_id__operations_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/operations",
+    "operation": {
+      "operationId": "apply_note_operations_v1_thought_workshop_notes__note_id__operations_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtOperationsIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Apply Note Operations",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "restore_note_v1_thought_workshop_notes__note_id__restore_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/restore",
+    "operation": {
+      "operationId": "restore_note_v1_thought_workshop_notes__note_id__restore_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "note_id",
+          "required": true,
+          "schema": {
+            "title": "Note Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ThoughtNoteTransitionIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Restore Note",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "saved_filters_v1_thought_workshop_preferences_filters_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/preferences/filters",
+    "operation": {
+      "operationId": "saved_filters_v1_thought_workshop_preferences_filters_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/SavedFilterOut"
+                },
+                "title": "Response Saved Filters V1 Thought Workshop Preferences Filters Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "Saved Filters",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "save_filter_v1_thought_workshop_preferences_filters_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/preferences/filters",
+    "operation": {
+      "operationId": "save_filter_v1_thought_workshop_preferences_filters_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SavedFilterIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedFilterOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Save Filter",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_filter_v1_thought_workshop_preferences_filters__filter_id__delete",
+    "method": "DELETE",
+    "path": "/v1/thought-workshop/preferences/filters/{filter_id}",
+    "operation": {
+      "operationId": "delete_filter_v1_thought_workshop_preferences_filters__filter_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "filter_id",
+          "required": true,
+          "schema": {
+            "title": "Filter Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "204": {
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Filter",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "put_filter_v1_thought_workshop_preferences_filters__filter_id__put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/preferences/filters/{filter_id}",
+    "operation": {
+      "operationId": "put_filter_v1_thought_workshop_preferences_filters__filter_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "filter_id",
+          "required": true,
+          "schema": {
+            "title": "Filter Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SavedFilterPut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedFilterOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Put Filter",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "reading_position_v1_thought_workshop_preferences_reading_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/preferences/reading",
+    "operation": {
+      "operationId": "reading_position_v1_thought_workshop_preferences_reading_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "resource_id",
+          "required": true,
+          "schema": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Resource Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ReadingOut"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Response Reading Position V1 Thought Workshop Preferences Reading Get"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Reading Position",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "record_reading_v1_thought_workshop_preferences_reading_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/preferences/reading",
+    "operation": {
+      "operationId": "record_reading_v1_thought_workshop_preferences_reading_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ReadingIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadingOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Record Reading",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "recently_visited_v1_thought_workshop_preferences_recent_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/preferences/recent",
+    "operation": {
+      "operationId": "recently_visited_v1_thought_workshop_preferences_recent_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ReadingOut"
+                },
+                "title": "Response Recently Visited V1 Thought Workshop Preferences Recent Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "Recently Visited",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "resolve_references_v1_thought_workshop_references_resolve_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/references/resolve",
+    "operation": {
+      "operationId": "resolve_references_v1_thought_workshop_references_resolve_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResolveReferences"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ReferenceTarget"
+                },
+                "title": "Response Resolve References V1 Thought Workshop References Resolve Post",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Resolve References",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "global_search_v1_thought_workshop_search_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/search",
+    "operation": {
+      "operationId": "global_search_v1_thought_workshop_search_get",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "knowledge_base_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge Base Id"
+          }
+        },
+        {
+          "in": "query",
+          "name": "tag",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Tag",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "favorite",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Favorite",
+            "type": "boolean"
+          }
+        },
+        {
+          "in": "query",
+          "name": "title_only",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Title Only",
+            "type": "boolean"
+          }
+        },
+        {
+          "in": "query",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchResult"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Global Search",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "templates_v1_thought_workshop_templates_get",
+    "method": "GET",
+    "path": "/v1/thought-workshop/templates",
+    "operation": {
+      "operationId": "templates_v1_thought_workshop_templates_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/TemplateOut"
+                },
+                "title": "Response Templates V1 Thought Workshop Templates Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "Templates",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_template_v1_thought_workshop_templates_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/templates",
+    "operation": {
+      "operationId": "create_template_v1_thought_workshop_templates_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplateIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Template",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_template_v1_thought_workshop_templates__template_id__delete",
+    "method": "DELETE",
+    "path": "/v1/thought-workshop/templates/{template_id}",
+    "operation": {
+      "operationId": "delete_template_v1_thought_workshop_templates__template_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "template_id",
+          "required": true,
+          "schema": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "204": {
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Template",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "put_template_v1_thought_workshop_templates__template_id__put",
+    "method": "PUT",
+    "path": "/v1/thought-workshop/templates/{template_id}",
+    "operation": {
+      "operationId": "put_template_v1_thought_workshop_templates__template_id__put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "template_id",
+          "required": true,
+          "schema": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplatePut"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Put Template",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "apply_template_v1_thought_workshop_templates__template_id__apply_post",
+    "method": "POST",
+    "path": "/v1/thought-workshop/templates/{template_id}/apply",
+    "operation": {
+      "operationId": "apply_template_v1_thought_workshop_templates__template_id__apply_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "template_id",
+          "required": true,
+          "schema": {
+            "title": "Template Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TemplateApply"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThoughtNoteOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Apply Template",
+      "tags": [
+        "thought-workshop"
+      ]
+    }
+  }
+]

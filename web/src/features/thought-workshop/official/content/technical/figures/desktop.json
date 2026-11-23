@@ -1,0 +1,160 @@
+{
+  "sceneVersion": 1,
+  "title": "网站进程、访问入口与数据",
+  "elements": [
+    {
+      "id": "electron",
+      "kind": "icon",
+      "x": 40,
+      "y": 180,
+      "width": 220,
+      "height": 110,
+      "text": "用户级服务管理器\n持锁启动唯一后端",
+      "fill": "#eef5f3",
+      "stroke": "#365f62",
+      "icon": "cpu"
+    },
+    {
+      "id": "page",
+      "kind": "icon",
+      "x": 380,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "Web 页面\n编辑器与内置指南",
+      "fill": "#edf2fb",
+      "stroke": "#365f62",
+      "icon": "user"
+    },
+    {
+      "id": "backend",
+      "kind": "icon",
+      "x": 380,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "本机后端\n鉴权与业务 API",
+      "fill": "#edf2fb",
+      "stroke": "#365f62",
+      "icon": "server"
+    },
+    {
+      "id": "static",
+      "kind": "icon",
+      "x": 740,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "网站静态资源\n程序与可选导入包",
+      "fill": "#f2edf8",
+      "stroke": "#365f62",
+      "icon": "file"
+    },
+    {
+      "id": "data",
+      "kind": "icon",
+      "x": 740,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "项目 .runtime\nruntime 与配置",
+      "fill": "#fff1dd",
+      "stroke": "#365f62",
+      "icon": "database"
+    },
+    {
+      "id": "browser",
+      "kind": "icon",
+      "x": 40,
+      "y": 560,
+      "width": 220,
+      "height": 110,
+      "text": "本机 / 公网浏览器\n相同账号与数据",
+      "fill": "#eef5f3",
+      "stroke": "#365f62",
+      "icon": "user"
+    },
+    {
+      "id": "access",
+      "kind": "icon",
+      "x": 380,
+      "y": 560,
+      "width": 220,
+      "height": 110,
+      "text": "可选回环 Web 与 SSH\n复用 ASGI · lifespan 关闭",
+      "fill": "#edf2fb",
+      "stroke": "#365f62",
+      "icon": "server"
+    },
+    {
+      "id": "cloud",
+      "kind": "icon",
+      "x": 740,
+      "y": 560,
+      "width": 220,
+      "height": 110,
+      "text": "云网关程序资源\n版本校验 · 预压缩缓存",
+      "fill": "#f2edf8",
+      "stroke": "#365f62",
+      "icon": "file"
+    }
+  ],
+  "edges": [
+    {
+      "id": "electron_page",
+      "source": "electron",
+      "target": "page",
+      "label": "创建窗口",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "electron_backend",
+      "source": "electron",
+      "target": "backend",
+      "label": "托管启动",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "page_static",
+      "source": "page",
+      "target": "static",
+      "label": "离线加载",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "backend_data",
+      "source": "backend",
+      "target": "data",
+      "label": "受控读写",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "browser_access",
+      "source": "browser",
+      "target": "access",
+      "label": "Session 与 CSRF",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "access_backend",
+      "source": "access",
+      "target": "backend",
+      "label": "同一业务运行时",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "cloud_access",
+      "source": "cloud",
+      "target": "access",
+      "label": "仅 API 回 Mac",
+      "arrow": true,
+      "style": "step"
+    }
+  ]
+}

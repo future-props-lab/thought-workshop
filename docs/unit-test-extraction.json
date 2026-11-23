@@ -1,0 +1,157 @@
+{
+  "tests/apps/thought_workshop/test_thought_document.py": {
+    "sha256": "3c9b178cae1575e2687d0f6d6f420abeb50ae123df51e507d887ae0b7c3221d4",
+    "test_functions": [
+      "test_image_caption_and_crop_are_accepted",
+      "test_image_crop_requires_complete_valid_rect",
+      "test_image_alignment_is_limited_to_supported_values"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_service_storage.py": {
+    "sha256": "194b6905941d997f02d7238df24c482e0252564e53d0c01640c04062fcc86a9d",
+    "test_functions": [
+      "test_thought_schema_owns_every_registered_table_without_external_fks",
+      "test_thought_models_and_writing_import_without_foreign_orm_or_global_db",
+      "test_fresh_process_creates_owned_documents_without_loading_foreign_models",
+      "test_fresh_process_commits_note_batch_and_receipt_without_foreign_models",
+      "test_incomplete_thought_assembly_locks_storage_and_cannot_report_ready",
+      "test_thought_assembly_preserves_published_operation_ids"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_asset_boundary.py": {
+    "sha256": "ff9021e620ebec351eb87120a3223207b397e7151ba2dc1c48cfb079d8ee3ded",
+    "test_functions": [
+      "test_fixed_grant_rejects_wrong_source_purpose_and_destination",
+      "test_upload_grant_binds_source_endpoint_kind_request_and_digest",
+      "test_missing_asset_reader_rejects_references_without_database_fallback",
+      "test_interrupted_download_removes_only_its_partial_file",
+      "test_expired_preflight_snapshot_never_refreshes_during_mutation",
+      "test_sync_snapshot_discards_partial_files_after_reader_cancellation"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_canvas.py": {
+    "sha256": "891a80b5e4a9018d357a5746f849c60b30302b331d89044502f55cf49e71f96e",
+    "test_functions": [
+      "test_version_two_geometry_and_text_matches_web_projection",
+      "test_official_source_links_allow_only_registered_root_relative_shape",
+      "test_canvas_projection_and_inert_svg_geometry",
+      "test_canvas_text_uses_shared_width_contrast_and_visible_line_centering"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_community_asset_protocol.py": {
+    "sha256": "dc74420704f9ed1dc001bfbecb0e8c040d4d3e59da2ce298e03b7f813181c3de",
+    "test_functions": [
+      "test_community_capability_has_strict_five_second_lifetime"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_document_navigation.py": {
+    "sha256": "2489c7e6e84ef90e1b6fc64730507aeb6933e3906525dd0a31cbbfe3d1e1455b",
+    "test_functions": [
+      "test_navigation_validation_and_reference_projection",
+      "test_navigation_rejects_uncontrolled_structure",
+      "test_navigation_backup_history_and_search_use_original_note_contract"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_field_config.py": {
+    "sha256": "a3bd037666722f44d5332da067e518353fdaa49a3ef5cebfea415024feffa8f9",
+    "test_functions": [
+      "test_date_display_without_timezone",
+      "test_number_formatting_keeps_precision"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_link_preview.py": {
+    "sha256": "0f8a61504ece0f5f7caa0bb36bd1955a73df9ce6908e104f8bffd4fe81ce72a4",
+    "test_functions": [
+      "test_private_and_special_dns_addresses_rejected",
+      "test_mixed_public_private_dns_is_rejected",
+      "test_timeout_includes_dns_and_cancellation_propagates",
+      "test_invalid_urls_do_not_fetch"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_unified_official_publications.py": {
+    "sha256": "9a73b405ab421fac680fca365f2d0e7dbb0c8c254864a20236f0e7c91f7b6bd9",
+    "test_functions": [
+      "test_role_grants_never_open_hidden_articles_or_grant_management"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_knowledge_tools.py": {
+    "sha256": "5dc0e2f10ed7900d5362a32fcf522050dea7f86ad516de3d415234b42f0c3282",
+    "test_functions": [
+      "test_personal_preferences_do_not_open_another_accounts_snapshot"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_upload_receipts.py": {
+    "sha256": "88f64dd555c56cd8b37dbcacb776db0a73f33885587f4aec78e8175ad97905a3",
+    "test_functions": [
+      "test_upload_delegation_matches_kind_caller_method_id_and_digest_exactly",
+      "test_thought_staging_preserves_bytes_until_confirmed_receipt",
+      "test_failed_staging_does_not_publish_intent_or_keep_partial_bytes",
+      "test_staged_transport_delegates_exact_upload_and_preserves_unknown_result",
+      "test_delivery_timeout_keeps_intent_and_source_for_exact_replay",
+      "test_restart_recovers_only_confirmed_and_provably_uncommitted_staging",
+      "test_upload_receipt_signature_binds_response_and_exact_request",
+      "test_confirmed_upload_metadata_is_replayable_and_legacy_receipts_enrich_safely",
+      "test_independent_upload_operations_match_public_contract"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_official_import_service.py": {
+    "sha256": "4e339b51d54ce4a6189cd85d1fd0f9e551db8e81969e37840a37f8fe60b072fd",
+    "test_functions": [
+      "test_failed_prepare_preserves_successful_batch_entries_for_abort"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_archive_references.py": {
+    "sha256": "b48af16ec794248776ce06398d4015d03fa81fbefe898984ec23f0028fb38b09",
+    "test_functions": [
+      "test_archive_pins_include_history_cover_and_template_for_the_new_resource_ids"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_account_directory.py": {
+    "sha256": "a2fb3c78f9f1a0ead671e34ade3f3c1dc5254efc7e73119c61e00e5db4d0cf19",
+    "test_functions": [
+      "test_directory_grants_are_bound_to_owned_source_and_exact_digest",
+      "test_actor_snapshot_expires_without_silent_refresh",
+      "test_public_directory_profile_has_no_credentials_or_private_fields"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_workshop.py": {
+    "sha256": "e86970f91571706b752bbc1b58838cc59d4c92ef0335ea06850ba28b5deb32fb",
+    "test_functions": [
+      "test_invalid_node_grammar_is_rejected"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_template_creation_service.py": {
+    "sha256": "a1570cb722049573b46145f2df8781bf6731a4e8a7c31e637c375bc56df6f2fd",
+    "test_functions": [
+      "test_template_creation_operation_matches_public_contract",
+      "test_template_apply_operation_matches_public_contract",
+      "test_note_creation_operations_match_public_contract",
+      "test_knowledge_base_mutations_match_public_contract",
+      "test_account_owned_knowledge_tools_match_public_contract"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/thought_workshop/test_thought_writing_boundary.py": {
+    "sha256": "7900153540abaf505ad731520cf84fe48d7a896449f508db879083b28e8ecc2e",
+    "test_functions": [
+      "test_writing_delegation_cannot_change_source_target_or_method",
+      "test_note_validation_releases_read_before_model_http"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  }
+}

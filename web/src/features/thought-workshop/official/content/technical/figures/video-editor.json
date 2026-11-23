@@ -1,0 +1,164 @@
+{
+  "sceneVersion": 2,
+  "title": "时间坐标与精确空隙处理",
+  "elements": [
+    {
+      "id": "timeline",
+      "kind": "rounded",
+      "x": 40,
+      "y": 60,
+      "width": 220,
+      "height": 110,
+      "text": "时间线时间 T = 12s\n片段从 10s 开始",
+      "fill": "#eef5f3",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "local",
+      "kind": "rounded",
+      "x": 380,
+      "y": 60,
+      "width": 220,
+      "height": 110,
+      "text": "片段局部时间\n12 − 10 = 2s",
+      "fill": "#edf2fb",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "source",
+      "kind": "rounded",
+      "x": 740,
+      "y": 60,
+      "width": 220,
+      "height": 110,
+      "text": "素材源时间\n3 + 2 × 2 = 7s\n按源 PTS 选择当前帧",
+      "fill": "#fff1dd",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "legend",
+      "kind": "text",
+      "x": 40,
+      "y": 285,
+      "width": 920,
+      "height": 60,
+      "text": "示例前提：源内点为 3s，当前采用恒定 2 倍速映射；不包含转场共同取样。",
+      "fill": "#eef5f3",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "plan",
+      "kind": "rounded",
+      "x": 220,
+      "y": 400,
+      "width": 600,
+      "height": 90,
+      "text": "工程保存区间与速度\n预览定位完成后替换已显示帧\n素材预处理与导出独立排队",
+      "fill": "#f2edf8",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "gap",
+      "kind": "rounded",
+      "x": 40,
+      "y": 560,
+      "width": 920,
+      "height": 90,
+      "text": "左结束 1,000,003 μs → 右开始 1,049,710 μs\n空隙 49,707 μs；30 / 60 FPS 不改变接点",
+      "fill": "#fff1dd",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "extend",
+      "kind": "rounded",
+      "x": 40,
+      "y": 740,
+      "width": 280,
+      "height": 110,
+      "text": "延长左片段及关联媒体\n后续位置保持\n检查剩余源素材",
+      "fill": "#eef5f3",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "ripple",
+      "kind": "rounded",
+      "x": 360,
+      "y": 740,
+      "width": 280,
+      "height": 110,
+      "text": "同轨后续及关联前移\n保留未选间隔\n独立音乐字幕原位",
+      "fill": "#edf2fb",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "freeze",
+      "kind": "rounded",
+      "x": 680,
+      "y": 740,
+      "width": 280,
+      "height": 110,
+      "text": "显式新增静音定帧\n固定左末尾源画面\n不冻结其他轨道",
+      "fill": "#f2edf8",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "boundary",
+      "kind": "text",
+      "x": 40,
+      "y": 920,
+      "width": 920,
+      "height": 70,
+      "text": "统一规划后一次 CAS；冲突拒绝整批。定帧提帧按毫秒、图片宽度 ≤1920，填补区间保持微秒精度。",
+      "fill": "#eef5f3",
+      "stroke": "#365f62"
+    }
+  ],
+  "edges": [
+    {
+      "id": "timeline_local",
+      "source": "timeline",
+      "target": "local",
+      "label": "减去片段起点",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "local_source",
+      "source": "local",
+      "target": "source",
+      "label": "映射速度与内点",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "gap_extend",
+      "label": "延长",
+      "source": "gap",
+      "target": "extend",
+      "arrow": true,
+      "style": "step",
+      "sourceAnchor": "bottom",
+      "targetAnchor": "top"
+    },
+    {
+      "id": "gap_ripple",
+      "label": "前移",
+      "source": "gap",
+      "target": "ripple",
+      "arrow": true,
+      "style": "step",
+      "sourceAnchor": "bottom",
+      "targetAnchor": "top"
+    },
+    {
+      "id": "gap_freeze",
+      "label": "定帧",
+      "source": "gap",
+      "target": "freeze",
+      "arrow": true,
+      "style": "step",
+      "sourceAnchor": "bottom",
+      "targetAnchor": "top"
+    }
+  ]
+}

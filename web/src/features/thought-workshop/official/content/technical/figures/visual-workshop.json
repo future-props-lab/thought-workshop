@@ -1,0 +1,136 @@
+{
+  "sceneVersion": 1,
+  "title": "创作、生成与版本验收的生命周期",
+  "elements": [
+    {
+      "id": "graph",
+      "kind": "rounded",
+      "x": 40,
+      "y": 180,
+      "width": 220,
+      "height": 110,
+      "text": "创作节点与连接\n提示词、引用与人工通过标记",
+      "fill": "#eef5f3",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "input",
+      "kind": "icon",
+      "x": 380,
+      "y": 180,
+      "width": 220,
+      "height": 110,
+      "text": "输入组装\n模型能力与引用校验",
+      "fill": "#edf2fb",
+      "stroke": "#365f62",
+      "icon": "server"
+    },
+    {
+      "id": "task",
+      "kind": "icon",
+      "x": 740,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "后台生成任务\n持久排队、提交与恢复",
+      "fill": "#fff1dd",
+      "stroke": "#365f62",
+      "icon": "cloud"
+    },
+    {
+      "id": "result",
+      "kind": "icon",
+      "x": 740,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "托管结果素材\n结果节点中的引用",
+      "fill": "#f2edf8",
+      "stroke": "#365f62",
+      "icon": "file"
+    },
+    {
+      "id": "standard",
+      "kind": "rounded",
+      "x": 1100,
+      "y": 50,
+      "width": 240,
+      "height": 110,
+      "text": "节点固定验收方案\n自动读取生成依据",
+      "fill": "#eef5f3",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "review",
+      "kind": "rounded",
+      "x": 1100,
+      "y": 310,
+      "width": 240,
+      "height": 110,
+      "text": "版本验收与实际证据\nAI 建议、人工确认",
+      "fill": "#fff1dd",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "adopt",
+      "kind": "rounded",
+      "x": 1460,
+      "y": 310,
+      "width": 240,
+      "height": 110,
+      "text": "用户采用最终输出\n与验收结果独立",
+      "fill": "#f2edf8",
+      "stroke": "#365f62"
+    }
+  ],
+  "edges": [
+    {
+      "id": "graph_input",
+      "source": "graph",
+      "target": "input",
+      "label": "选择上游输入",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "input_task",
+      "source": "input",
+      "target": "task",
+      "label": "创建任务",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "input_result",
+      "source": "input",
+      "target": "result",
+      "label": "消费已有结果",
+      "arrow": false,
+      "style": "step"
+    },
+    {
+      "id": "standard_review",
+      "source": "standard",
+      "target": "review",
+      "label": "固定标准版本",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "result_review",
+      "source": "result",
+      "target": "review",
+      "label": "绑定输出版本",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "review_adopt",
+      "source": "review",
+      "target": "adopt",
+      "label": "人工通过后采用",
+      "arrow": true,
+      "style": "step"
+    }
+  ]
+}

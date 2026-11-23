@@ -1,0 +1,130 @@
+{
+  "sceneVersion": 2,
+  "title": "从上传到授权预览的素材路径",
+  "elements": [
+    {
+      "id": "upload",
+      "kind": "icon",
+      "x": 40,
+      "y": 50,
+      "width": 230,
+      "height": 130,
+      "text": "文件上传\n字节、文件名与类型",
+      "fill": "#eef5f3",
+      "stroke": "#365f62",
+      "icon": "file"
+    },
+    {
+      "id": "asset",
+      "kind": "icon",
+      "x": 380,
+      "y": 50,
+      "width": 230,
+      "height": 130,
+      "text": "托管素材\n账号归属与素材 ID",
+      "fill": "#edf2fb",
+      "stroke": "#365f62",
+      "icon": "database"
+    },
+    {
+      "id": "note",
+      "kind": "icon",
+      "x": 720,
+      "y": 50,
+      "width": 230,
+      "height": 130,
+      "text": "笔记正文\n图片节点引用 assetId",
+      "fill": "#fff1dd",
+      "stroke": "#365f62",
+      "icon": "file"
+    },
+    {
+      "id": "check",
+      "kind": "icon",
+      "x": 720,
+      "y": 290,
+      "width": 230,
+      "height": 130,
+      "text": "Notes 引用校验\n空间、公共文件与图片类型",
+      "fill": "#f2edf8",
+      "stroke": "#365f62",
+      "icon": "lock"
+    },
+    {
+      "id": "preview",
+      "kind": "icon",
+      "x": 40,
+      "y": 290,
+      "width": 230,
+      "height": 130,
+      "text": "鉴权预览\nBlob URL 与回收",
+      "fill": "#eef5f3",
+      "stroke": "#365f62",
+      "icon": "user"
+    },
+    {
+      "id": "refs",
+      "kind": "icon",
+      "x": 380,
+      "y": 290,
+      "width": 230,
+      "height": 130,
+      "text": "引用与历史\n删除时检查仍在使用",
+      "fill": "#edf2fb",
+      "stroke": "#365f62",
+      "icon": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "upload",
+      "target": "asset",
+      "label": "正式上传",
+      "arrow": true,
+      "style": "step",
+      "sourceAnchor": "right",
+      "targetAnchor": "left"
+    },
+    {
+      "id": "e1",
+      "source": "asset",
+      "target": "note",
+      "label": "引用 ID",
+      "arrow": true,
+      "style": "step",
+      "sourceAnchor": "right",
+      "targetAnchor": "left"
+    },
+    {
+      "id": "e2",
+      "source": "note",
+      "target": "check",
+      "label": "保存内容",
+      "arrow": true,
+      "style": "step",
+      "sourceAnchor": "bottom",
+      "targetAnchor": "top"
+    },
+    {
+      "id": "e3",
+      "source": "asset",
+      "target": "preview",
+      "label": "授权读取字节",
+      "arrow": true,
+      "style": "straight",
+      "sourceAnchor": "bottom",
+      "targetAnchor": "top"
+    },
+    {
+      "id": "e4",
+      "source": "check",
+      "target": "refs",
+      "label": "同步引用索引",
+      "arrow": true,
+      "style": "step",
+      "sourceAnchor": "left",
+      "targetAnchor": "right"
+    }
+  ]
+}

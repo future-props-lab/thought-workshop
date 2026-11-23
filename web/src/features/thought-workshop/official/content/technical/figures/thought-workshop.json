@@ -1,0 +1,155 @@
+{
+  "sceneVersion": 1,
+  "title": "笔记存储与发布权限的边界",
+  "elements": [
+    {
+      "id": "static",
+      "kind": "icon",
+      "x": 40,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "发布配置\n官方 / 只读 / 角色授权",
+      "fill": "#eef5f3",
+      "stroke": "#365f62",
+      "icon": "file"
+    },
+    {
+      "id": "reader",
+      "kind": "rounded",
+      "x": 380,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "社区阅读与编辑\n可见文章与有效能力",
+      "fill": "#edf2fb",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "personal",
+      "kind": "icon",
+      "x": 40,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "个人知识库\n目录与文档记录",
+      "fill": "#fff1dd",
+      "stroke": "#365f62",
+      "icon": "database"
+    },
+    {
+      "id": "note",
+      "kind": "rounded",
+      "x": 380,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "富文本笔记\n段落 / Mermaid / 画板",
+      "fill": "#edf2fb",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "save",
+      "kind": "icon",
+      "x": 740,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "保存与历史\nCAS、正文、素材引用",
+      "fill": "#fff1dd",
+      "stroke": "#365f62",
+      "icon": "database"
+    },
+    {
+      "id": "copy",
+      "kind": "rounded",
+      "x": 740,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "逐篇授权\n账号角色与编辑角色",
+      "fill": "#f2edf8",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "external-sync",
+      "kind": "rounded",
+      "x": 740,
+      "y": 560,
+      "width": 260,
+      "height": 130,
+      "text": "外部同步任务\n冻结快照 / 步骤核验\n连接只接收导出内容与素材",
+      "fill": "#f2edf8",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "multitable",
+      "kind": "rounded",
+      "x": 380,
+      "y": 560,
+      "width": 260,
+      "height": 130,
+      "text": "多维表格独立文档\n字段 / 记录 / 共享视图\n嵌入引用目标，不复制数据",
+      "fill": "#eef5f3",
+      "stroke": "#365f62"
+    }
+  ],
+  "edges": [
+    {
+      "id": "static_reader",
+      "source": "static",
+      "target": "reader",
+      "label": "发布授权",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "reader_copy",
+      "source": "reader",
+      "target": "copy",
+      "label": "有效权限",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "personal_note",
+      "source": "personal",
+      "target": "note",
+      "label": "文档归属",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "note_save",
+      "source": "note",
+      "target": "save",
+      "label": "正式 API",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "note-multitable",
+      "source": "note",
+      "target": "multitable",
+      "label": "正文嵌入 ID / 双重授权",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "save-external-sync",
+      "source": "save",
+      "target": "external-sync",
+      "label": "管理员确认 / 手动单向",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "granted-save",
+      "source": "copy",
+      "target": "save",
+      "label": "授权后共用 Notes",
+      "arrow": true,
+      "style": "step"
+    }
+  ]
+}

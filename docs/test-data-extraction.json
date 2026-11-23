@@ -1,0 +1,5 @@
+{
+  "db/migrations/versions/r0044_thought_workshop.py": "749be19768c3cc42b8067a3ea55785256ab2669d1daf34c17cac5ab98eaf1b0e",
+  "db/migrations/versions/r0046_thought_knowledge_bases.py": "40e97691d63d8be8d3ca64a5167c0594ec2e24d09fe9f0e8b1a8f68ee9b9ef2c",
+  "db/migrations/versions/r0048_thought_document_tree.py": "2db4aac0ee07599a1b52dec8c0a7eb12b4a0aad4395d5b467e991e223a08968e"
+}

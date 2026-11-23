@@ -1,0 +1,287 @@
+.multitable-grid-scroll {
+  overflow: auto;
+  height: 480px;
+  max-width: 100%;
+  border: 1px solid var(--table-border);
+  border-radius: 6px;
+  background: var(--table-bg);
+}
+.multitable-grid-header,
+.multitable-grid-groups,
+.multitable-grid-row {
+  display: flex;
+  width: 100%;
+}
+.multitable-grid-groups {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  height: 28px;
+  background: var(--table-soft);
+}
+.multitable-grid-groups > div:not(.multitable-row-number) {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.multitable-grid-groups .is-field-group {
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+}
+.multitable-grid-scroll:has(.multitable-grid-groups) .multitable-grid-header {
+  top: 28px;
+}
+.multitable-grid-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--table-soft);
+  height: 36px;
+}
+.multitable-grid-row.is-filled {
+  background: color-mix(in srgb, var(--row-fill) 32%, transparent);
+}
+.multitable-grid-header > div:not(.multitable-row-number) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.multitable-grid-header > div > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.multitable-grid-header svg {
+  flex-shrink: 0;
+}
+.multitable-grid-header > *,
+.multitable-grid-row > * {
+  flex: none;
+  border-right: 1px solid var(--table-border);
+  border-bottom: 1px solid var(--table-border);
+  box-sizing: border-box;
+}
+.multitable-grid-row {
+  background: var(--table-bg);
+}
+.multitable-grid-row > [role="gridcell"] {
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  gap: 4px;
+  font-size: 13px;
+  background: var(--table-bg);
+}
+.multitable-grid-row:hover > [role="gridcell"],
+.multitable-grid-row:hover > .multitable-row-number {
+  background: color-mix(in srgb, var(--text) 4%, var(--table-bg));
+}
+.multitable-grid-row > [aria-selected="true"],
+.multitable-grid-row:hover > [aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 9%, var(--table-bg));
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.multitable-row-number {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  width: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--table-bg);
+  color: var(--faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  padding: 0;
+  border-top: 0;
+  border-left: 0;
+}
+.multitable-grid-row > .is-primary-column,
+.multitable-grid-header > div.is-primary-column {
+  position: sticky;
+  left: 48px;
+  z-index: 2;
+  border-right-color: var(--border-strong);
+}
+.multitable-grid-header > div.is-primary-column,
+.multitable-grid-header > .multitable-row-number {
+  background: var(--table-soft);
+}
+.multitable-column-resize {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  z-index: 6;
+}
+.multitable-column-resize::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -1px;
+  width: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+.multitable-grid-scroll.is-embedded .multitable-grid-row > [role="gridcell"] {
+  align-items: flex-start;
+}
+.multitable-grid-scroll.is-embedded .multitable-cell-trigger {
+  height: auto;
+  white-space: normal;
+  text-overflow: clip;
+}
+.multitable-grid-scroll.is-embedded .multitable-value.is-text {
+  display: -webkit-box;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 18px;
+}
+.multitable-column-resize:hover::after,
+.multitable-column-resize:focus-visible::after,
+.multitable-column-resize.is-dragging::after {
+  background: var(--accent);
+}
+.multitable-cell-trigger {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  color: inherit;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.multitable-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.multitable-value.is-url {
+  color: var(--accent);
+}
+.multitable-empty-value {
+  color: var(--faint);
+}
+.multitable-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.multitable-tag {
+  display: inline-block;
+  flex-shrink: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--option-color) 22%, var(--surface));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.custom-select.multitable-choice {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.multitable-choice .custom-select-trigger {
+  min-height: 30px;
+  border: 0;
+  background: transparent;
+  padding: 0 4px;
+  box-shadow: none;
+}
+.multitable-choice .custom-select-trigger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.multitable-choice .custom-select-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.multitable-choice .custom-select-trigger-content > span:last-child {
+  display: none;
+}
+.multitable-choice .custom-select-trigger-content {
+  min-width: 0;
+  overflow: hidden;
+}
+.multitable-field-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 8px 0 10px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.multitable-field-header > span:first-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.multitable-field-header > svg:not(.multitable-field-chevron) {
+  color: var(--muted);
+}
+.multitable-field-chevron {
+  margin-left: auto;
+  color: var(--muted);
+  opacity: 0;
+}
+.multitable-field-header:hover,
+.multitable-field-header.is-open {
+  background: var(--surface-hover);
+}
+.multitable-field-header:hover .multitable-field-chevron,
+.multitable-field-header:focus-visible .multitable-field-chevron,
+.multitable-field-header.is-open .multitable-field-chevron {
+  opacity: 1;
+}
+.multitable-field-header:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}

@@ -1,0 +1,60 @@
+{
+  "ported": {
+    "tests/apps/thought_workshop/test_thought_document.py": {
+      "destination": "tests/upstream/test_thought_document.py",
+      "sha256": "3c9b178cae1575e2687d0f6d6f420abeb50ae123df51e507d887ae0b7c3221d4"
+    },
+    "tests/apps/thought_workshop/test_thought_knowledge_migration.py": {
+      "destination": "tests/upstream/test_thought_knowledge_migration.py",
+      "sha256": "c9e304f4eaec0d950ed06be3e5398d0cc78516b7cc1ca528bbf447928c7fb0f5"
+    },
+    "tests/apps/thought_workshop/test_thought_archive_references.py": {
+      "destination": "tests/upstream/test_thought_archive_references.py",
+      "sha256": "b48af16ec794248776ce06398d4015d03fa81fbefe898984ec23f0028fb38b09"
+    },
+    "tests/apps/thought_workshop/test_thought_account_directory.py": {
+      "destination": "tests/upstream/test_thought_account_directory.py",
+      "sha256": "a2fb3c78f9f1a0ead671e34ade3f3c1dc5254efc7e73119c61e00e5db4d0cf19"
+    }
+  },
+  "website_tests_requiring_independent_equivalents": {
+    "test_thought_history.py": "website integration fixture",
+    "test_thought_multitable.py": "website integration fixture",
+    "test_multitable_community.py": "website integration fixture",
+    "test_thought_service_storage.py": "external provider assembly",
+    "test_thought_asset_boundary.py": "external provider assembly",
+    "test_multitable_cross_publication.py": "website integration fixture",
+    "test_thought_canvas.py": "website integration fixture",
+    "test_knowledge_community.py": "website integration fixture",
+    "test_community_asset_protocol.py": "external provider assembly",
+    "test_document_navigation.py": "website integration fixture",
+    "test_thought_history_migration.py": "website integration fixture",
+    "test_thought_field_config.py": "website integration fixture",
+    "test_thought_link_preview.py": "website integration fixture",
+    "test_multitable_history_assets.py": "website integration fixture",
+    "test_unified_official_publications.py": "website integration fixture",
+    "test_thought_knowledge_tools.py": "website integration fixture",
+    "test_thought_sync_binding_service.py": "website integration fixture",
+    "test_thought_community_write_service.py": "website integration fixture",
+    "test_thought_archive_staging.py": "external provider assembly",
+    "test_thought_retention.py": "external fixture",
+    "test_thought_upload_receipts.py": "website integration fixture",
+    "test_thought_cutover_transfer.py": "website integration fixture",
+    "test_thought_official_import_service.py": "website integration fixture",
+    "test_thought_community_access.py": "external fixture",
+    "test_thought_tools_sdk.py": "website integration fixture",
+    "test_thought_knowledge.py": "website integration fixture",
+    "test_thought_table_people.py": "website integration fixture",
+    "test_thought_security.py": "website integration fixture",
+    "test_thought_archive_import_service.py": "website integration fixture",
+    "test_thought_attachments.py": "website integration fixture",
+    "test_thought_sync_transfer.py": "website integration fixture",
+    "test_thought_workshop.py": "website integration fixture",
+    "test_thought_community_upload_service.py": "website integration fixture",
+    "test_thought_template_creation_service.py": "website integration fixture",
+    "test_thought_writing_boundary.py": "external provider assembly",
+    "test_thought_community_upload_protocol.py": "website integration fixture",
+    "test_thought_migration.py": "website integration fixture"
+  },
+  "validation": "独立 Python 环境运行保留的原业务断言；跨应用端到端用例在总仓库使用公开 CLI/HTTP/WS 验收。不得将未选入的旧网站组合测试计为通过。"
+}

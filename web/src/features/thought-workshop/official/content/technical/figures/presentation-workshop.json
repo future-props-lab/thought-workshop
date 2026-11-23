@@ -1,0 +1,98 @@
+{
+  "sceneVersion": 1,
+  "title": "文稿树的三种消费方式",
+  "elements": [
+    {
+      "id": "doc",
+      "kind": "icon",
+      "x": 40,
+      "y": 180,
+      "width": 220,
+      "height": 110,
+      "text": "原生文稿 v4\n正文、模板快照与覆盖\n章节身份与托管素材",
+      "fill": "#eef5f3",
+      "stroke": "#365f62",
+      "icon": "file"
+    },
+    {
+      "id": "edit",
+      "kind": "rounded",
+      "x": 380,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "模板解析与正文编辑\n唯一草稿、100 步历史\n预览后显式更新模板",
+      "fill": "#edf2fb",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "play",
+      "kind": "rounded",
+      "x": 380,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "相同模板解析层\n工坊放映与观众窗口\n播放状态不持久化",
+      "fill": "#f2edf8",
+      "stroke": "#365f62"
+    },
+    {
+      "id": "save",
+      "kind": "icon",
+      "x": 740,
+      "y": 50,
+      "width": 220,
+      "height": 110,
+      "text": "项目用例与 CAS\n账号校验\n全部实际素材引用保护",
+      "fill": "#fff1dd",
+      "stroke": "#365f62",
+      "icon": "database"
+    },
+    {
+      "id": "pptx",
+      "kind": "icon",
+      "x": 740,
+      "y": 310,
+      "width": 220,
+      "height": 110,
+      "text": "解析后格式转换与预检\nPPTX 原生可编辑对象\n文稿包保留模板与素材",
+      "fill": "#fff1dd",
+      "stroke": "#365f62",
+      "icon": "file"
+    }
+  ],
+  "edges": [
+    {
+      "id": "doc_edit",
+      "source": "doc",
+      "target": "edit",
+      "label": "连接修改进入文稿",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "doc_play",
+      "source": "doc",
+      "target": "play",
+      "label": "阅读结构",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "edit_save",
+      "source": "edit",
+      "target": "save",
+      "label": "提交修改",
+      "arrow": true,
+      "style": "step"
+    },
+    {
+      "id": "play_pptx",
+      "source": "play",
+      "target": "pptx",
+      "label": "同源不同转换",
+      "arrow": false,
+      "style": "step"
+    }
+  ]
+}
