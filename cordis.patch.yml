@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-thought-workshop
+      name: "@dsh-plugin-fpl/dsh-thought-workshop"
+      config:
+        endpoint: http://127.0.0.1:9363
