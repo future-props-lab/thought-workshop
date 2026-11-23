@@ -51,7 +51,7 @@ pnpm test
 pnpm test:python
 ```
 
-当前应用回归：88 个 Python 测试；Node 插件和进程生命周期测试另行运行。真实服务组合验收覆盖 Core 双账号登录、私人资源隔离、原生 PPTX、知识库与社区授权、官方导入、写作、WAV 转录、飞书完整同步和 FFmpeg 视频片段交接。模型与飞书的外部响应使用确定性夹具；不以此宣称验证了真实付费供应商。
+当前应用回归：89 个 Python 测试；Node 插件和进程生命周期测试另行运行。真实服务组合验收覆盖 Core 双账号登录、私人资源隔离、原生 PPTX、知识库与社区授权、官方导入、写作、WAV 转录、飞书完整同步和 FFmpeg 视频片段交接。模型与飞书的外部响应使用确定性夹具；不以此宣称验证了真实付费供应商。
 
 源码来源、SHA256 和迁入范围见 [迁移说明](docs/migration.md)、`docs/source-extraction.json`、`docs/web-extraction.json` 和 `docs/unit-test-extraction.json`。接口归本仓库所有；通过公开 Core HTTP/WS 使用基础能力，不导入 Core 私有实现。
 

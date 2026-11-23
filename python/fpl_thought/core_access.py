@@ -205,6 +205,10 @@ class CoreAccess(OwnerAccess):
         return result["allowed"]
 
     async def directory(self, actor, query):
+        if actor.auth_kind == "management_api_key":
+            return await self.call(
+                "directory", {"owner_user_id": self.canonical_id(actor.user_id), **query}
+            )
         with self.database() as db:
             row = db.execute(
                 "SELECT token FROM core_session WHERE id=?", (actor.session_id,)

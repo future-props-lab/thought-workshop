@@ -51,7 +51,11 @@ class Authority:
                 raise HTTPException(403, "unknown account")
             return {"account": profile, "allowed": bool(profile["active"])}
         if path == "directory":
-            profile = self.tokens[body["session"]]
+            profile = (
+                next(p for p in self.profiles if p["id"] == body["owner_user_id"])
+                if "owner_user_id" in body
+                else self.tokens[body["session"]]
+            )
 
             def public(p):
                 return {k: p[k] for k in ("id", "username", "display_name", "active")}

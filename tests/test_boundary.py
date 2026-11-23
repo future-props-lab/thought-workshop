@@ -26,3 +26,27 @@ async def test_old_tickets_cannot_bypass_core_and_state_is_required(application)
         .headers["content-type"]
         .startswith("image/svg+xml")
     )
+
+
+async def test_dsh_plugin_reads_private_library_with_live_core_owner(
+    paired_application, monkeypatch
+):
+    import json, sys
+    from fpl_thought.cli import main
+
+    app, clients, root, authority = paired_application
+    monkeypatch.setattr(sys, "argv", ["dsh-thought-workshop", "init", "--state-root", str(root)])
+    main()
+    token = json.loads((root / "plugin.json").read_text())["token"]
+    client = clients[0]
+    client.cookies.clear()
+    client.headers.clear()
+    response = await client.get(
+        "/v1/thought-workshop/knowledge-bases", headers={"Authorization": "Bearer " + token}
+    )
+    assert response.status_code == 200, response.text
+    authority.profiles[0]["active"] = False
+    response = await client.get(
+        "/v1/thought-workshop/knowledge-bases", headers={"Authorization": "Bearer " + token}
+    )
+    assert response.status_code in {401, 403}
