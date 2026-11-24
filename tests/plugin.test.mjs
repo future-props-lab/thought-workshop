@@ -47,6 +47,7 @@ test("registers only a ready owned service, calls declared tools, and supports e
     { mode: 0o600 },
   );
   const ctx = {
+    inject() { return { dispose() {} }; },
     effect(fn) {
       const dispose = fn();
       if (dispose) cleanups.push(dispose);
@@ -159,6 +160,7 @@ test("managed enable waits for service start; unload stops it and failure never 
     },
   };
   const ctx = {
+    inject() { return { dispose() {} }; },
     dshCore: {
       manageLocalService(options) {
         assert.equal(options.id, "dsh-thought-workshop");

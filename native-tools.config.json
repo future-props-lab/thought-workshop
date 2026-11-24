@@ -1,0 +1,51 @@
+[
+  {
+    "name": "fpl_thought_list_knowledge_bases",
+    "title": "列出知识库",
+    "method": "GET",
+    "path": "/v1/thought-workshop/knowledge-bases",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_thought_create_knowledge_base",
+    "title": "创建知识库",
+    "method": "POST",
+    "path": "/v1/thought-workshop/knowledge-bases",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_thought_list_notes",
+    "title": "列出笔记",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_thought_create_note",
+    "title": "创建笔记",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_thought_get_note",
+    "title": "读取笔记",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_thought_edit_note",
+    "title": "提交笔记编辑",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/operations",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_thought_export_note",
+    "title": "导出 Markdown 笔记",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/export",
+    "requiresFfmpeg": false
+  }
+]

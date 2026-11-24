@@ -1,0 +1,1511 @@
+[
+  {
+    "name": "fpl_thought_list_knowledge_bases",
+    "title": "列出知识库",
+    "method": "GET",
+    "path": "/v1/thought-workshop/knowledge-bases",
+    "requiresFfmpeg": false,
+    "description": "列出知识库。返回所属服务的当前持久状态。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "default": "",
+              "maxLength": 240,
+              "title": "Query",
+              "type": "string"
+            },
+            "trash": {
+              "default": false,
+              "title": "Trash",
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "items": {
+        "$ref": "#/$defs/KnowledgeBaseOut"
+      },
+      "title": "Response Knowledge Bases V1 Thought Workshop Knowledge Bases Get",
+      "type": "array",
+      "$defs": {
+        "KnowledgeBaseOut": {
+          "additionalProperties": false,
+          "properties": {
+            "cover_asset_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cover Asset Id"
+            },
+            "created_at": {
+              "format": "date-time",
+              "title": "Created At",
+              "type": "string"
+            },
+            "deleted_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deleted At"
+            },
+            "description": {
+              "default": "",
+              "maxLength": 2000,
+              "title": "Description",
+              "type": "string"
+            },
+            "document_count": {
+              "default": 0,
+              "title": "Document Count",
+              "type": "integer"
+            },
+            "home_note_id": {
+              "title": "Home Note Id",
+              "type": "string"
+            },
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ProjectPreview"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "title": {
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "updated_at": {
+              "format": "date-time",
+              "title": "Updated At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "id",
+            "home_note_id",
+            "revision",
+            "deleted_at",
+            "created_at",
+            "updated_at"
+          ],
+          "title": "KnowledgeBaseOut",
+          "type": "object"
+        },
+        "ProjectPreview": {
+          "properties": {
+            "cells": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/PreviewCell"
+                },
+                "type": "array"
+              },
+              "maxItems": 6,
+              "title": "Cells",
+              "type": "array"
+            },
+            "kind": {
+              "enum": [
+                "image",
+                "text",
+                "waveform",
+                "table",
+                "scene",
+                "empty"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "label": {
+              "default": "",
+              "maxLength": 160,
+              "title": "Label",
+              "type": "string"
+            },
+            "peaks": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 96,
+              "title": "Peaks",
+              "type": "array"
+            },
+            "source_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Id"
+            },
+            "source_revision": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Revision"
+            },
+            "source_time": {
+              "default": 0,
+              "title": "Source Time",
+              "type": "integer"
+            },
+            "text": {
+              "default": "",
+              "maxLength": 400,
+              "title": "Text",
+              "type": "string"
+            },
+            "urls": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 4,
+              "title": "Urls",
+              "type": "array"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "version"
+          ],
+          "title": "ProjectPreview",
+          "type": "object"
+        },
+        "PreviewCell": {
+          "properties": {
+            "background": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Background"
+            },
+            "bold": {
+              "default": false,
+              "title": "Bold",
+              "type": "boolean"
+            },
+            "color": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Color"
+            },
+            "text": {
+              "maxLength": 120,
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "PreviewCell",
+          "type": "object"
+        }
+      }
+    }
+  },
+  {
+    "name": "fpl_thought_create_knowledge_base",
+    "title": "创建知识库",
+    "method": "POST",
+    "path": "/v1/thought-workshop/knowledge-bases",
+    "requiresFfmpeg": false,
+    "description": "创建知识库。编辑前读取当前版本，使用原请求 ID 核对未知结果；不自动重提付费任务。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/KnowledgeBaseIn"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KnowledgeBaseIn": {
+          "additionalProperties": false,
+          "properties": {
+            "cover_asset_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cover Asset Id"
+            },
+            "description": {
+              "default": "",
+              "maxLength": 2000,
+              "title": "Description",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "title": "KnowledgeBaseIn",
+          "type": "object"
+        }
+      }
+    },
+    "outputSchema": {
+      "$ref": "#/$defs/KnowledgeBaseOut",
+      "$defs": {
+        "KnowledgeBaseOut": {
+          "additionalProperties": false,
+          "properties": {
+            "cover_asset_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cover Asset Id"
+            },
+            "created_at": {
+              "format": "date-time",
+              "title": "Created At",
+              "type": "string"
+            },
+            "deleted_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deleted At"
+            },
+            "description": {
+              "default": "",
+              "maxLength": 2000,
+              "title": "Description",
+              "type": "string"
+            },
+            "document_count": {
+              "default": 0,
+              "title": "Document Count",
+              "type": "integer"
+            },
+            "home_note_id": {
+              "title": "Home Note Id",
+              "type": "string"
+            },
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ProjectPreview"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "title": {
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            },
+            "updated_at": {
+              "format": "date-time",
+              "title": "Updated At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "id",
+            "home_note_id",
+            "revision",
+            "deleted_at",
+            "created_at",
+            "updated_at"
+          ],
+          "title": "KnowledgeBaseOut",
+          "type": "object"
+        },
+        "ProjectPreview": {
+          "properties": {
+            "cells": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/PreviewCell"
+                },
+                "type": "array"
+              },
+              "maxItems": 6,
+              "title": "Cells",
+              "type": "array"
+            },
+            "kind": {
+              "enum": [
+                "image",
+                "text",
+                "waveform",
+                "table",
+                "scene",
+                "empty"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "label": {
+              "default": "",
+              "maxLength": 160,
+              "title": "Label",
+              "type": "string"
+            },
+            "peaks": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 96,
+              "title": "Peaks",
+              "type": "array"
+            },
+            "source_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Id"
+            },
+            "source_revision": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Revision"
+            },
+            "source_time": {
+              "default": 0,
+              "title": "Source Time",
+              "type": "integer"
+            },
+            "text": {
+              "default": "",
+              "maxLength": 400,
+              "title": "Text",
+              "type": "string"
+            },
+            "urls": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 4,
+              "title": "Urls",
+              "type": "array"
+            },
+            "version": {
+              "title": "Version",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "version"
+          ],
+          "title": "ProjectPreview",
+          "type": "object"
+        },
+        "PreviewCell": {
+          "properties": {
+            "background": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Background"
+            },
+            "bold": {
+              "default": false,
+              "title": "Bold",
+              "type": "boolean"
+            },
+            "color": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Color"
+            },
+            "text": {
+              "maxLength": 120,
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "title": "PreviewCell",
+          "type": "object"
+        }
+      }
+    }
+  },
+  {
+    "name": "fpl_thought_list_notes",
+    "title": "列出笔记",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes",
+    "requiresFfmpeg": false,
+    "description": "列出笔记。返回所属服务的当前持久状态。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object",
+          "properties": {
+            "knowledge_base_id": {
+              "title": "Knowledge Base Id",
+              "type": "string"
+            },
+            "query": {
+              "default": "",
+              "maxLength": 240,
+              "title": "Query",
+              "type": "string"
+            },
+            "parent_id": {
+              "default": "",
+              "title": "Parent Id",
+              "type": "string"
+            },
+            "tag": {
+              "default": "",
+              "title": "Tag",
+              "type": "string"
+            },
+            "view": {
+              "default": "all",
+              "enum": [
+                "all",
+                "recent",
+                "favorites",
+                "pinned",
+                "trash"
+              ],
+              "title": "View",
+              "type": "string"
+            },
+            "sort": {
+              "default": "updated",
+              "enum": [
+                "updated",
+                "title"
+              ],
+              "title": "Sort",
+              "type": "string"
+            },
+            "offset": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "limit": {
+              "default": 40,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "knowledge_base_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$ref": "#/$defs/ThoughtNoteList",
+      "$defs": {
+        "ThoughtNoteList": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/ThoughtNoteSummary"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Tags",
+              "type": "array"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "items",
+            "total",
+            "tags"
+          ],
+          "title": "ThoughtNoteList",
+          "type": "object"
+        },
+        "ThoughtNoteSummary": {
+          "properties": {
+            "created_at": {
+              "format": "date-time",
+              "title": "Created At",
+              "type": "string"
+            },
+            "deleted_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deleted At"
+            },
+            "excerpt": {
+              "title": "Excerpt",
+              "type": "string"
+            },
+            "favorite": {
+              "title": "Favorite",
+              "type": "boolean"
+            },
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "is_home": {
+              "title": "Is Home",
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "note",
+                "multitable"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "knowledge_base_id": {
+              "title": "Knowledge Base Id",
+              "type": "string"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            },
+            "pinned": {
+              "title": "Pinned",
+              "type": "boolean"
+            },
+            "position": {
+              "title": "Position",
+              "type": "integer"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Tags",
+              "type": "array"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "updated_at": {
+              "format": "date-time",
+              "title": "Updated At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "knowledge_base_id",
+            "parent_id",
+            "position",
+            "is_home",
+            "tags",
+            "pinned",
+            "favorite",
+            "deleted_at",
+            "revision",
+            "created_at",
+            "updated_at",
+            "excerpt"
+          ],
+          "title": "ThoughtNoteSummary",
+          "type": "object"
+        }
+      }
+    }
+  },
+  {
+    "name": "fpl_thought_create_note",
+    "title": "创建笔记",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes",
+    "requiresFfmpeg": false,
+    "description": "创建笔记。编辑前读取当前版本，使用原请求 ID 核对未知结果；不自动重提付费任务。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/ThoughtNoteCreate"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "ThoughtNoteCreate": {
+          "additionalProperties": false,
+          "properties": {
+            "document": {
+              "additionalProperties": true,
+              "title": "Document",
+              "type": "object"
+            },
+            "expected_knowledge_revision": {
+              "minimum": 0.0,
+              "title": "Expected Knowledge Revision",
+              "type": "integer"
+            },
+            "favorite": {
+              "default": false,
+              "title": "Favorite",
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "note",
+                "multitable"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "knowledge_base_id": {
+              "title": "Knowledge Base Id",
+              "type": "string"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            },
+            "pinned": {
+              "default": false,
+              "title": "Pinned",
+              "type": "boolean"
+            },
+            "schema_version": {
+              "default": 2,
+              "enum": [
+                2,
+                3
+              ],
+              "title": "Schema Version",
+              "type": "integer"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 30,
+              "title": "Tags",
+              "type": "array"
+            },
+            "title": {
+              "default": "未命名笔记",
+              "maxLength": 240,
+              "minLength": 1,
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "knowledge_base_id",
+            "expected_knowledge_revision"
+          ],
+          "title": "ThoughtNoteCreate",
+          "type": "object"
+        }
+      }
+    },
+    "outputSchema": {
+      "$ref": "#/$defs/ThoughtNoteOut",
+      "$defs": {
+        "ThoughtNoteOut": {
+          "properties": {
+            "created_at": {
+              "format": "date-time",
+              "title": "Created At",
+              "type": "string"
+            },
+            "deleted_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deleted At"
+            },
+            "document": {
+              "additionalProperties": true,
+              "title": "Document",
+              "type": "object"
+            },
+            "excerpt": {
+              "title": "Excerpt",
+              "type": "string"
+            },
+            "favorite": {
+              "title": "Favorite",
+              "type": "boolean"
+            },
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "is_home": {
+              "title": "Is Home",
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "note",
+                "multitable"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "knowledge_base_id": {
+              "title": "Knowledge Base Id",
+              "type": "string"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            },
+            "pinned": {
+              "title": "Pinned",
+              "type": "boolean"
+            },
+            "position": {
+              "title": "Position",
+              "type": "integer"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "schema_version": {
+              "enum": [
+                2,
+                3
+              ],
+              "title": "Schema Version",
+              "type": "integer"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Tags",
+              "type": "array"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "updated_at": {
+              "format": "date-time",
+              "title": "Updated At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "knowledge_base_id",
+            "parent_id",
+            "position",
+            "is_home",
+            "tags",
+            "pinned",
+            "favorite",
+            "deleted_at",
+            "revision",
+            "created_at",
+            "updated_at",
+            "excerpt",
+            "schema_version",
+            "document"
+          ],
+          "title": "ThoughtNoteOut",
+          "type": "object"
+        }
+      }
+    }
+  },
+  {
+    "name": "fpl_thought_get_note",
+    "title": "读取笔记",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}",
+    "requiresFfmpeg": false,
+    "description": "读取笔记。返回所属服务的当前持久状态。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "note_id": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "note_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$ref": "#/$defs/ThoughtNoteOut",
+      "$defs": {
+        "ThoughtNoteOut": {
+          "properties": {
+            "created_at": {
+              "format": "date-time",
+              "title": "Created At",
+              "type": "string"
+            },
+            "deleted_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deleted At"
+            },
+            "document": {
+              "additionalProperties": true,
+              "title": "Document",
+              "type": "object"
+            },
+            "excerpt": {
+              "title": "Excerpt",
+              "type": "string"
+            },
+            "favorite": {
+              "title": "Favorite",
+              "type": "boolean"
+            },
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "is_home": {
+              "title": "Is Home",
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "note",
+                "multitable"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "knowledge_base_id": {
+              "title": "Knowledge Base Id",
+              "type": "string"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            },
+            "pinned": {
+              "title": "Pinned",
+              "type": "boolean"
+            },
+            "position": {
+              "title": "Position",
+              "type": "integer"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "schema_version": {
+              "enum": [
+                2,
+                3
+              ],
+              "title": "Schema Version",
+              "type": "integer"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Tags",
+              "type": "array"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "updated_at": {
+              "format": "date-time",
+              "title": "Updated At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "knowledge_base_id",
+            "parent_id",
+            "position",
+            "is_home",
+            "tags",
+            "pinned",
+            "favorite",
+            "deleted_at",
+            "revision",
+            "created_at",
+            "updated_at",
+            "excerpt",
+            "schema_version",
+            "document"
+          ],
+          "title": "ThoughtNoteOut",
+          "type": "object"
+        }
+      }
+    }
+  },
+  {
+    "name": "fpl_thought_edit_note",
+    "title": "提交笔记编辑",
+    "method": "POST",
+    "path": "/v1/thought-workshop/notes/{note_id}/operations",
+    "requiresFfmpeg": false,
+    "description": "提交笔记编辑。编辑前读取当前版本，使用原请求 ID 核对未知结果；不自动重提付费任务。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "note_id": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "note_id"
+          ],
+          "additionalProperties": false
+        },
+        "body": {
+          "$ref": "#/$defs/ThoughtOperationsIn"
+        }
+      },
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "ThoughtOperationsIn": {
+          "additionalProperties": false,
+          "properties": {
+            "expected_revision": {
+              "minimum": 0.0,
+              "title": "Expected Revision",
+              "type": "integer"
+            },
+            "operations": {
+              "items": {
+                "$ref": "#/$defs/ThoughtContentOperation"
+              },
+              "maxItems": 1000,
+              "minItems": 1,
+              "title": "Operations",
+              "type": "array"
+            },
+            "request_id": {
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected_revision",
+            "request_id",
+            "operations"
+          ],
+          "title": "ThoughtOperationsIn",
+          "type": "object"
+        },
+        "ThoughtContentOperation": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "insert",
+                "replace",
+                "remove",
+                "move",
+                "replace_text",
+                "set_marks",
+                "set_attrs"
+              ],
+              "title": "Action",
+              "type": "string"
+            },
+            "end": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            },
+            "marks": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Marks",
+              "type": "array"
+            },
+            "path": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "title": "Path",
+              "type": "array"
+            },
+            "start": {
+              "default": 0,
+              "minimum": 0.0,
+              "title": "Start",
+              "type": "integer"
+            },
+            "target_index": {
+              "anyOf": [
+                {
+                  "minimum": 0.0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Target Index"
+            },
+            "text": {
+              "default": "",
+              "maxLength": 20000,
+              "title": "Text",
+              "type": "string"
+            },
+            "value": {
+              "additionalProperties": true,
+              "title": "Value",
+              "type": "object"
+            }
+          },
+          "required": [
+            "action",
+            "path"
+          ],
+          "title": "ThoughtContentOperation",
+          "type": "object"
+        }
+      }
+    },
+    "outputSchema": {
+      "$ref": "#/$defs/ThoughtNoteOut",
+      "$defs": {
+        "ThoughtNoteOut": {
+          "properties": {
+            "created_at": {
+              "format": "date-time",
+              "title": "Created At",
+              "type": "string"
+            },
+            "deleted_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deleted At"
+            },
+            "document": {
+              "additionalProperties": true,
+              "title": "Document",
+              "type": "object"
+            },
+            "excerpt": {
+              "title": "Excerpt",
+              "type": "string"
+            },
+            "favorite": {
+              "title": "Favorite",
+              "type": "boolean"
+            },
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "is_home": {
+              "title": "Is Home",
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "note",
+                "multitable"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "knowledge_base_id": {
+              "title": "Knowledge Base Id",
+              "type": "string"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            },
+            "pinned": {
+              "title": "Pinned",
+              "type": "boolean"
+            },
+            "position": {
+              "title": "Position",
+              "type": "integer"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "schema_version": {
+              "enum": [
+                2,
+                3
+              ],
+              "title": "Schema Version",
+              "type": "integer"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Tags",
+              "type": "array"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "updated_at": {
+              "format": "date-time",
+              "title": "Updated At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "knowledge_base_id",
+            "parent_id",
+            "position",
+            "is_home",
+            "tags",
+            "pinned",
+            "favorite",
+            "deleted_at",
+            "revision",
+            "created_at",
+            "updated_at",
+            "excerpt",
+            "schema_version",
+            "document"
+          ],
+          "title": "ThoughtNoteOut",
+          "type": "object"
+        }
+      }
+    }
+  },
+  {
+    "name": "fpl_thought_export_note",
+    "title": "导出 Markdown 笔记",
+    "method": "GET",
+    "path": "/v1/thought-workshop/notes/{note_id}/export",
+    "requiresFfmpeg": false,
+    "description": "导出 Markdown 笔记。返回所属服务的当前持久状态。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "object",
+          "properties": {
+            "note_id": {
+              "title": "Note Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "note_id"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "type": "object",
+          "properties": {
+            "expected_revision": {
+              "minimum": 0,
+              "title": "Expected Revision",
+              "type": "integer"
+            },
+            "format": {
+              "default": "md",
+              "enum": [
+                "md",
+                "html"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected_revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "path",
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "mime_type": {
+              "type": "string"
+            },
+            "byte_size": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "resource"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
