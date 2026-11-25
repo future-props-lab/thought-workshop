@@ -21,7 +21,9 @@ createRoot(document.getElementById("root")!).render(
       <ViewportBounds />
       <QueryClientProvider client={queryClient}>
         <StudioAuthGate>
-          <Suspense fallback={<LoadingState label="正在打开思绪工坊…" />}>
+          <Suspense
+            fallback={<LoadingState label="正在打开思绪工坊…" variant="page" />}
+          >
             <ThoughtApplication />
           </Suspense>
         </StudioAuthGate>
