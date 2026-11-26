@@ -147,8 +147,11 @@ def create_app(root, *, port=PORT, run_worker=True, web_root=None, embedded_core
             return sum(active_jobs(root / name / "service.db", models_for(name))
                        for name in ["thought", "assets", "rendering"])
 
+        from fpl_core.project_files import install_project_files
+        install_project_files(app, embedded_core, access, catalog, transport, APP_ID)
+
         install_routes(app, embedded_core, access, csrf, application_id=APP_ID,
-            title="思绪工坊", path="/apps/thought-workshop", port=port,
+            title="思绪工坊", path="/core/", port=port,
             launch_secret=launch_secret, active_tasks=active_tasks)
 
     @app.get("/v1/app/core")
@@ -383,7 +386,7 @@ def create_app(root, *, port=PORT, run_worker=True, web_root=None, embedded_core
 
     @app.get("/")
     async def home():
-        return RedirectResponse("/apps/thought-workshop")
+        return RedirectResponse("/core/" if embedded_core is not None else "/apps/thought-workshop")
 
     @app.get("/core/{page:path}")
     @app.get("/apps/thought-workshop")
