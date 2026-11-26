@@ -91,7 +91,7 @@ function ThoughtContent() {
     });
   };
   const section = (value: KnowledgeSection) => navigate(sectionPages[value]);
-  const back = () => guardedNavigation(() => location.assign("/apps"), true);
+  const back = () => guardedNavigation(() => location.assign("/core/"), true);
   const route = thought.matchPath(new URL(path, location.origin).pathname);
   if (!route)
     return (

@@ -74,7 +74,7 @@ export function KnowledgeSidebar({
         className={`knowledge-sidebar ${drawer ? "is-open" : ""}`}
         name="思绪工坊"
         subtitle="Thought Workshop"
-        backSubtitle={inside ? undefined : "浏览全部应用"}
+        backSubtitle={inside ? undefined : "思绪工坊"}
         brand={
           <ResponsiveImage
             src="/brand/thought-workshop-mark.png"

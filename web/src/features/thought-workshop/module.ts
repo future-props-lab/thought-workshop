@@ -10,7 +10,7 @@ const moduleDefinition = {
   shellConfig: {
     className: "thought-shell",
     subtitle: "Thought Workshop",
-    backSubtitle: "浏览全部应用",
+    backSubtitle: "思绪工坊",
     navigation: [
       {
         page: "thought-workshop-notes",

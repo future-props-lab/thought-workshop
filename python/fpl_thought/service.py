@@ -40,14 +40,18 @@ def initialize(root):
         )
 
 
-def create_components(root, *, run_worker=True):
+def create_components(root, *, run_worker=True, embedded_core=None):
     from fpl_thought.assembly.application.application import create_app as business_app
     from fpl_thought.assembly.media.application import create_app as media_app
     from fpl_thought.assembly.rendering.application import create_app as rendering_app
     from fpl_thought.media.clients.retention import RetentionClient
     from fpl_thought.rendering.settings import RenderingSettings
 
-    access = OwnerAccess(root)
+    if embedded_core is None:
+        access = OwnerAccess(root)
+    else:
+        from .embedded import EmbeddedAccess
+        access = EmbeddedAccess(root, embedded_core)
     catalog = RouteCatalog.read(CONTRACT_ROOT / "ownership.json")
     transport = ComponentTransport()
     transport.access = access
@@ -108,7 +112,11 @@ def create_components(root, *, run_worker=True):
     from fpl_thought.core_models import create_models
     from fpl_thought.core_pool import CorePool
 
-    transport.core = CorePool(root, access, "thought-workshop", "思绪工坊")
+    if embedded_core is None:
+        transport.core = CorePool(root, access, "thought-workshop", "思绪工坊")
+    else:
+        from .embedded import EmbeddedPool
+        transport.core = EmbeddedPool(root, access, embedded_core)
     options = dict(
         state_root=root / SERVICE,
         catalog=catalog,
