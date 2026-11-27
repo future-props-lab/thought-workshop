@@ -1,4 +1,3 @@
-import {ProjectFilesLink} from '@shared/ui/ProjectFilesLink';
 import { WorkshopAppChrome } from "@shared/ui/WorkshopAppChrome";
 import { LoadingScene } from "@shared/ui/LoadingScene";
 import { AmadeusButton } from "@platform/AmadeusButton";
@@ -257,7 +256,6 @@ export function KnowledgeTopbar({
     <header
       className={`knowledge-topbar${noteMode ? " is-note" : projectTitle ? " is-project" : libraryMode ? " is-library" : ""}`}
     >
-      <ProjectFilesLink />
       {!noteMode ? directoryButton : null}
       <div className="knowledge-topbar-start">
         {libraryMode ? (

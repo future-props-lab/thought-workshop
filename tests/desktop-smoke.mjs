@@ -20,7 +20,7 @@ try {
  await window.waitForURL('**/core/');
  await window.getByRole('heading', {name:'思绪工坊',exact:true}).waitFor();
  await window.screenshot({path:resolve(output,'core-home.png')});
- await window.locator('.home-resource-link', {hasText:'思绪工坊'}).click();
+ await window.getByRole('button', {name:'项目',exact:true}).click();
  await window.waitForURL('**/apps/thought-workshop');
  await window.waitForLoadState('networkidle');
  const errors = [];
