@@ -1,3 +1,7 @@
+import {
+  ProductFilePicker,
+  readLibraryFile,
+} from "@shared/ui/LibraryAttachmentPicker";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { Search, TextSearch, Link2 } from "lucide-react";
 import { KnowledgeActionMenu } from "./KnowledgeActionMenu";
@@ -399,6 +403,45 @@ export function RichEditor({
                 查找
               </button>
               {!readOnly && (
+                <ProductFilePicker
+                  key={readingId}
+                  projectId={libraryId || undefined}
+                  accept={"image/*," + attachmentAccept}
+                  multiple
+                  onSelect={async (items, signal) => {
+                    for (const item of items) {
+                      signal.throwIfAborted();
+                      if (item.source === "core")
+                        uploadRef.current(
+                          [await readLibraryFile(item, signal)],
+                          editor.state.selection.from,
+                        );
+                      else
+                        editor.commands.insertContent(
+                          item.kind === "image"
+                            ? {
+                                type: "image",
+                                attrs: {
+                                  assetId: item.id,
+                                  alt: item.name,
+                                  width: 480,
+                                },
+                              }
+                            : {
+                                type: "attachment",
+                                attrs: {
+                                  assetId: item.id,
+                                  filename: item.name,
+                                  mimeType: item.mimeType,
+                                  byteSize: item.size,
+                                },
+                              },
+                        );
+                    }
+                  }}
+                />
+              )}
+              {!readOnly && (
                 <KnowledgeActionMenu
                   ariaLabel="正文工具"
                   groups={[
@@ -430,6 +473,45 @@ export function RichEditor({
             <Search size={15} aria-hidden />
             查找
           </button>
+          {!readOnly && (
+            <ProductFilePicker
+              key={readingId}
+              projectId={libraryId || undefined}
+              accept={"image/*," + attachmentAccept}
+              multiple
+              onSelect={async (items, signal) => {
+                for (const item of items) {
+                  signal.throwIfAborted();
+                  if (item.source === "core")
+                    uploadRef.current(
+                      [await readLibraryFile(item, signal)],
+                      editor.state.selection.from,
+                    );
+                  else
+                    editor.commands.insertContent(
+                      item.kind === "image"
+                        ? {
+                            type: "image",
+                            attrs: {
+                              assetId: item.id,
+                              alt: item.name,
+                              width: 480,
+                            },
+                          }
+                        : {
+                            type: "attachment",
+                            attrs: {
+                              assetId: item.id,
+                              filename: item.name,
+                              mimeType: item.mimeType,
+                              byteSize: item.size,
+                            },
+                          },
+                    );
+                }
+              }}
+            />
+          )}
           {!readOnly && (
             <KnowledgeActionMenu
               ariaLabel="正文工具"

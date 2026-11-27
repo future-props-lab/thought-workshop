@@ -1,5 +1,18 @@
-import {createRoot} from 'react-dom/client';
-import {CoreWorkspace, configureCorePlatform} from '@fpl/core-ui';
-import '@fpl/core-ui/style.css';
-configureCorePlatform({apiPrefix: '/v1/core', routePrefix: '/core', csrfCookie: 'dsh_thought_workshop_csrf', brandAsset: '/app-icon.svg', assetPrefix:'/core-assets', localBrand:import.meta.env.VITE_FPL_LOCAL_BRAND === '1', product: {name: '思绪工坊', projectsUrl: '/apps/thought-workshop'}});
-createRoot(document.getElementById('root')!).render(<CoreWorkspace />);
+import { fileBrowser } from "@platform/fileBrowser";
+import { createRoot } from "react-dom/client";
+import { CoreWorkspace, configureCorePlatform } from "@fpl/core-ui";
+import "@fpl/core-ui/style.css";
+configureCorePlatform({
+  apiPrefix: "/v1/core",
+  routePrefix: "/core",
+  csrfCookie: "dsh_thought_workshop_csrf",
+  brandAsset: "/app-icon.svg",
+  assetPrefix: "/core-assets",
+  localBrand: import.meta.env.VITE_FPL_LOCAL_BRAND === "1",
+  product: {
+    fileBrowser,
+    name: "思绪工坊",
+    projectsUrl: "/apps/thought-workshop",
+  },
+});
+createRoot(document.getElementById("root")!).render(<CoreWorkspace />);
