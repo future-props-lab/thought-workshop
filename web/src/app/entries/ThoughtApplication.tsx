@@ -103,7 +103,7 @@ function ThoughtContent() {
   const { page, projectId, documentId } = route;
   const utilityBar =
     page === sectionPages.private ? (
-      <WorkshopUtilities application={thought.definition.name} />
+      <WorkshopUtilities />
     ) : undefined;
   const communitySection =
     page === sectionPages.community
@@ -146,12 +146,7 @@ function ThoughtContent() {
         key={owner}
         projectId={projectId}
         documentId={documentId}
-        utilityBar={
-          <WorkshopUtilities
-            application={thought.definition.name}
-            projectId={projectId}
-          />
-        }
+        utilityBar={<WorkshopUtilities />}
         onBack={back}
         onNavigateSection={section}
         onOpenOfficial={(id) => navigate("thought-workshop-official", id)}
