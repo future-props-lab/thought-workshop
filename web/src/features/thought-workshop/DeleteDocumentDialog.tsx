@@ -1,6 +1,6 @@
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useEffect, useId, useRef } from "react";
-import { TriangleAlert, X } from "lucide-react";
+import { Trash2, TriangleAlert, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import "@shared/ui/confirm-dialog.css";
 import "./knowledge-tree.css";
@@ -110,6 +110,7 @@ export function DeleteDocumentDialog({
             disabled={pending}
             onClick={() => void onDeleteSubtree()}
           >
+            {!pending && <Trash2 aria-hidden />}
             {pending ? (
               <LoadingState variant="inline" label="处理中…" />
             ) : (
