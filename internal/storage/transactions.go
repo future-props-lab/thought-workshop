@@ -63,6 +63,13 @@ func perform[T any](ctx context.Context, s *Store, scope operations.Scope, chang
 	return performWithReceipt(ctx, s, scope, changes, write, false)
 }
 func performWithReceipt[T any](ctx context.Context, s *Store, scope operations.Scope, changes []referenceOutcome, write func(*sql.Tx) (T, error), eraseResult bool) (result T, err error) {
+	return performBeforeWrite(ctx, s, scope, changes, nil, write, eraseResult)
+}
+
+// beforeWrite may release/reacquire the caller's gate for a bounded external
+// authority check after reference preparation. The write callback must recheck
+// local versions, and must not perform external calls inside its transaction.
+func performBeforeWrite[T any](ctx context.Context, s *Store, scope operations.Scope, changes []referenceOutcome, beforeWrite func(context.Context) error, write func(*sql.Tx) (T, error), eraseResult bool) (result T, err error) {
 	if s.References == nil {
 		return result, fault.New(503, "thought_retention_unavailable", "素材引用协调器尚未连接")
 	}
@@ -78,6 +85,12 @@ func performWithReceipt[T any](ctx context.Context, s *Store, scope operations.S
 		p, err := s.References.PrepareAttempt(ctx, scope.Owner, assets.ReferenceChange{RequestID: request, Kind: change.Kind, ResourceID: change.ID, Expected: change.Expected, Assets: change.Assets})
 		prepared = append(prepared, p)
 		if err != nil {
+			s.abort(ctx, prepared, err)
+			return result, err
+		}
+	}
+	if beforeWrite != nil {
+		if err := beforeWrite(ctx); err != nil {
 			s.abort(ctx, prepared, err)
 			return result, err
 		}

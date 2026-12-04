@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"time"
 
 	"github.com/future-props-lab/fpl-kit/fault"
 	"github.com/future-props-lab/thought-workshop/internal/community"
@@ -19,7 +20,9 @@ func (access CommunityAccess) current(ctx context.Context) error {
 	if access.Actor.UserID == "" || access.Actor.OwnerID == "" || access.Refresh == nil {
 		return fault.New(503, "account_directory_unavailable", "账号目录尚未连接")
 	}
-	return access.Refresh(ctx)
+	check, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	return access.Refresh(check)
 }
 func (access CommunityAccess) profiles(ctx context.Context, ids, names []string) ([]community.Profile, error) {
 	if len(ids) == 0 && len(names) == 0 {
@@ -28,7 +31,9 @@ func (access CommunityAccess) profiles(ctx context.Context, ids, names []string)
 	if access.Profiles == nil {
 		return nil, fault.New(503, "account_directory_unavailable", "账号目录尚未连接")
 	}
-	return access.Profiles(ctx, ids, names)
+	check, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	return access.Profiles(check, ids, names)
 }
 func communityMissing() error { return fault.New(404, "not_found", "内容不存在或不可访问") }
 

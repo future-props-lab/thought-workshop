@@ -109,7 +109,11 @@ func (s *Store) publishCommunity(ctx context.Context, access CommunityAccess, kn
 	if err != nil {
 		return result, err
 	}
-	defer unlock()
+	defer func() {
+		if unlock != nil {
+			unlock()
+		}
+	}()
 	owner := access.Actor.OwnerID
 	if id != "" {
 		pub, err := getPublication(ctx, s.db, id, false)
@@ -152,7 +156,21 @@ func (s *Store) publishCommunity(ctx context.Context, access CommunityAccess, kn
 		return saved, err
 	}
 	if (exists == 0 && body.Expected != 0) || (exists > 0 && expected != int64(body.Expected)) {
-		config, err := s.CommunityConfig(ctx, access, knowledge)
+		publisher := access.Actor.UserID
+		if exists > 0 {
+			publisher = prior.Publisher
+		}
+		ids, err := publicationDirectoryIDs(ctx, s.db, id, publisher)
+		if err != nil {
+			return result, err
+		}
+		unlock()
+		unlock = nil
+		cached, err := snapshotDirectory(ctx, access, ids, nil)
+		if err != nil {
+			return result, err
+		}
+		config, err := s.CommunityConfig(ctx, cached, knowledge)
 		if err != nil {
 			return result, err
 		}
@@ -183,20 +201,56 @@ func (s *Store) publishCommunity(ctx context.Context, access CommunityAccess, kn
 			return result, fault.New(403, "role_grant_forbidden", "只有平台管理员可以设置角色编辑授权")
 		}
 	}
-	members, err := resolveCommunityMembers(ctx, access, body.Articles)
+	names, err := community.MemberNames(body.Articles)
 	if err != nil {
 		return result, err
 	}
-	if err := access.current(ctx); err != nil {
+	publisher := access.Actor.UserID
+	if exists > 0 {
+		publisher = prior.Publisher
+	}
+	profileIDs, err := publicationDirectoryIDs(ctx, s.db, id, publisher)
+	if err != nil {
 		return result, err
+	}
+	unlock()
+	unlock = nil
+	cached, err := snapshotDirectory(ctx, access, profileIDs, names)
+	if err != nil {
+		return result, err
+	}
+	members, err := resolveCommunityMembers(ctx, cached, body.Articles)
+	if err != nil {
+		return result, err
+	}
+	var permit communityPermit
+	unlock, permit, err = s.lockCommunityFresh(ctx, access)
+	if err != nil {
+		return result, err
+	}
+	if err := checkPublicationVersion(ctx, s.db, id, expected); err != nil {
+		return result, err
+	}
+	freshLibrary, err := loadKnowledge(ctx, s.db, owner, knowledge, false)
+	if err != nil {
+		return result, err
+	}
+	if !reflect.DeepEqual(freshLibrary.CoverID, library.CoverID) {
+		return result, fault.New(409, "revision_conflict", "发布封面已更新，请重新打开后保存")
 	}
 	ids, err := s.cover(ctx, owner, library.CoverID)
 	if err != nil {
 		return result, err
 	}
 	changes := []referenceOutcome{{Kind: "publication", ID: id, Expected: expected, Revision: int64(body.Expected) + 1, Assets: ids}}
-	return perform(ctx, s, scope, changes, func(tx *sql.Tx) (PublicationConfig, error) {
-		if err := access.current(ctx); err != nil {
+	beforeWrite := func(ctx context.Context) error {
+		unlock()
+		unlock = nil
+		unlock, permit, err = s.lockCommunityFresh(ctx, access)
+		return err
+	}
+	return performBeforeWrite(ctx, s, scope, changes, beforeWrite, func(tx *sql.Tx) (PublicationConfig, error) {
+		if err := permit.valid(ctx); err != nil {
 			return result, err
 		}
 		fresh, err := loadKnowledge(ctx, tx, owner, knowledge, false)
@@ -240,108 +294,6 @@ func (s *Store) publishCommunity(ctx context.Context, access CommunityAccess, kn
 				return result, err
 			}
 		}
-		return publicationConfig(ctx, tx, access, owner, knowledge)
-	})
-}
-func (s *Store) CommunitySettings(ctx context.Context, access CommunityAccess, id string, notes []string) ([]community.ArticleConfig, error) {
-	result := []community.ArticleConfig{}
-	if len(notes) < 1 || len(notes) > 2000 {
-		return result, fault.New(422, "validation_error", "文章查询范围无效")
-	}
-	if err := access.current(ctx); err != nil {
-		return result, err
-	}
-	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
-	if err != nil {
-		return result, err
-	}
-	defer tx.Rollback()
-	pub, err := getPublication(ctx, tx, id, true)
-	if err != nil {
-		return result, err
-	}
-	seen := map[string]bool{}
-	for _, note := range notes {
-		if seen[note] {
-			continue
-		}
-		seen[note] = true
-		row, err := articleRole(ctx, tx, pub, access.Actor, note, true, community.Manage)
-		if err != nil {
-			return result, err
-		}
-		value, err := articleConfig(ctx, tx, access, pub, row)
-		if err != nil {
-			return result, err
-		}
-		result = append(result, value)
-	}
-	return result, tx.Commit()
-}
-func (s *Store) CommunityPermissions(ctx context.Context, access CommunityAccess, id, request string, body community.PermissionInput) ([]community.ArticleConfig, error) {
-	result := []community.ArticleConfig{}
-	if err := access.current(ctx); err != nil {
-		return result, err
-	}
-	unlock, err := s.lock(ctx)
-	if err != nil {
-		return result, err
-	}
-	defer unlock()
-	pub, err := getPublication(ctx, s.db, id, true)
-	if err != nil {
-		return result, err
-	}
-	for _, setting := range body.Articles {
-		if _, err := articleRole(ctx, s.db, pub, access.Actor, setting.Note, true, community.Manage); err != nil {
-			return result, err
-		}
-	}
-	members, err := resolveCommunityMembers(ctx, access, body.Articles)
-	if err != nil {
-		return result, err
-	}
-	if err := access.current(ctx); err != nil {
-		return result, err
-	}
-	hash, err := fingerprint(map[string]any{"body": body, "actor": access.Actor.UserID})
-	if err != nil {
-		return result, err
-	}
-	scope := operations.Scope{Owner: pub.Owner, Kind: "thought-publication-permissions", Resource: id, Request: request, Fingerprint: hash}
-	return perform(ctx, s, scope, nil, func(tx *sql.Tx) ([]community.ArticleConfig, error) {
-		if err := access.current(ctx); err != nil {
-			return result, err
-		}
-		current, err := getPublication(ctx, tx, id, true)
-		if err != nil {
-			return result, err
-		}
-		for _, setting := range body.Articles {
-			if _, err := articleRole(ctx, tx, current, access.Actor, setting.Note, true, community.Manage); err != nil {
-				return result, err
-			}
-		}
-		for _, setting := range body.Articles {
-			if err := applyCommunitySettings(ctx, tx, current, setting, members[setting.Note], false); err != nil {
-				return result, err
-			}
-		}
-		if _, err := tx.ExecContext(ctx, "UPDATE thought_publications SET updated_at=? WHERE id=?", now(), id); err != nil {
-			return result, err
-		}
-		for _, setting := range body.Articles {
-			note, _, err := loadNote(ctx, tx, pub.Owner, setting.Note)
-			if err != nil {
-				return result, err
-			}
-			row := publishedRow{Note: note, Revision: int64(setting.Expected) + 1, Visibility: setting.Visibility, Active: setting.Active}
-			value, err := articleConfig(ctx, tx, access, current, row)
-			if err != nil {
-				return result, err
-			}
-			result = append(result, value)
-		}
-		return result, nil
-	})
+		return publicationConfig(ctx, tx, cached, owner, knowledge)
+	}, false)
 }
