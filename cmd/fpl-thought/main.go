@@ -104,6 +104,9 @@ func definition() apphost.Definition {
 		(httpapi.FileBrowser{Store: store}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
 		(assetapi.Content{Store: files}).Install(mux)
+		if err := httpapi.InstallAssistantOperations(mux); err != nil {
+			return nil, nil, errors.Join(err, closeApplication())
+		}
 		return mux, closeApplication, nil
 	}}
 }
