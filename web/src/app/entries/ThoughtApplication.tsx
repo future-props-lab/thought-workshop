@@ -8,7 +8,10 @@ import {
 } from "react";
 import { useStudioSession } from "@app/StudioSession";
 import { WorkshopUtilities } from "@app/layout/StudioGlobalHeader";
-import { AmadeusPageProvider } from "@features/amadeus/PageProvider";
+import {
+  AmadeusPageProvider,
+  AmadeusWorkspace,
+} from "@features/amadeus/PageProvider";
 import {
   useAccountId,
   useAccountPermission,
@@ -52,6 +55,7 @@ function currentPath() {
 }
 
 function ThoughtContent() {
+  // All authenticated pages participate, including ordinary browser tabs.
   const owner = useAccountId();
   const writable = useAccountPermission("content.write");
   const protection = useNavigationProtection();
@@ -102,9 +106,7 @@ function ThoughtContent() {
     );
   const { page, projectId, documentId } = route;
   const utilityBar =
-    page === sectionPages.private ? (
-      <WorkshopUtilities />
-    ) : undefined;
+    page === sectionPages.private ? <WorkshopUtilities /> : undefined;
   const communitySection =
     page === sectionPages.community
       ? "community"
@@ -188,14 +190,23 @@ function ThoughtContent() {
 
 export default function ThoughtApplication() {
   const session = useStudioSession();
+  const assistantOnly = location.pathname.replace(/\/+$/, "") === "/amadeus";
   return (
     <RuntimeAccessProvider>
-      <AmadeusPageProvider key={session.me.user.id} session={session}>
+      <AmadeusPageProvider
+        key={session.me.user.id}
+        session={session}
+        workspaceOnly={assistantOnly}
+      >
         <NavigationProtection>
           <ApplicationUpdate />
-          <ApplicationPage>
-            <ThoughtContent />
-          </ApplicationPage>
+          {assistantOnly ? (
+            <AmadeusWorkspace session={session} />
+          ) : (
+            <ApplicationPage>
+              <ThoughtContent />
+            </ApplicationPage>
+          )}
         </NavigationProtection>
       </AmadeusPageProvider>
     </RuntimeAccessProvider>
