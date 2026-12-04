@@ -16,13 +16,14 @@ import (
 	"github.com/future-props-lab/fpl-core/apphost/assets"
 	"github.com/future-props-lab/fpl-core/apphost/dispatch"
 	"github.com/future-props-lab/fpl-core/apphost/retention"
+	"github.com/future-props-lab/fpl-core/protocol"
 	"github.com/future-props-lab/thought-workshop/internal/httpapi"
 	"github.com/future-props-lab/thought-workshop/internal/schema"
 	"github.com/future-props-lab/thought-workshop/internal/storage"
 )
 
 func definition() apphost.Definition {
-	return apphost.Definition{ApplicationID: "dsh-thought-workshop", Version: "0.6.0-dev", Port: 9363, Initialize: func(ctx context.Context, root string) error {
+	return apphost.Definition{ApplicationID: "dsh-thought-workshop", Version: "0.6.0-dev", Port: 9363, Editors: true, Initialize: func(ctx context.Context, root string) error {
 		if err := schema.Initialize(ctx, root); err != nil {
 			return err
 		}
@@ -83,6 +84,21 @@ func definition() apphost.Definition {
 		group.Go(func() { files.RunCleanup(workers) })
 		group.Go(func() { store.RunImportOutcomes(workers) })
 		closeApplication := func() error { cancel(); group.Wait(); return cleanup() }
+		runtime.Editors.Configure(storage.EditorFlush, func(ctx context.Context) ([]protocol.LifecycleBlocker, error) {
+			local, err := store.LifecycleBlockers(ctx)
+			if err != nil {
+				return nil, err
+			}
+			calls, err := dispatchDB.LifecycleBlockers(ctx)
+			if err != nil {
+				return nil, err
+			}
+			jobs, err := ownedLifecycleJobs(ctx, filesDB, renderDB)
+			if err != nil {
+				return nil, err
+			}
+			return append(append(local, calls...), jobs...), nil
+		})
 		mux := http.NewServeMux()
 		(httpapi.Thought{Store: store, Models: runtime.Core, Accounts: runtime.Core, Staging: filepath.Join(runtime.Root, "staging")}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
