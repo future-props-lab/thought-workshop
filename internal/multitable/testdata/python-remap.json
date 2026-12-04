@@ -1,0 +1,1630 @@
+[
+  {
+    "name": "all references remap",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic SQL",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "number",
+              "name": "number",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "status",
+              "name": "status",
+              "type": "single",
+              "position": 2,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Z label",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "b",
+                  "label": "A 'label",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "tags",
+              "name": "tags",
+              "type": "multi",
+              "position": 3,
+              "options": [
+                {
+                  "id": "one",
+                  "label": "北京 STRAßE",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "two",
+                  "label": "第二项",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "people",
+              "name": "people",
+              "type": "person",
+              "position": 4,
+              "options": [],
+              "config": {
+                "allow_multiple": true
+              }
+            },
+            {
+              "id": "checked",
+              "name": "checked",
+              "type": "checkbox",
+              "position": 5,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "linked",
+              "name": "linked",
+              "type": "note",
+              "position": 6,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "files",
+              "name": "files",
+              "type": "attachment",
+              "position": 7,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "date",
+              "name": "date",
+              "type": "date",
+              "position": 8,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [
+                  {
+                    "field_id": "linked",
+                    "operator": "contains",
+                    "value": "note"
+                  }
+                ],
+                "filter_mode": "all",
+                "sorts": [
+                  {
+                    "field_id": "number",
+                    "direction": "desc"
+                  }
+                ],
+                "group_field_id": "status",
+                "column_order": [
+                  "name",
+                  "number"
+                ],
+                "hidden_fields": [
+                  "files"
+                ],
+                "column_widths": {
+                  "name": 200
+                },
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": [
+                  {
+                    "id": "color",
+                    "field_id": "files",
+                    "operator": "eq",
+                    "value": [
+                      "file"
+                    ],
+                    "color": "#112233"
+                  }
+                ]
+              }
+            }
+          ],
+          "groups": [
+            {
+              "id": "group",
+              "name": "Grouped",
+              "field_ids": [
+                "number",
+                "status"
+              ]
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "a",
+            "position": 3,
+            "values": {
+              "name": "Literal %_ / row",
+              "number": 2.0,
+              "status": "a",
+              "tags": [
+                "one"
+              ],
+              "people": [
+                "member"
+              ],
+              "checked": true,
+              "linked": [
+                "note"
+              ],
+              "files": [
+                "file"
+              ],
+              "date": "2024-02-29"
+            }
+          },
+          {
+            "id": "b",
+            "position": 1,
+            "values": {
+              "name": "北京",
+              "number": 10.0,
+              "status": "b",
+              "tags": [
+                "two",
+                "one"
+              ],
+              "people": [
+                "other"
+              ],
+              "checked": false,
+              "date": "2025-01-01"
+            }
+          },
+          {
+            "id": "c",
+            "position": 1,
+            "values": {
+              "name": "Empty",
+              "number": null,
+              "status": null,
+              "tags": [],
+              "people": null,
+              "checked": null
+            }
+          },
+          {
+            "id": "d",
+            "position": 0,
+            "values": {
+              "name": null,
+              "number": -1.0,
+              "status": "a",
+              "tags": [
+                "two"
+              ],
+              "people": [
+                "member",
+                "other"
+              ],
+              "checked": true
+            }
+          },
+          {
+            "id": "e",
+            "position": 5,
+            "values": {}
+          },
+          {
+            "id": "f",
+            "position": 2,
+            "values": {
+              "name": "Case ASCII",
+              "number": 2.5,
+              "status": "b",
+              "tags": [
+                "one"
+              ],
+              "people": [
+                "other"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "mapping": {
+      "table": "copy_table",
+      "name": "copy_name",
+      "number": "copy_number",
+      "status": "copy_status",
+      "tags": "copy_tags",
+      "people": "copy_people",
+      "checked": "copy_checked",
+      "linked": "copy_linked",
+      "files": "copy_files",
+      "date": "copy_date",
+      "grid": "copy_grid",
+      "a": "copy_a",
+      "b": "copy_b",
+      "c": "copy_c",
+      "d": "copy_d",
+      "e": "copy_e",
+      "f": "copy_f"
+    },
+    "notes": {
+      "note": "new-note"
+    },
+    "assets": {
+      "file": "new-file"
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "copy_table",
+          "name": "Synthetic SQL",
+          "position": 0,
+          "fields": [
+            {
+              "id": "copy_name",
+              "name": "name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_number",
+              "name": "number",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_status",
+              "name": "status",
+              "type": "single",
+              "position": 2,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Z label",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "b",
+                  "label": "A 'label",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "copy_tags",
+              "name": "tags",
+              "type": "multi",
+              "position": 3,
+              "options": [
+                {
+                  "id": "one",
+                  "label": "北京 STRAßE",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "two",
+                  "label": "第二项",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "copy_people",
+              "name": "people",
+              "type": "person",
+              "position": 4,
+              "options": [],
+              "config": {
+                "allow_multiple": true
+              }
+            },
+            {
+              "id": "copy_checked",
+              "name": "checked",
+              "type": "checkbox",
+              "position": 5,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_linked",
+              "name": "linked",
+              "type": "note",
+              "position": 6,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_files",
+              "name": "files",
+              "type": "attachment",
+              "position": 7,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_date",
+              "name": "date",
+              "type": "date",
+              "position": 8,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "copy_grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [
+                  {
+                    "field_id": "copy_linked",
+                    "operator": "contains",
+                    "value": "new-note"
+                  }
+                ],
+                "filter_mode": "all",
+                "sorts": [
+                  {
+                    "field_id": "copy_number",
+                    "direction": "desc"
+                  }
+                ],
+                "group_field_id": "copy_status",
+                "column_order": [
+                  "copy_name",
+                  "copy_number"
+                ],
+                "hidden_fields": [
+                  "copy_files"
+                ],
+                "column_widths": {
+                  "copy_name": 200
+                },
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": [
+                  {
+                    "id": "color",
+                    "field_id": "copy_files",
+                    "operator": "eq",
+                    "value": [
+                      "new-file"
+                    ],
+                    "color": "#112233"
+                  }
+                ]
+              }
+            }
+          ],
+          "groups": [
+            {
+              "id": "group",
+              "name": "Grouped",
+              "field_ids": [
+                "copy_number",
+                "copy_status"
+              ]
+            }
+          ]
+        }
+      ],
+      "records": {
+        "copy_table": [
+          {
+            "id": "copy_a",
+            "position": 3,
+            "values": {
+              "copy_name": "Literal %_ / row",
+              "copy_number": 2.0,
+              "copy_status": "a",
+              "copy_tags": [
+                "one"
+              ],
+              "copy_people": [
+                "member"
+              ],
+              "copy_checked": true,
+              "copy_linked": [
+                "new-note"
+              ],
+              "copy_files": [
+                "new-file"
+              ],
+              "copy_date": "2024-02-29"
+            }
+          },
+          {
+            "id": "copy_b",
+            "position": 1,
+            "values": {
+              "copy_name": "北京",
+              "copy_number": 10.0,
+              "copy_status": "b",
+              "copy_tags": [
+                "two",
+                "one"
+              ],
+              "copy_people": [
+                "other"
+              ],
+              "copy_checked": false,
+              "copy_date": "2025-01-01"
+            }
+          },
+          {
+            "id": "copy_c",
+            "position": 1,
+            "values": {
+              "copy_name": "Empty",
+              "copy_number": null,
+              "copy_status": null,
+              "copy_tags": [],
+              "copy_people": null,
+              "copy_checked": null
+            }
+          },
+          {
+            "id": "copy_d",
+            "position": 0,
+            "values": {
+              "copy_name": null,
+              "copy_number": -1.0,
+              "copy_status": "a",
+              "copy_tags": [
+                "two"
+              ],
+              "copy_people": [
+                "member",
+                "other"
+              ],
+              "copy_checked": true
+            }
+          },
+          {
+            "id": "copy_e",
+            "position": 5,
+            "values": {}
+          },
+          {
+            "id": "copy_f",
+            "position": 2,
+            "values": {
+              "copy_name": "Case ASCII",
+              "copy_number": 2.5,
+              "copy_status": "b",
+              "copy_tags": [
+                "one"
+              ],
+              "copy_people": [
+                "other"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "missing external references omitted",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic SQL",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "number",
+              "name": "number",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "status",
+              "name": "status",
+              "type": "single",
+              "position": 2,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Z label",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "b",
+                  "label": "A 'label",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "tags",
+              "name": "tags",
+              "type": "multi",
+              "position": 3,
+              "options": [
+                {
+                  "id": "one",
+                  "label": "北京 STRAßE",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "two",
+                  "label": "第二项",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "people",
+              "name": "people",
+              "type": "person",
+              "position": 4,
+              "options": [],
+              "config": {
+                "allow_multiple": true
+              }
+            },
+            {
+              "id": "checked",
+              "name": "checked",
+              "type": "checkbox",
+              "position": 5,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "linked",
+              "name": "linked",
+              "type": "note",
+              "position": 6,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "files",
+              "name": "files",
+              "type": "attachment",
+              "position": 7,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "date",
+              "name": "date",
+              "type": "date",
+              "position": 8,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [
+                  {
+                    "field_id": "linked",
+                    "operator": "contains",
+                    "value": "note"
+                  }
+                ],
+                "filter_mode": "all",
+                "sorts": [
+                  {
+                    "field_id": "number",
+                    "direction": "desc"
+                  }
+                ],
+                "group_field_id": "status",
+                "column_order": [
+                  "name",
+                  "number"
+                ],
+                "hidden_fields": [
+                  "files"
+                ],
+                "column_widths": {
+                  "name": 200
+                },
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": [
+                  {
+                    "id": "color",
+                    "field_id": "files",
+                    "operator": "eq",
+                    "value": [
+                      "file"
+                    ],
+                    "color": "#112233"
+                  }
+                ]
+              }
+            }
+          ],
+          "groups": [
+            {
+              "id": "group",
+              "name": "Grouped",
+              "field_ids": [
+                "number",
+                "status"
+              ]
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "a",
+            "position": 3,
+            "values": {
+              "name": "Literal %_ / row",
+              "number": 2.0,
+              "status": "a",
+              "tags": [
+                "one"
+              ],
+              "people": [
+                "member"
+              ],
+              "checked": true,
+              "linked": [
+                "note"
+              ],
+              "files": [
+                "file"
+              ],
+              "date": "2024-02-29"
+            }
+          },
+          {
+            "id": "b",
+            "position": 1,
+            "values": {
+              "name": "北京",
+              "number": 10.0,
+              "status": "b",
+              "tags": [
+                "two",
+                "one"
+              ],
+              "people": [
+                "other"
+              ],
+              "checked": false,
+              "date": "2025-01-01"
+            }
+          },
+          {
+            "id": "c",
+            "position": 1,
+            "values": {
+              "name": "Empty",
+              "number": null,
+              "status": null,
+              "tags": [],
+              "people": null,
+              "checked": null
+            }
+          },
+          {
+            "id": "d",
+            "position": 0,
+            "values": {
+              "name": null,
+              "number": -1.0,
+              "status": "a",
+              "tags": [
+                "two"
+              ],
+              "people": [
+                "member",
+                "other"
+              ],
+              "checked": true
+            }
+          },
+          {
+            "id": "e",
+            "position": 5,
+            "values": {}
+          },
+          {
+            "id": "f",
+            "position": 2,
+            "values": {
+              "name": "Case ASCII",
+              "number": 2.5,
+              "status": "b",
+              "tags": [
+                "one"
+              ],
+              "people": [
+                "other"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "mapping": {
+      "table": "copy_table",
+      "name": "copy_name",
+      "number": "copy_number",
+      "status": "copy_status",
+      "tags": "copy_tags",
+      "people": "copy_people",
+      "checked": "copy_checked",
+      "linked": "copy_linked",
+      "files": "copy_files",
+      "date": "copy_date",
+      "grid": "copy_grid",
+      "a": "copy_a",
+      "b": "copy_b",
+      "c": "copy_c",
+      "d": "copy_d",
+      "e": "copy_e",
+      "f": "copy_f"
+    },
+    "notes": {},
+    "assets": {},
+    "expected": {
+      "tables": [
+        {
+          "id": "copy_table",
+          "name": "Synthetic SQL",
+          "position": 0,
+          "fields": [
+            {
+              "id": "copy_name",
+              "name": "name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_number",
+              "name": "number",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_status",
+              "name": "status",
+              "type": "single",
+              "position": 2,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Z label",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "b",
+                  "label": "A 'label",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "copy_tags",
+              "name": "tags",
+              "type": "multi",
+              "position": 3,
+              "options": [
+                {
+                  "id": "one",
+                  "label": "北京 STRAßE",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "two",
+                  "label": "第二项",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "copy_people",
+              "name": "people",
+              "type": "person",
+              "position": 4,
+              "options": [],
+              "config": {
+                "allow_multiple": true
+              }
+            },
+            {
+              "id": "copy_checked",
+              "name": "checked",
+              "type": "checkbox",
+              "position": 5,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_linked",
+              "name": "linked",
+              "type": "note",
+              "position": 6,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_files",
+              "name": "files",
+              "type": "attachment",
+              "position": 7,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_date",
+              "name": "date",
+              "type": "date",
+              "position": 8,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "copy_grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [
+                  {
+                    "field_id": "copy_linked",
+                    "operator": "contains",
+                    "value": "note"
+                  }
+                ],
+                "filter_mode": "all",
+                "sorts": [
+                  {
+                    "field_id": "copy_number",
+                    "direction": "desc"
+                  }
+                ],
+                "group_field_id": "copy_status",
+                "column_order": [
+                  "copy_name",
+                  "copy_number"
+                ],
+                "hidden_fields": [
+                  "copy_files"
+                ],
+                "column_widths": {
+                  "copy_name": 200
+                },
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": [
+                  {
+                    "id": "color",
+                    "field_id": "copy_files",
+                    "operator": "eq",
+                    "value": [],
+                    "color": "#112233"
+                  }
+                ]
+              }
+            }
+          ],
+          "groups": [
+            {
+              "id": "group",
+              "name": "Grouped",
+              "field_ids": [
+                "copy_number",
+                "copy_status"
+              ]
+            }
+          ]
+        }
+      ],
+      "records": {
+        "copy_table": [
+          {
+            "id": "copy_a",
+            "position": 3,
+            "values": {
+              "copy_name": "Literal %_ / row",
+              "copy_number": 2.0,
+              "copy_status": "a",
+              "copy_tags": [
+                "one"
+              ],
+              "copy_people": [
+                "member"
+              ],
+              "copy_checked": true,
+              "copy_linked": [],
+              "copy_files": [],
+              "copy_date": "2024-02-29"
+            }
+          },
+          {
+            "id": "copy_b",
+            "position": 1,
+            "values": {
+              "copy_name": "北京",
+              "copy_number": 10.0,
+              "copy_status": "b",
+              "copy_tags": [
+                "two",
+                "one"
+              ],
+              "copy_people": [
+                "other"
+              ],
+              "copy_checked": false,
+              "copy_date": "2025-01-01"
+            }
+          },
+          {
+            "id": "copy_c",
+            "position": 1,
+            "values": {
+              "copy_name": "Empty",
+              "copy_number": null,
+              "copy_status": null,
+              "copy_tags": [],
+              "copy_people": null,
+              "copy_checked": null
+            }
+          },
+          {
+            "id": "copy_d",
+            "position": 0,
+            "values": {
+              "copy_name": null,
+              "copy_number": -1.0,
+              "copy_status": "a",
+              "copy_tags": [
+                "two"
+              ],
+              "copy_people": [
+                "member",
+                "other"
+              ],
+              "copy_checked": true
+            }
+          },
+          {
+            "id": "copy_e",
+            "position": 5,
+            "values": {}
+          },
+          {
+            "id": "copy_f",
+            "position": 2,
+            "values": {
+              "copy_name": "Case ASCII",
+              "copy_number": 2.5,
+              "copy_status": "b",
+              "copy_tags": [
+                "one"
+              ],
+              "copy_people": [
+                "other"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "same-account references kept",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic SQL",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "number",
+              "name": "number",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "status",
+              "name": "status",
+              "type": "single",
+              "position": 2,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Z label",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "b",
+                  "label": "A 'label",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "tags",
+              "name": "tags",
+              "type": "multi",
+              "position": 3,
+              "options": [
+                {
+                  "id": "one",
+                  "label": "北京 STRAßE",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "two",
+                  "label": "第二项",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "people",
+              "name": "people",
+              "type": "person",
+              "position": 4,
+              "options": [],
+              "config": {
+                "allow_multiple": true
+              }
+            },
+            {
+              "id": "checked",
+              "name": "checked",
+              "type": "checkbox",
+              "position": 5,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "linked",
+              "name": "linked",
+              "type": "note",
+              "position": 6,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "files",
+              "name": "files",
+              "type": "attachment",
+              "position": 7,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "date",
+              "name": "date",
+              "type": "date",
+              "position": 8,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [
+                  {
+                    "field_id": "linked",
+                    "operator": "contains",
+                    "value": "note"
+                  }
+                ],
+                "filter_mode": "all",
+                "sorts": [
+                  {
+                    "field_id": "number",
+                    "direction": "desc"
+                  }
+                ],
+                "group_field_id": "status",
+                "column_order": [
+                  "name",
+                  "number"
+                ],
+                "hidden_fields": [
+                  "files"
+                ],
+                "column_widths": {
+                  "name": 200
+                },
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": [
+                  {
+                    "id": "color",
+                    "field_id": "files",
+                    "operator": "eq",
+                    "value": [
+                      "file"
+                    ],
+                    "color": "#112233"
+                  }
+                ]
+              }
+            }
+          ],
+          "groups": [
+            {
+              "id": "group",
+              "name": "Grouped",
+              "field_ids": [
+                "number",
+                "status"
+              ]
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "a",
+            "position": 3,
+            "values": {
+              "name": "Literal %_ / row",
+              "number": 2.0,
+              "status": "a",
+              "tags": [
+                "one"
+              ],
+              "people": [
+                "member"
+              ],
+              "checked": true,
+              "linked": [
+                "note"
+              ],
+              "files": [
+                "file"
+              ],
+              "date": "2024-02-29"
+            }
+          },
+          {
+            "id": "b",
+            "position": 1,
+            "values": {
+              "name": "北京",
+              "number": 10.0,
+              "status": "b",
+              "tags": [
+                "two",
+                "one"
+              ],
+              "people": [
+                "other"
+              ],
+              "checked": false,
+              "date": "2025-01-01"
+            }
+          },
+          {
+            "id": "c",
+            "position": 1,
+            "values": {
+              "name": "Empty",
+              "number": null,
+              "status": null,
+              "tags": [],
+              "people": null,
+              "checked": null
+            }
+          },
+          {
+            "id": "d",
+            "position": 0,
+            "values": {
+              "name": null,
+              "number": -1.0,
+              "status": "a",
+              "tags": [
+                "two"
+              ],
+              "people": [
+                "member",
+                "other"
+              ],
+              "checked": true
+            }
+          },
+          {
+            "id": "e",
+            "position": 5,
+            "values": {}
+          },
+          {
+            "id": "f",
+            "position": 2,
+            "values": {
+              "name": "Case ASCII",
+              "number": 2.5,
+              "status": "b",
+              "tags": [
+                "one"
+              ],
+              "people": [
+                "other"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "mapping": {
+      "table": "copy_table",
+      "name": "copy_name",
+      "number": "copy_number",
+      "status": "copy_status",
+      "tags": "copy_tags",
+      "people": "copy_people",
+      "checked": "copy_checked",
+      "linked": "copy_linked",
+      "files": "copy_files",
+      "date": "copy_date",
+      "grid": "copy_grid",
+      "a": "copy_a",
+      "b": "copy_b",
+      "c": "copy_c",
+      "d": "copy_d",
+      "e": "copy_e",
+      "f": "copy_f"
+    },
+    "notes": {
+      "note": "note"
+    },
+    "assets": {
+      "file": "file"
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "copy_table",
+          "name": "Synthetic SQL",
+          "position": 0,
+          "fields": [
+            {
+              "id": "copy_name",
+              "name": "name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_number",
+              "name": "number",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_status",
+              "name": "status",
+              "type": "single",
+              "position": 2,
+              "options": [
+                {
+                  "id": "a",
+                  "label": "Z label",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "b",
+                  "label": "A 'label",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "copy_tags",
+              "name": "tags",
+              "type": "multi",
+              "position": 3,
+              "options": [
+                {
+                  "id": "one",
+                  "label": "北京 STRAßE",
+                  "color": "#7c89c9"
+                },
+                {
+                  "id": "two",
+                  "label": "第二项",
+                  "color": "#7c89c9"
+                }
+              ],
+              "config": {}
+            },
+            {
+              "id": "copy_people",
+              "name": "people",
+              "type": "person",
+              "position": 4,
+              "options": [],
+              "config": {
+                "allow_multiple": true
+              }
+            },
+            {
+              "id": "copy_checked",
+              "name": "checked",
+              "type": "checkbox",
+              "position": 5,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_linked",
+              "name": "linked",
+              "type": "note",
+              "position": 6,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_files",
+              "name": "files",
+              "type": "attachment",
+              "position": 7,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "copy_date",
+              "name": "date",
+              "type": "date",
+              "position": 8,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "copy_grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [
+                  {
+                    "field_id": "copy_linked",
+                    "operator": "contains",
+                    "value": "note"
+                  }
+                ],
+                "filter_mode": "all",
+                "sorts": [
+                  {
+                    "field_id": "copy_number",
+                    "direction": "desc"
+                  }
+                ],
+                "group_field_id": "copy_status",
+                "column_order": [
+                  "copy_name",
+                  "copy_number"
+                ],
+                "hidden_fields": [
+                  "copy_files"
+                ],
+                "column_widths": {
+                  "copy_name": 200
+                },
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": [
+                  {
+                    "id": "color",
+                    "field_id": "copy_files",
+                    "operator": "eq",
+                    "value": [
+                      "file"
+                    ],
+                    "color": "#112233"
+                  }
+                ]
+              }
+            }
+          ],
+          "groups": [
+            {
+              "id": "group",
+              "name": "Grouped",
+              "field_ids": [
+                "copy_number",
+                "copy_status"
+              ]
+            }
+          ]
+        }
+      ],
+      "records": {
+        "copy_table": [
+          {
+            "id": "copy_a",
+            "position": 3,
+            "values": {
+              "copy_name": "Literal %_ / row",
+              "copy_number": 2.0,
+              "copy_status": "a",
+              "copy_tags": [
+                "one"
+              ],
+              "copy_people": [
+                "member"
+              ],
+              "copy_checked": true,
+              "copy_linked": [
+                "note"
+              ],
+              "copy_files": [
+                "file"
+              ],
+              "copy_date": "2024-02-29"
+            }
+          },
+          {
+            "id": "copy_b",
+            "position": 1,
+            "values": {
+              "copy_name": "北京",
+              "copy_number": 10.0,
+              "copy_status": "b",
+              "copy_tags": [
+                "two",
+                "one"
+              ],
+              "copy_people": [
+                "other"
+              ],
+              "copy_checked": false,
+              "copy_date": "2025-01-01"
+            }
+          },
+          {
+            "id": "copy_c",
+            "position": 1,
+            "values": {
+              "copy_name": "Empty",
+              "copy_number": null,
+              "copy_status": null,
+              "copy_tags": [],
+              "copy_people": null,
+              "copy_checked": null
+            }
+          },
+          {
+            "id": "copy_d",
+            "position": 0,
+            "values": {
+              "copy_name": null,
+              "copy_number": -1.0,
+              "copy_status": "a",
+              "copy_tags": [
+                "two"
+              ],
+              "copy_people": [
+                "member",
+                "other"
+              ],
+              "copy_checked": true
+            }
+          },
+          {
+            "id": "copy_e",
+            "position": 5,
+            "values": {}
+          },
+          {
+            "id": "copy_f",
+            "position": 2,
+            "values": {
+              "copy_name": "Case ASCII",
+              "copy_number": 2.5,
+              "copy_status": "b",
+              "copy_tags": [
+                "one"
+              ],
+              "copy_people": [
+                "other"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+]

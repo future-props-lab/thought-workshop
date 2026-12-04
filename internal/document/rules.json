@@ -1,0 +1,430 @@
+{
+  "NODES": [
+    "attachment",
+    "blockMath",
+    "blockquote",
+    "bulletList",
+    "callout",
+    "canvas",
+    "cardGrid",
+    "codeBlock",
+    "details",
+    "detailsContent",
+    "detailsSummary",
+    "doc",
+    "documentCard",
+    "documentDirectory",
+    "documentReference",
+    "hardBreak",
+    "heading",
+    "horizontalRule",
+    "image",
+    "inlineMath",
+    "listItem",
+    "mermaid",
+    "multitableView",
+    "orderedList",
+    "paragraph",
+    "table",
+    "tableCell",
+    "tableHeader",
+    "tableRow",
+    "taskItem",
+    "taskList",
+    "text"
+  ],
+  "MARKS": [
+    "bold",
+    "code",
+    "highlight",
+    "italic",
+    "link",
+    "strike",
+    "textStyle",
+    "underline"
+  ],
+  "INLINE": [
+    "documentReference",
+    "hardBreak",
+    "inlineMath",
+    "text"
+  ],
+  "BLOCKS": [
+    "attachment",
+    "blockMath",
+    "blockquote",
+    "bulletList",
+    "callout",
+    "canvas",
+    "cardGrid",
+    "codeBlock",
+    "details",
+    "documentCard",
+    "documentDirectory",
+    "heading",
+    "horizontalRule",
+    "image",
+    "mermaid",
+    "multitableView",
+    "orderedList",
+    "paragraph",
+    "table",
+    "taskList"
+  ],
+  "ATTRS": {
+    "multitableView": [
+      "noteId",
+      "tableId",
+      "viewId"
+    ],
+    "paragraph": [
+      "textAlign"
+    ],
+    "heading": [
+      "level",
+      "textAlign"
+    ],
+    "orderedList": [
+      "start",
+      "type"
+    ],
+    "taskItem": [
+      "checked"
+    ],
+    "codeBlock": [
+      "language"
+    ],
+    "tableCell": [
+      "align",
+      "colspan",
+      "colwidth",
+      "rowspan"
+    ],
+    "tableHeader": [
+      "align",
+      "colspan",
+      "colwidth",
+      "rowspan"
+    ],
+    "attachment": [
+      "assetId",
+      "byteSize",
+      "filename",
+      "mimeType"
+    ],
+    "image": [
+      "align",
+      "alt",
+      "assetId",
+      "caption",
+      "cropHeight",
+      "cropLeft",
+      "cropTop",
+      "cropWidth",
+      "height",
+      "title",
+      "width"
+    ],
+    "details": [
+      "open"
+    ],
+    "inlineMath": [
+      "latex"
+    ],
+    "blockMath": [
+      "latex"
+    ],
+    "mermaid": [
+      "source"
+    ],
+    "canvas": [
+      "scene"
+    ],
+    "callout": [
+      "title",
+      "variant"
+    ],
+    "documentCard": [
+      "documentId",
+      "eyebrow",
+      "kind",
+      "libraryId",
+      "noteId",
+      "style"
+    ],
+    "documentDirectory": [
+      "parentId",
+      "style"
+    ],
+    "documentReference": [
+      "customLabel",
+      "documentId",
+      "kind",
+      "label",
+      "libraryId",
+      "noteId"
+    ],
+    "textStyle": [
+      "backgroundColor",
+      "color",
+      "fontFamily",
+      "fontSize"
+    ],
+    "highlight": [
+      "color"
+    ],
+    "link": [
+      "class",
+      "href",
+      "rel",
+      "target",
+      "title"
+    ]
+  },
+  "CHILDREN": {
+    "cardGrid": [
+      "documentCard"
+    ],
+    "doc": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "blockquote": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "callout": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "tableCell": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "tableHeader": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "detailsContent": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "listItem": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "taskItem": [
+      "attachment",
+      "blockMath",
+      "blockquote",
+      "bulletList",
+      "callout",
+      "canvas",
+      "cardGrid",
+      "codeBlock",
+      "details",
+      "documentCard",
+      "documentDirectory",
+      "heading",
+      "horizontalRule",
+      "image",
+      "mermaid",
+      "multitableView",
+      "orderedList",
+      "paragraph",
+      "table",
+      "taskList"
+    ],
+    "paragraph": [
+      "documentReference",
+      "hardBreak",
+      "inlineMath",
+      "text"
+    ],
+    "heading": [
+      "documentReference",
+      "hardBreak",
+      "inlineMath",
+      "text"
+    ],
+    "detailsSummary": [
+      "documentReference",
+      "hardBreak",
+      "inlineMath",
+      "text"
+    ],
+    "bulletList": [
+      "listItem"
+    ],
+    "orderedList": [
+      "listItem"
+    ],
+    "taskList": [
+      "taskItem"
+    ],
+    "table": [
+      "tableRow"
+    ],
+    "tableRow": [
+      "tableCell",
+      "tableHeader"
+    ],
+    "details": [
+      "detailsContent",
+      "detailsSummary"
+    ],
+    "codeBlock": [
+      "text"
+    ]
+  },
+  "CANVAS_KINDS": [
+    "diamond",
+    "ellipse",
+    "frame",
+    "icon",
+    "image",
+    "rectangle",
+    "rounded",
+    "text"
+  ],
+  "CANVAS_ICONS": [
+    "clock",
+    "cloud",
+    "code",
+    "cpu",
+    "database",
+    "file",
+    "globe",
+    "lock",
+    "mail",
+    "network",
+    "server",
+    "user"
+  ]
+}

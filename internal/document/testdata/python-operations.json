@@ -1,0 +1,1188 @@
+[
+  {
+    "name": "replace Unicode code point",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "replace_text",
+          "path": [
+            0,
+            0
+          ],
+          "start": 2,
+          "end": 3,
+          "text": "✅"
+        }
+      ]
+    },
+    "fingerprint": "67f2fade7d4c19b91d6566146307a049a9335df419f9aac69a64e2af3df7a089",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文✅ test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "append text to existing node",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "replace_text",
+          "path": [
+            0,
+            0
+          ],
+          "start": 8,
+          "text": "!"
+        }
+      ]
+    },
+    "fingerprint": "852f71aa57a70918953b18ba59c975850d56dc33569d8e159d87751eef00b0c7",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test!"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "remove complete text node keeps empty paragraph",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "replace_text",
+          "path": [
+            0,
+            0
+          ],
+          "start": 0,
+          "text": ""
+        }
+      ]
+    },
+    "fingerprint": "c6e1561545f87bdbde464f3f755742e47b7dfd4842361d1198a28b47db54d528",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": []
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "text range too large",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "replace_text",
+          "path": [
+            0,
+            0
+          ],
+          "end": 100,
+          "text": "x"
+        }
+      ]
+    },
+    "fingerprint": "a34059628a5f23aeeca3893782c5e79a925e8253a0f15d4a83cfac3252828b88",
+    "valid": false
+  },
+  {
+    "name": "text operation requires text node",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "replace_text",
+          "path": [
+            0
+          ],
+          "text": "x"
+        }
+      ]
+    },
+    "fingerprint": "f1cb13b52dfe108af14a893d75e876c9133049c69efc31343a1fffb943e3f16b",
+    "valid": false
+  },
+  {
+    "name": "insert editable heading",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "insert",
+          "path": [
+            0
+          ],
+          "value": {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Heading"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "fingerprint": "fcd241bcc77c87de80c2ab00334ded5c9b01d10eb235271e7a3e0b1c835b41cf",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Heading"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "insert at end",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "insert",
+          "path": [
+            2
+          ],
+          "value": {
+            "type": "horizontalRule"
+          }
+        }
+      ]
+    },
+    "fingerprint": "f3ade5f799424b25589c07d8e8b5e22152fbe9642a1077bb7bc8f287715bfce4",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        },
+        {
+          "type": "horizontalRule"
+        }
+      ]
+    }
+  },
+  {
+    "name": "insert outside range rejected",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "insert",
+          "path": [
+            3
+          ],
+          "value": {
+            "type": "paragraph"
+          }
+        }
+      ]
+    },
+    "fingerprint": "5f217795341a7d35fb06562e99273cb52c16d42bac637d9346ebf6bd21158b7d",
+    "valid": false
+  },
+  {
+    "name": "replace whole subtree",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "replace",
+          "path": [
+            0
+          ],
+          "value": {
+            "type": "codeBlock",
+            "content": [
+              {
+                "type": "text",
+                "text": "native Go"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "fingerprint": "1f61d686eb0e476f5f5c8a20dbe924c0689d7c1430d91af7c3277cf02024d72c",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "codeBlock",
+          "content": [
+            {
+              "type": "text",
+              "text": "native Go"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "remove paragraph",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "remove",
+          "path": [
+            0
+          ]
+        }
+      ]
+    },
+    "fingerprint": "ec3a57306b46c751f54e1a6d6fd07b5eec7b1876781100d04ed963428a9bbd92",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "move within same siblings",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "move",
+          "path": [
+            0
+          ],
+          "target_index": 1
+        }
+      ]
+    },
+    "fingerprint": "01308ce708ed108b81423b9c5032ad2ebbf9ac9f45a1f2406368843fdbbcf428",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "move requires valid destination",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "move",
+          "path": [
+            0
+          ],
+          "target_index": 2
+        }
+      ]
+    },
+    "fingerprint": "2991d9b635eae6d146d0a3ccb33a2bb3f2a132edbf97af13348649d2c8b69d1b",
+    "valid": false
+  },
+  {
+    "name": "negative path rejected",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "remove",
+          "path": [
+            -1
+          ]
+        }
+      ]
+    },
+    "fingerprint": "c930fb09d7f8310d0370c567b5cef2167b2ea53f5f0c037c6094f72814e82ad9",
+    "valid": false
+  },
+  {
+    "name": "missing nested path rejected",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "remove",
+          "path": [
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "fingerprint": "a8124f623752e74f39511d14edc9319cab571a4707a9943fc864373e6e82eca5",
+    "valid": false
+  },
+  {
+    "name": "set text marks",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "set_marks",
+          "path": [
+            0,
+            0
+          ],
+          "marks": [
+            {
+              "type": "bold"
+            },
+            {
+              "type": "link",
+              "attrs": {
+                "href": "mailto:test@example.invalid"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "39bfe2574d5d14b02db7c3c3e62a8bd34c5b9220620f9d5b2b8d32fed5a9ee3b",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test",
+              "marks": [
+                {
+                  "type": "bold"
+                },
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "mailto:test@example.invalid"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "block marks rejected after transformation",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "set_marks",
+          "path": [
+            0
+          ],
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        }
+      ]
+    },
+    "fingerprint": "677a58eab1efa55377317446e11ceaeac91ad06bf4a30aa7e4c5a8295698d7bd",
+    "valid": false
+  },
+  {
+    "name": "set and merge attributes",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "set_attrs",
+          "path": [
+            0
+          ],
+          "value": {
+            "textAlign": "right"
+          }
+        }
+      ]
+    },
+    "fingerprint": "236547a887131d7a6b550e0ef1b195188415cbb64557c1899446e59bf6b302ba",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ],
+          "attrs": {
+            "textAlign": "right"
+          }
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown attrs rejected",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "set_attrs",
+          "path": [
+            0
+          ],
+          "value": {
+            "onclick": "unsafe"
+          }
+        }
+      ]
+    },
+    "fingerprint": "53cc3534c2ed24d553d1d24a28fb70be7c03d02a97fed355d5b358f0be286978",
+    "valid": false
+  },
+  {
+    "name": "multi operation insert then modify remains detached",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "insert",
+          "path": [
+            0
+          ],
+          "value": {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Before"
+              }
+            ]
+          }
+        },
+        {
+          "action": "replace_text",
+          "path": [
+            0,
+            0
+          ],
+          "start": 0,
+          "text": "After"
+        }
+      ]
+    },
+    "fingerprint": "84346043ed83aa89430a182961df8634d8a9c5ab39af98baf45297df3466d320",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "After"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "integral float indices retain canonical receipt",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        }
+      ]
+    },
+    "batch": {
+      "request_id": "edit-once",
+      "expected_revision": 0,
+      "operations": [
+        {
+          "action": "move",
+          "path": [
+            0.0
+          ],
+          "target_index": 1.0
+        }
+      ]
+    },
+    "fingerprint": "01308ce708ed108b81423b9c5032ad2ebbf9ac9f45a1f2406368843fdbbcf428",
+    "valid": true,
+    "expected": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Second"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "中文🧭 test"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,1236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-fpl-source": "provider-owned declarations; python-baseline-2026-12-03",
+  "$defs": {
+    "CheckpointIn": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "history_id": {
+          "title": "History Id",
+          "type": "string"
+        },
+        "expected_note_revision": {
+          "minimum": 0,
+          "title": "Expected Note Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "history_id",
+        "expected_note_revision"
+      ],
+      "title": "CheckpointIn",
+      "type": "object"
+    },
+    "CheckpointOut": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "note_id": {
+          "title": "Note Id",
+          "type": "string"
+        },
+        "history_id": {
+          "title": "History Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "note_id",
+        "history_id",
+        "name",
+        "revision",
+        "created_at"
+      ],
+      "title": "CheckpointOut",
+      "type": "object"
+    },
+    "CheckpointPut": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "name"
+      ],
+      "title": "CheckpointPut",
+      "type": "object"
+    },
+    "ColorRule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "field_id": {
+          "title": "Field Id",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "eq",
+            "ne",
+            "contains",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "empty",
+            "not_empty"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "color": {
+          "default": "#7c89c9",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "field_id",
+        "operator"
+      ],
+      "title": "ColorRule",
+      "type": "object"
+    },
+    "DuplicateIn": {
+      "additionalProperties": false,
+      "properties": {
+        "knowledge_base_id": {
+          "title": "Knowledge Base Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "subtree": {
+          "default": false,
+          "title": "Subtree",
+          "type": "boolean"
+        },
+        "source_knowledge_revision": {
+          "minimum": 0,
+          "title": "Source Knowledge Revision",
+          "type": "integer"
+        },
+        "expected_knowledge_revision": {
+          "minimum": 0,
+          "title": "Expected Knowledge Revision",
+          "type": "integer"
+        },
+        "expected_revisions": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "maxProperties": 10000,
+          "title": "Expected Revisions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "knowledge_base_id",
+        "source_knowledge_revision",
+        "expected_knowledge_revision",
+        "expected_revisions"
+      ],
+      "title": "DuplicateIn",
+      "type": "object"
+    },
+    "FieldConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "date_format": {
+          "anyOf": [
+            {
+              "enum": [
+                "YYYY-MM-DD",
+                "YYYY/MM/DD",
+                "YYYY.MM.DD",
+                "YYYY年M月D日",
+                "DD/MM/YYYY",
+                "MM/DD/YYYY"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Format"
+        },
+        "decimal_places": {
+          "anyOf": [
+            {
+              "maximum": 8,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decimal Places"
+        },
+        "use_grouping": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Use Grouping"
+        },
+        "allow_multiple": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allow Multiple"
+        },
+        "default_user_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default User Ids"
+        }
+      },
+      "title": "FieldConfig",
+      "type": "object"
+    },
+    "FieldGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "field_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Field Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "field_ids"
+      ],
+      "title": "FieldGroup",
+      "type": "object"
+    },
+    "SelectOption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "color": {
+          "default": "#7c89c9",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "SelectOption",
+      "type": "object"
+    },
+    "FieldSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "number",
+            "single",
+            "multi",
+            "date",
+            "checkbox",
+            "url",
+            "attachment",
+            "note",
+            "person"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "position": {
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/SelectOption"
+          },
+          "maxItems": 100,
+          "title": "Options",
+          "type": "array",
+          "default": []
+        },
+        "config": {
+          "$ref": "#/$defs/FieldConfig",
+          "default": {}
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "position"
+      ],
+      "title": "FieldSpec",
+      "type": "object"
+    },
+    "Filter": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "title": "Field Id",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "eq",
+            "ne",
+            "contains",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "empty",
+            "not_empty"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field_id",
+        "operator"
+      ],
+      "title": "Filter",
+      "type": "object"
+    },
+    "ReadingPosition": {
+      "additionalProperties": false,
+      "properties": {
+        "note_revision": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note Revision"
+        },
+        "paragraph": {
+          "default": "",
+          "maxLength": 240,
+          "title": "Paragraph",
+          "type": "string"
+        },
+        "ratio": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Ratio",
+          "type": "number"
+        }
+      },
+      "title": "ReadingPosition",
+      "type": "object"
+    },
+    "ReadingIn": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/ReadingPosition",
+          "default": {
+            "note_revision": null,
+            "paragraph": "",
+            "ratio": 0.0
+          }
+        }
+      },
+      "required": [
+        "resource_id",
+        "title"
+      ],
+      "title": "ReadingIn",
+      "type": "object"
+    },
+    "RecordSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "position": {
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "values": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxProperties": 50,
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "values"
+      ],
+      "title": "RecordSpec",
+      "type": "object"
+    },
+    "ResolveReferences": {
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "title": "ResolveReferences",
+      "type": "object"
+    },
+    "SearchCriteria": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Query",
+          "type": "string"
+        },
+        "knowledge_base_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Knowledge Base Id"
+        },
+        "tag": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Tag",
+          "type": "string"
+        },
+        "favorite": {
+          "default": false,
+          "title": "Favorite",
+          "type": "boolean"
+        },
+        "title_only": {
+          "default": false,
+          "title": "Title Only",
+          "type": "boolean"
+        }
+      },
+      "title": "SearchCriteria",
+      "type": "object"
+    },
+    "SavedFilterIn": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "criteria": {
+          "$ref": "#/$defs/SearchCriteria"
+        }
+      },
+      "required": [
+        "name",
+        "criteria"
+      ],
+      "title": "SavedFilterIn",
+      "type": "object"
+    },
+    "SavedFilterPut": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "criteria": {
+          "$ref": "#/$defs/SearchCriteria"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "name",
+        "criteria"
+      ],
+      "title": "SavedFilterPut",
+      "type": "object"
+    },
+    "Sort": {
+      "additionalProperties": false,
+      "properties": {
+        "field_id": {
+          "title": "Field Id",
+          "type": "string"
+        },
+        "direction": {
+          "default": "asc",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_id"
+      ],
+      "title": "Sort",
+      "type": "object"
+    },
+    "TableSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "position": {
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FieldSpec"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        },
+        "views": {
+          "items": {
+            "$ref": "#/$defs/ViewSpec"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Views",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/FieldGroup"
+          },
+          "maxItems": 20,
+          "title": "Groups",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position",
+        "fields",
+        "views"
+      ],
+      "title": "TableSpec",
+      "type": "object"
+    },
+    "ViewConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "filters": {
+          "items": {
+            "$ref": "#/$defs/Filter"
+          },
+          "maxItems": 30,
+          "title": "Filters",
+          "type": "array",
+          "default": []
+        },
+        "filter_mode": {
+          "default": "all",
+          "enum": [
+            "all",
+            "any"
+          ],
+          "title": "Filter Mode",
+          "type": "string"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/$defs/Sort"
+          },
+          "maxItems": 10,
+          "title": "Sorts",
+          "type": "array",
+          "default": []
+        },
+        "group_field_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Field Id"
+        },
+        "column_order": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Column Order",
+          "type": "array",
+          "default": []
+        },
+        "hidden_fields": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Hidden Fields",
+          "type": "array",
+          "default": []
+        },
+        "column_widths": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "maxProperties": 50,
+          "title": "Column Widths",
+          "type": "object",
+          "default": {}
+        },
+        "stack_field_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stack Field Id"
+        },
+        "date_field_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Field Id"
+        },
+        "color_rules": {
+          "items": {
+            "$ref": "#/$defs/ColorRule"
+          },
+          "maxItems": 20,
+          "title": "Color Rules",
+          "type": "array",
+          "default": []
+        }
+      },
+      "title": "ViewConfig",
+      "type": "object"
+    },
+    "ViewSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "default": "grid",
+          "enum": [
+            "grid",
+            "kanban",
+            "calendar"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "position": {
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "config": {
+          "$ref": "#/$defs/ViewConfig",
+          "default": {
+            "filters": [],
+            "filter_mode": "all",
+            "sorts": [],
+            "group_field_id": null,
+            "column_order": [],
+            "hidden_fields": [],
+            "column_widths": {},
+            "stack_field_id": null,
+            "date_field_id": null,
+            "color_rules": []
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position"
+      ],
+      "title": "ViewSpec",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "tables": {
+          "items": {
+            "$ref": "#/$defs/TableSpec"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "records": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/RecordSpec"
+            },
+            "type": "array"
+          },
+          "title": "Records",
+          "type": "object"
+        }
+      },
+      "required": [
+        "tables",
+        "records"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "TemplateApply": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "knowledge_base_id": {
+          "title": "Knowledge Base Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "expected_knowledge_revision": {
+          "minimum": 0,
+          "title": "Expected Knowledge Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "knowledge_base_id",
+        "title",
+        "expected_knowledge_revision"
+      ],
+      "title": "TemplateApply",
+      "type": "object"
+    },
+    "TemplateIn": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "note",
+            "multitable"
+          ],
+          "title": "Kind",
+          "type": "string",
+          "default": "note"
+        },
+        "multitable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Snapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema_version": {
+          "default": 3,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "name",
+        "document"
+      ],
+      "title": "TemplateIn",
+      "type": "object"
+    },
+    "TemplateOut": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "note",
+            "multitable"
+          ],
+          "title": "Kind",
+          "type": "string",
+          "default": "note"
+        },
+        "multitable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Snapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema_version": {
+          "default": 3,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array",
+          "default": []
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "document",
+        "id",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "TemplateOut",
+      "type": "object"
+    },
+    "TemplatePut": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "note",
+            "multitable"
+          ],
+          "title": "Kind",
+          "type": "string",
+          "default": "note"
+        },
+        "multitable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Snapshot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema_version": {
+          "default": 3,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "expected_revision",
+        "name",
+        "document"
+      ],
+      "title": "TemplatePut",
+      "type": "object"
+    }
+  }
+}

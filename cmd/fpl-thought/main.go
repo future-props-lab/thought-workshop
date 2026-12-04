@@ -1,0 +1,100 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"sync"
+	"syscall"
+
+	"github.com/future-props-lab/fpl-core/apphost"
+	"github.com/future-props-lab/fpl-core/apphost/assetapi"
+	"github.com/future-props-lab/fpl-core/apphost/assets"
+	"github.com/future-props-lab/fpl-core/apphost/dispatch"
+	"github.com/future-props-lab/fpl-core/apphost/retention"
+	"github.com/future-props-lab/thought-workshop/internal/httpapi"
+	"github.com/future-props-lab/thought-workshop/internal/schema"
+	"github.com/future-props-lab/thought-workshop/internal/storage"
+)
+
+func definition() apphost.Definition {
+	return apphost.Definition{ApplicationID: "dsh-thought-workshop", Version: "0.6.0-dev", Port: 9363, Initialize: func(ctx context.Context, root string) error {
+		if err := schema.Initialize(ctx, root); err != nil {
+			return err
+		}
+		if err := dispatch.Initialize(ctx, root); err != nil {
+			return err
+		}
+		return os.Mkdir(filepath.Join(root, "staging"), 0700)
+	}, Open: func(ctx context.Context, runtime apphost.Runtime) (http.Handler, func() error, error) {
+		db, err := schema.Open(ctx, runtime.Root, "thought")
+		if err != nil {
+			return nil, nil, err
+		}
+		filesDB, err := schema.Open(ctx, runtime.Root, "assets")
+		if err != nil {
+			db.Close()
+			return nil, nil, err
+		}
+		renderDB, err := schema.Open(ctx, runtime.Root, "rendering")
+		if err != nil {
+			filesDB.Close()
+			db.Close()
+			return nil, nil, err
+		}
+		dispatchDB, err := dispatch.Open(ctx, runtime.Root)
+		if err != nil {
+			renderDB.Close()
+			filesDB.Close()
+			db.Close()
+			return nil, nil, err
+		}
+		cleanup := func() error { return errors.Join(dispatchDB.Close(), renderDB.Close(), filesDB.Close(), db.Close()) }
+		files, err := assets.New(ctx, filesDB, filepath.Join(runtime.Root, "assets"))
+		if err != nil {
+			cleanup()
+			return nil, nil, err
+		}
+		refs, err := retention.New(db, files, "thought_reference_mutations", "thought")
+		if err != nil {
+			cleanup()
+			return nil, nil, err
+		}
+		if err := refs.RecoverExclusive(ctx); err != nil {
+			cleanup()
+			return nil, nil, err
+		}
+		if err := refs.ResumePending(ctx); err != nil {
+			cleanup()
+			return nil, nil, err
+		}
+		store := storage.New(db, files, refs)
+		if err := store.RecoverImportsExclusive(ctx); err != nil {
+			cleanup()
+			return nil, nil, err
+		}
+		workers, cancel := context.WithCancel(context.Background())
+		var group sync.WaitGroup
+		group.Go(func() { refs.Run(workers) })
+		group.Go(func() { files.RunCleanup(workers) })
+		group.Go(func() { store.RunImportOutcomes(workers) })
+		closeApplication := func() error { cancel(); group.Wait(); return cleanup() }
+		mux := http.NewServeMux()
+		(httpapi.Thought{Store: store, Models: runtime.Core, Accounts: runtime.Core, Staging: filepath.Join(runtime.Root, "staging")}).Install(mux)
+		(assetapi.Library{Store: files}).Install(mux)
+		(assetapi.Content{Store: files}).Install(mux)
+		return mux, closeApplication, nil
+	}}
+}
+func main() {
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer cancel()
+	if err := apphost.Run(ctx, os.Args[1:], definition()); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

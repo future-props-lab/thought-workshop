@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-fpl-source": "provider-owned declarations; python-baseline-2026-12-03",
+  "$defs": {
+    "MemberInput": {
+      "additionalProperties": false,
+      "properties": {
+        "username": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Username",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "read",
+            "edit",
+            "manage"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "username",
+        "role"
+      ],
+      "title": "MemberInput",
+      "type": "object"
+    },
+    "ArticleSetting": {
+      "additionalProperties": false,
+      "properties": {
+        "note_id": {
+          "title": "Note Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "visibility": {
+          "default": "public",
+          "enum": [
+            "public",
+            "members"
+          ],
+          "title": "Visibility",
+          "type": "string"
+        },
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/$defs/MemberInput"
+          },
+          "maxItems": 100,
+          "title": "Members",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "note_id",
+        "expected_revision"
+      ],
+      "title": "ArticleSetting",
+      "type": "object"
+    },
+    "CommunityNotePut": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object"
+        },
+        "schema_version": {
+          "default": 3,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "expected_revision",
+        "title",
+        "document"
+      ],
+      "title": "CommunityNotePut",
+      "type": "object"
+    },
+    "FavoriteInput": {
+      "additionalProperties": false,
+      "properties": {
+        "favorite": {
+          "title": "Favorite",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "favorite"
+      ],
+      "title": "FavoriteInput",
+      "type": "object"
+    },
+    "PermissionInput": {
+      "additionalProperties": false,
+      "properties": {
+        "articles": {
+          "items": {
+            "$ref": "#/$defs/ArticleSetting"
+          },
+          "maxItems": 2000,
+          "minItems": 1,
+          "title": "Articles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "articles"
+      ],
+      "title": "PermissionInput",
+      "type": "object"
+    },
+    "PublishInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 4000,
+          "title": "Description",
+          "type": "string"
+        },
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "is_official": {
+          "default": false,
+          "title": "Is Official",
+          "type": "boolean"
+        },
+        "read_only": {
+          "default": true,
+          "title": "Read Only",
+          "type": "boolean"
+        },
+        "editable_platform_roles": {
+          "items": {
+            "enum": [
+              "admin",
+              "user"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Editable Platform Roles",
+          "type": "array",
+          "default": []
+        },
+        "articles": {
+          "items": {
+            "$ref": "#/$defs/ArticleSetting"
+          },
+          "maxItems": 2000,
+          "title": "Articles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "title",
+        "articles"
+      ],
+      "title": "PublishInput",
+      "type": "object"
+    }
+  }
+}

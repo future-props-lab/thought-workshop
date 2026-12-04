@@ -1,0 +1,2414 @@
+[
+  {
+    "name": "update and append preserve operation order",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "Edited"
+              }
+            },
+            {
+              "id": "two",
+              "position": 1,
+              "values": {
+                "name": "Added"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Edited"
+            }
+          },
+          {
+            "id": "two",
+            "position": 1,
+            "values": {
+              "name": "Added"
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Edited"
+          }
+        }
+      },
+      {
+        "key": "record:table:two",
+        "before": null,
+        "after": {
+          "id": "two",
+          "position": 1,
+          "values": {
+            "name": "Added"
+          }
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {
+      "table": [
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Edited"
+          }
+        },
+        {
+          "id": "two",
+          "position": 1,
+          "values": {
+            "name": "Added"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "last duplicate wins but response preserves submitted rows",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "First"
+              }
+            },
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "Last"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Last"
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Last"
+          }
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {
+      "table": [
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "First"
+          }
+        },
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Last"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "normalization does not change submitted response",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "",
+                "price": 2.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": null,
+              "price": 2.0
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": null,
+            "price": 2.0
+          }
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {
+      "table": [
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "",
+            "price": 2.0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "delete missing and existing rows",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "records.delete",
+          "table_id": "table",
+          "ids": [
+            "missing",
+            "one"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": []
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": null
+      }
+    ],
+    "valid": true,
+    "changed": {}
+  },
+  {
+    "name": "unknown table",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "records.delete",
+          "table_id": "missing",
+          "ids": [
+            "one"
+          ]
+        }
+      ]
+    },
+    "valid": false,
+    "code": "not_found"
+  },
+  {
+    "name": "cannot delete final table",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "table.delete",
+          "table_id": "table"
+        }
+      ]
+    },
+    "valid": false,
+    "code": "capacity"
+  },
+  {
+    "name": "field conversion",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "table.put",
+          "table": {
+            "id": "table",
+            "name": "Synthetic",
+            "position": 0,
+            "fields": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "position": 0,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "price",
+                "name": "Price",
+                "type": "text",
+                "position": 1,
+                "options": [],
+                "config": {}
+              }
+            ],
+            "views": [
+              {
+                "id": "grid",
+                "name": "Grid",
+                "type": "grid",
+                "position": 0,
+                "config": {
+                  "filters": [],
+                  "filter_mode": "all",
+                  "sorts": [],
+                  "group_field_id": null,
+                  "column_order": [],
+                  "hidden_fields": [],
+                  "column_widths": {},
+                  "stack_field_id": null,
+                  "date_field_id": null,
+                  "color_rules": []
+                }
+              }
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "text",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": "2.0"
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": "2.0"
+          }
+        }
+      },
+      {
+        "key": "table:table",
+        "before": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        },
+        "after": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "text",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {}
+  },
+  {
+    "name": "conversion before later record update",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "table.put",
+          "table": {
+            "id": "table",
+            "name": "Synthetic",
+            "position": 0,
+            "fields": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "position": 0,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "price",
+                "name": "Price",
+                "type": "text",
+                "position": 1,
+                "options": [],
+                "config": {}
+              }
+            ],
+            "views": [
+              {
+                "id": "grid",
+                "name": "Grid",
+                "type": "grid",
+                "position": 0,
+                "config": {
+                  "filters": [],
+                  "filter_mode": "all",
+                  "sorts": [],
+                  "group_field_id": null,
+                  "column_order": [],
+                  "hidden_fields": [],
+                  "column_widths": {},
+                  "stack_field_id": null,
+                  "date_field_id": null,
+                  "color_rules": []
+                }
+              }
+            ],
+            "groups": []
+          }
+        },
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "After conversion"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "text",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "After conversion"
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "After conversion"
+          }
+        }
+      },
+      {
+        "key": "table:table",
+        "before": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        },
+        "after": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "text",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {
+      "table": [
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "After conversion"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "attachment allowlist",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "table.put",
+          "table": {
+            "id": "table",
+            "name": "Synthetic",
+            "position": 0,
+            "fields": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "position": 0,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "price",
+                "name": "Price",
+                "type": "number",
+                "position": 1,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "attachment",
+                "name": "File",
+                "type": "attachment",
+                "position": 2,
+                "options": [],
+                "config": {}
+              }
+            ],
+            "views": [
+              {
+                "id": "grid",
+                "name": "Grid",
+                "type": "grid",
+                "position": 0,
+                "config": {
+                  "filters": [],
+                  "filter_mode": "all",
+                  "sorts": [],
+                  "group_field_id": null,
+                  "column_order": [],
+                  "hidden_fields": [],
+                  "column_widths": {},
+                  "stack_field_id": null,
+                  "date_field_id": null,
+                  "color_rules": []
+                }
+              }
+            ],
+            "groups": []
+          }
+        },
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "File",
+                "attachment": [
+                  "asset"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "allowed_assets": [
+      "asset"
+    ],
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "attachment",
+              "name": "File",
+              "type": "attachment",
+              "position": 2,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "File",
+              "attachment": [
+                "asset"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "File",
+            "attachment": [
+              "asset"
+            ]
+          }
+        }
+      },
+      {
+        "key": "table:table",
+        "before": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        },
+        "after": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "attachment",
+              "name": "File",
+              "type": "attachment",
+              "position": 2,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {
+      "table": [
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "File",
+            "attachment": [
+              "asset"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "attachment denied",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "table.put",
+          "table": {
+            "id": "table",
+            "name": "Synthetic",
+            "position": 0,
+            "fields": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "position": 0,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "price",
+                "name": "Price",
+                "type": "number",
+                "position": 1,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "attachment",
+                "name": "File",
+                "type": "attachment",
+                "position": 2,
+                "options": [],
+                "config": {}
+              }
+            ],
+            "views": [
+              {
+                "id": "grid",
+                "name": "Grid",
+                "type": "grid",
+                "position": 0,
+                "config": {
+                  "filters": [],
+                  "filter_mode": "all",
+                  "sorts": [],
+                  "group_field_id": null,
+                  "column_order": [],
+                  "hidden_fields": [],
+                  "column_widths": {},
+                  "stack_field_id": null,
+                  "date_field_id": null,
+                  "color_rules": []
+                }
+              }
+            ],
+            "groups": []
+          }
+        },
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "File",
+                "attachment": [
+                  "asset"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "allowed_assets": [],
+    "valid": false,
+    "code": "not_found"
+  },
+  {
+    "name": "note allowlist",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "table.put",
+          "table": {
+            "id": "table",
+            "name": "Synthetic",
+            "position": 0,
+            "fields": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "position": 0,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "price",
+                "name": "Price",
+                "type": "number",
+                "position": 1,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "reference",
+                "name": "Ref",
+                "type": "note",
+                "position": 2,
+                "options": [],
+                "config": {}
+              }
+            ],
+            "views": [
+              {
+                "id": "grid",
+                "name": "Grid",
+                "type": "grid",
+                "position": 0,
+                "config": {
+                  "filters": [],
+                  "filter_mode": "all",
+                  "sorts": [],
+                  "group_field_id": null,
+                  "column_order": [],
+                  "hidden_fields": [],
+                  "column_widths": {},
+                  "stack_field_id": null,
+                  "date_field_id": null,
+                  "color_rules": []
+                }
+              }
+            ],
+            "groups": []
+          }
+        },
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "Ref",
+                "reference": [
+                  "target"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "allowed_notes": [
+      "target"
+    ],
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "reference",
+              "name": "Ref",
+              "type": "note",
+              "position": 2,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Ref",
+              "reference": [
+                "target"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Ref",
+            "reference": [
+              "target"
+            ]
+          }
+        }
+      },
+      {
+        "key": "table:table",
+        "before": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        },
+        "after": {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "reference",
+              "name": "Ref",
+              "type": "note",
+              "position": 2,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {
+      "table": [
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Ref",
+            "reference": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "new note reference denied",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "table.put",
+          "table": {
+            "id": "table",
+            "name": "Synthetic",
+            "position": 0,
+            "fields": [
+              {
+                "id": "name",
+                "name": "Name",
+                "type": "text",
+                "position": 0,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "price",
+                "name": "Price",
+                "type": "number",
+                "position": 1,
+                "options": [],
+                "config": {}
+              },
+              {
+                "id": "reference",
+                "name": "Ref",
+                "type": "note",
+                "position": 2,
+                "options": [],
+                "config": {}
+              }
+            ],
+            "views": [
+              {
+                "id": "grid",
+                "name": "Grid",
+                "type": "grid",
+                "position": 0,
+                "config": {
+                  "filters": [],
+                  "filter_mode": "all",
+                  "sorts": [],
+                  "group_field_id": null,
+                  "column_order": [],
+                  "hidden_fields": [],
+                  "column_widths": {},
+                  "stack_field_id": null,
+                  "date_field_id": null,
+                  "color_rules": []
+                }
+              }
+            ],
+            "groups": []
+          }
+        },
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "Ref",
+                "reference": [
+                  "target"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "allowed_notes": [],
+    "valid": false,
+    "code": "not_found"
+  },
+  {
+    "name": "unchanged unavailable note retained",
+    "input": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1
+            },
+            {
+              "id": "reference",
+              "name": "Ref",
+              "type": "note",
+              "position": 2
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "position": 0
+            }
+          ]
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Before",
+              "price": 2,
+              "reference": [
+                "target"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "batch": {
+      "expected_revision": 0,
+      "operations": [
+        {
+          "op": "records.put",
+          "table_id": "table",
+          "records": [
+            {
+              "id": "one",
+              "position": 0,
+              "values": {
+                "name": "Renamed",
+                "reference": [
+                  "target"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "allowed_notes": [],
+    "expected": {
+      "tables": [
+        {
+          "id": "table",
+          "name": "Synthetic",
+          "position": 0,
+          "fields": [
+            {
+              "id": "name",
+              "name": "Name",
+              "type": "text",
+              "position": 0,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "price",
+              "name": "Price",
+              "type": "number",
+              "position": 1,
+              "options": [],
+              "config": {}
+            },
+            {
+              "id": "reference",
+              "name": "Ref",
+              "type": "note",
+              "position": 2,
+              "options": [],
+              "config": {}
+            }
+          ],
+          "views": [
+            {
+              "id": "grid",
+              "name": "Grid",
+              "type": "grid",
+              "position": 0,
+              "config": {
+                "filters": [],
+                "filter_mode": "all",
+                "sorts": [],
+                "group_field_id": null,
+                "column_order": [],
+                "hidden_fields": [],
+                "column_widths": {},
+                "stack_field_id": null,
+                "date_field_id": null,
+                "color_rules": []
+              }
+            }
+          ],
+          "groups": []
+        }
+      ],
+      "records": {
+        "table": [
+          {
+            "id": "one",
+            "position": 0,
+            "values": {
+              "name": "Renamed",
+              "reference": [
+                "target"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "changes": [
+      {
+        "key": "record:table:one",
+        "before": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Before",
+            "price": 2.0,
+            "reference": [
+              "target"
+            ]
+          }
+        },
+        "after": {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Renamed",
+            "reference": [
+              "target"
+            ]
+          }
+        }
+      }
+    ],
+    "valid": true,
+    "changed": {
+      "table": [
+        {
+          "id": "one",
+          "position": 0,
+          "values": {
+            "name": "Renamed",
+            "reference": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

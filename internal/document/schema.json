@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-fpl-source": "python-baseline-2026-12-03; provider declarations only",
+  "$defs": {
+    "KnowledgeBaseIn": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "cover_asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cover Asset Id"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "KnowledgeBaseIn",
+      "type": "object"
+    },
+    "KnowledgeBasePut": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "cover_asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cover Asset Id"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "title"
+      ],
+      "title": "KnowledgeBasePut",
+      "type": "object"
+    },
+    "KnowledgeNoteCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "default": "note",
+          "enum": [
+            "note",
+            "multitable"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "default": "未命名文档",
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        }
+      },
+      "required": [
+        "expected_revision"
+      ],
+      "title": "KnowledgeNoteCreate",
+      "type": "object"
+    },
+    "ThoughtAssistantIn": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "summary",
+            "polish",
+            "continue",
+            "tasks",
+            "custom"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "instruction": {
+          "default": "",
+          "maxLength": 4000,
+          "title": "Instruction",
+          "type": "string"
+        },
+        "selection": {
+          "default": "",
+          "maxLength": 100000,
+          "title": "Selection",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "model_id",
+        "action"
+      ],
+      "title": "ThoughtAssistantIn",
+      "type": "object"
+    },
+    "ThoughtContentOperation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "insert",
+            "replace",
+            "remove",
+            "move",
+            "replace_text",
+            "set_marks",
+            "set_attrs"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Path",
+          "type": "array"
+        },
+        "value": {
+          "additionalProperties": true,
+          "title": "Value",
+          "type": "object",
+          "default": {}
+        },
+        "target_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Index"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "text": {
+          "default": "",
+          "maxLength": 20000,
+          "title": "Text",
+          "type": "string"
+        },
+        "marks": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Marks",
+          "type": "array",
+          "default": []
+        }
+      },
+      "required": [
+        "action",
+        "path"
+      ],
+      "title": "ThoughtContentOperation",
+      "type": "object"
+    },
+    "ThoughtHistorySnapshot": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "note_id": {
+          "title": "Note Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object"
+        },
+        "schema_version": {
+          "default": 2,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array"
+        },
+        "author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author Id"
+        },
+        "author_name": {
+          "maxLength": 120,
+          "title": "Author Name",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "baseline",
+            "create",
+            "edit",
+            "restore",
+            "import"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "note_id",
+        "revision",
+        "title",
+        "document",
+        "tags",
+        "author_name",
+        "source",
+        "created_at"
+      ],
+      "title": "ThoughtHistorySnapshot",
+      "type": "object",
+      "x-fpl-extra": "ignore"
+    },
+    "ThoughtMoveIn": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "before_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before Id"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "item_id"
+      ],
+      "title": "ThoughtMoveIn",
+      "type": "object"
+    },
+    "ThoughtNoteCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "note",
+            "multitable"
+          ],
+          "title": "Kind",
+          "type": "string",
+          "default": "note"
+        },
+        "title": {
+          "default": "未命名笔记",
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "knowledge_base_id": {
+          "title": "Knowledge Base Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "schema_version": {
+          "default": 2,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object",
+          "default": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph"
+              }
+            ]
+          }
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array",
+          "default": []
+        },
+        "pinned": {
+          "default": false,
+          "title": "Pinned",
+          "type": "boolean"
+        },
+        "favorite": {
+          "default": false,
+          "title": "Favorite",
+          "type": "boolean"
+        },
+        "expected_knowledge_revision": {
+          "minimum": 0,
+          "title": "Expected Knowledge Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "knowledge_base_id",
+        "expected_knowledge_revision"
+      ],
+      "title": "ThoughtNoteCreate",
+      "type": "object"
+    },
+    "ThoughtNoteIn": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "note",
+            "multitable"
+          ],
+          "title": "Kind",
+          "type": "string",
+          "default": "note"
+        },
+        "title": {
+          "default": "未命名笔记",
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "knowledge_base_id": {
+          "title": "Knowledge Base Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "schema_version": {
+          "default": 2,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object",
+          "default": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph"
+              }
+            ]
+          }
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array",
+          "default": []
+        },
+        "pinned": {
+          "default": false,
+          "title": "Pinned",
+          "type": "boolean"
+        },
+        "favorite": {
+          "default": false,
+          "title": "Favorite",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "knowledge_base_id"
+      ],
+      "title": "ThoughtNoteIn",
+      "type": "object"
+    },
+    "ThoughtNotePut": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "note",
+            "multitable"
+          ],
+          "title": "Kind",
+          "type": "string",
+          "default": "note"
+        },
+        "title": {
+          "default": "未命名笔记",
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "knowledge_base_id": {
+          "title": "Knowledge Base Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "schema_version": {
+          "default": 2,
+          "enum": [
+            2,
+            3
+          ],
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object",
+          "default": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph"
+              }
+            ]
+          }
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Tags",
+          "type": "array",
+          "default": []
+        },
+        "pinned": {
+          "default": false,
+          "title": "Pinned",
+          "type": "boolean"
+        },
+        "favorite": {
+          "default": false,
+          "title": "Favorite",
+          "type": "boolean"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "knowledge_base_id",
+        "expected_revision"
+      ],
+      "title": "ThoughtNotePut",
+      "type": "object"
+    },
+    "ThoughtNoteTransitionIn": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "expected_knowledge_revision": {
+          "minimum": 0,
+          "title": "Expected Knowledge Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "expected_knowledge_revision"
+      ],
+      "title": "ThoughtNoteTransitionIn",
+      "type": "object"
+    },
+    "ThoughtOperationsIn": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "request_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "operations": {
+          "items": {
+            "$ref": "#/$defs/ThoughtContentOperation"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "title": "Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "request_id",
+        "operations"
+      ],
+      "title": "ThoughtOperationsIn",
+      "type": "object"
+    }
+  }
+}
