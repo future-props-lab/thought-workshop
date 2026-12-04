@@ -101,6 +101,7 @@ func definition() apphost.Definition {
 		})
 		mux := http.NewServeMux()
 		(httpapi.Thought{Store: store, Models: runtime.Core, Accounts: runtime.Core, Staging: filepath.Join(runtime.Root, "staging")}).Install(mux)
+		(httpapi.FileBrowser{Store: store}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
 		(assetapi.Content{Store: files}).Install(mux)
 		return mux, closeApplication, nil
