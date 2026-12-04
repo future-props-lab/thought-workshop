@@ -1,3 +1,4 @@
+import {useEditorSave} from "@fpl/core-ui/lifecycle";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useDocumentAccess } from "./DocumentAccess";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
@@ -63,6 +64,11 @@ export function NoteEditorPane({
     while (current.current.isDirty()) latest = await current.current.flush();
     return latest;
   };
+  useEditorSave(async () => {
+    if (!current.current.localReady || current.current.recovery.length) throw new Error("请先恢复文档草稿");
+    if(current.current.titleInput !== null && !current.current.titleInput.trim()) throw new Error("标题为空，请完成输入后重试卸载");
+    return save();
+  });
   const finishNavigation = async () => {
     if (leaveFlight.current) return;
     leaveFlight.current = true;

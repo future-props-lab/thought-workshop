@@ -1,3 +1,4 @@
+import {useEditorSave} from "@fpl/core-ui/lifecycle";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@platform/api/client";
@@ -160,6 +161,13 @@ export function useTableDocument(
     })();
     await flight.current;
   }, [note, context, client, persist, user]);
+  const hubState = useRef({ready, recovery, flush});
+  hubState.current = {ready, recovery, flush};
+  useEditorSave(async () => {
+    const value = hubState.current;
+    if (!value.ready || value.recovery.length || blocked.current) throw new Error("请先恢复表格草稿或解决冲突");
+    await value.flush();
+  });
   const enqueue = (operation: Operation) => {
     if (!ready || recovery.length || blocked.current) return;
     if (!queue.current.length && !flight.current)
