@@ -2,7 +2,6 @@ package storage
 
 import (
 	"context"
-	"database/sql"
 	"os"
 	"slices"
 
@@ -39,6 +38,9 @@ func articleFileIDs(ctx context.Context, q query, row publishedRow) ([]string, e
 	return ids, nil
 }
 func communityAssetAuthorization(ctx context.Context, q tableQuery, access CommunityAccess, id, asset, note string, cover bool) (communityAssetProof, error) {
+	return communityAssetAuthorizationScope(ctx, q, access, id, asset, note, cover, note != "")
+}
+func communityAssetAuthorizationScope(ctx context.Context, q tableQuery, access CommunityAccess, id, asset, note string, cover, allowDraft bool) (communityAssetProof, error) {
 	proof := communityAssetProof{}
 	pub, err := getPublication(ctx, q, id, true)
 	if err != nil {
@@ -81,7 +83,7 @@ func communityAssetAuthorization(ctx context.Context, q tableQuery, access Commu
 			return proof, err
 		}
 		allowed := slices.Contains(ids, asset)
-		if !allowed && note != "" && row.Role.CanEdit() {
+		if !allowed && allowDraft && row.Role.CanEdit() {
 			var count int
 			if err := q.QueryRowContext(ctx, "SELECT count(*) FROM thought_community_uploads WHERE note_id=? AND asset_id=? AND user_id=?", note, asset, access.Actor.UserID).Scan(&count); err != nil {
 				return proof, err
@@ -98,37 +100,6 @@ func communityAssetAuthorization(ctx context.Context, q tableQuery, access Commu
 	return proof, communityMissing()
 }
 func (s *Store) OpenCommunityFile(ctx context.Context, access CommunityAccess, publication, asset, note string, cover bool) (*os.File, assets.Asset, error) {
-	if err := access.current(ctx); err != nil {
-		return nil, assets.Asset{}, err
-	}
-	snapshot := func() (communityAssetProof, error) {
-		tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
-		if err != nil {
-			return communityAssetProof{}, err
-		}
-		defer tx.Rollback()
-		proof, err := communityAssetAuthorization(ctx, tx, access, publication, asset, note, cover)
-		if err != nil {
-			return proof, err
-		}
-		return proof, tx.Commit()
-	}
-	proof, err := snapshot()
-	if err != nil {
-		return nil, assets.Asset{}, err
-	}
-	if err := access.current(ctx); err != nil {
-		return nil, assets.Asset{}, err
-	}
-	current, err := snapshot()
-	if err != nil {
-		return nil, assets.Asset{}, err
-	}
-	if proof != current {
-		return nil, assets.Asset{}, communityMissing()
-	}
-	if _, err := s.libraryAsset(ctx, current.Owner, current.Asset); err != nil {
-		return nil, assets.Asset{}, err
-	}
-	return s.Assets.Content(ctx, current.Owner, current.Asset)
+	file, metadata, _, err := s.OpenCommunityFileLease(ctx, access, publication, asset, note, cover)
+	return file, metadata, err
 }

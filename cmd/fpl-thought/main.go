@@ -15,6 +15,7 @@ import (
 	"github.com/future-props-lab/fpl-core/apphost/assetapi"
 	"github.com/future-props-lab/fpl-core/apphost/assets"
 	"github.com/future-props-lab/fpl-core/apphost/dispatch"
+	"github.com/future-props-lab/fpl-core/apphost/mediarender"
 	"github.com/future-props-lab/fpl-core/apphost/retention"
 	"github.com/future-props-lab/fpl-core/protocol"
 	"github.com/future-props-lab/thought-workshop/internal/httpapi"
@@ -100,10 +101,11 @@ func definition() apphost.Definition {
 			return append(append(local, calls...), jobs...), nil
 		})
 		mux := http.NewServeMux()
-		(httpapi.Thought{Store: store, Models: runtime.Core, Accounts: runtime.Core, Staging: filepath.Join(runtime.Root, "staging")}).Install(mux)
+		renderer := mediarender.New(mediarender.PythonEngine{Python: os.Getenv("FPL_MEDIA_ENGINE_PYTHON"), Script: os.Getenv("FPL_MEDIA_ENGINE_SCRIPT")})
+		(httpapi.Thought{Store: store, Models: runtime.Core, Accounts: runtime.Core, Staging: filepath.Join(runtime.Root, "staging"), Renderer: renderer}).Install(mux)
 		(httpapi.FileBrowser{Store: store}).Install(mux)
 		(assetapi.Library{Store: files}).Install(mux)
-		(assetapi.Content{Store: files}).Install(mux)
+		(assetapi.Content{Store: files, Renderer: renderer}).Install(mux)
 		if err := httpapi.InstallAssistantOperations(mux, runtime.Peers); err != nil {
 			return nil, nil, errors.Join(err, closeApplication())
 		}

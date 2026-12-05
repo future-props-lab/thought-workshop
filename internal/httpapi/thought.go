@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/future-props-lab/fpl-core/apphost"
+	"github.com/future-props-lab/fpl-core/apphost/mediarender"
 	"github.com/future-props-lab/fpl-core/protocol"
 	"github.com/future-props-lab/fpl-kit/fault"
 	"github.com/future-props-lab/fpl-kit/jsonio"
@@ -24,6 +25,7 @@ type Thought struct {
 	Models   ModelSource
 	Accounts AccountDirectory
 	Staging  string
+	Renderer *mediarender.Renderer
 }
 
 func handle(next func(http.ResponseWriter, *http.Request) error) http.HandlerFunc {
