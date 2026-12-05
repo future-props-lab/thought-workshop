@@ -71,6 +71,7 @@ type communityMediaHarness struct {
 	authority                *communityMediaAuthority
 	store                    *storage.Store
 	db                       *sql.DB
+	filesDB                  *sql.DB
 	publication, asset, note string
 	original                 []byte
 }
@@ -192,7 +193,7 @@ func communityMediaFixture(t *testing.T, renderer *mediarender.Renderer, svg boo
 	}
 	mux := http.NewServeMux()
 	(Thought{Store: store, Accounts: authority, Renderer: renderer}).Install(mux)
-	h := communityMediaHarness{handler: host.Handler(mux), authority: authority, store: store, db: db, publication: result.Publication.ID, asset: file.ID, note: note.ID, original: data}
+	h := communityMediaHarness{handler: host.Handler(mux), authority: authority, store: store, db: db, filesDB: filesDB, publication: result.Publication.ID, asset: file.ID, note: note.ID, original: data}
 	login := httptest.NewRequest("POST", "http://127.0.0.1:9363/v1/app/login", strings.NewReader(`{}`))
 	login.Header.Set("Origin", "http://127.0.0.1:9363")
 	w := httptest.NewRecorder()
@@ -285,6 +286,22 @@ func TestCommunityLateScopeRevocationDuringActualRenderReturnsNoImage(t *testing
 		})
 	}
 }
+func TestCommunityThumbnailDoesNotInheritPrivateVideoCapability(t *testing.T) {
+	h := communityMediaFixture(t, mediarender.NewWithVideo(nil, nil), false)
+	if _, err := h.filesDB.Exec(`UPDATE visual_assets SET media_kind='video',mime_type='video/mp4' WHERE id=?`, h.asset); err != nil {
+		t.Fatal(err)
+	}
+	path := "/v1/thought-workshop/community/publications/" + h.publication + "/assets/" + h.asset + "/content?note_id=" + h.note
+	w := h.request("GET", path+"&size=128", "")
+	if w.Code != 422 || !strings.Contains(w.Body.String(), "thumbnail_unsupported") {
+		t.Fatal("private video renderer broadened community Source contract", w.Code, w.Body.String())
+	}
+	// Omitting size retains the authorized original-content contract.
+	if raw := h.request("GET", path, ""); raw.Code != 200 || !bytes.Equal(raw.Body.Bytes(), h.original) {
+		t.Fatal("original article bytes changed", raw.Code)
+	}
+}
+
 func TestCommunityMissingRasterEngineIsExplicitAndSizeValidationIsNotIgnored(t *testing.T) {
 	h := communityMediaFixture(t, nil, false)
 	if w := h.request("GET", h.coverPath()+"?size=320", ""); w.Code != 503 {

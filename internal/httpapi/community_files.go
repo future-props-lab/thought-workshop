@@ -37,6 +37,11 @@ func (a Thought) communityFile(w http.ResponseWriter, r *http.Request, cover boo
 	}
 	defer file.Close()
 	if size != 0 && asset.MIMEType != "image/svg+xml" {
+		// The published-community Source contract accepts image thumbnails only;
+		// a private-file video capability must not broaden this article endpoint.
+		if asset.Kind != "image" {
+			return fault.New(422, "thumbnail_unsupported", "此素材暂不支持缩略预览")
+		}
 		renderer := a.Renderer
 		if renderer == nil {
 			renderer = mediarender.New(nil)
