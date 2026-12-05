@@ -23,7 +23,7 @@ import (
 )
 
 func definition() apphost.Definition {
-	return apphost.Definition{ApplicationID: "dsh-thought-workshop", Version: "0.6.0-dev", Port: 9363, Editors: true, Initialize: func(ctx context.Context, root string) error {
+	return apphost.Definition{ApplicationID: "dsh-thought-workshop", Version: "0.6.0-dev", Port: 9363, Editors: true, Upgrade: schema.Upgrade, Initialize: func(ctx context.Context, root string) error {
 		if err := schema.Initialize(ctx, root); err != nil {
 			return err
 		}
