@@ -17,6 +17,7 @@ import (
 	"github.com/future-props-lab/fpl-core/apphost/dispatch"
 	"github.com/future-props-lab/fpl-core/apphost/mediarender"
 	"github.com/future-props-lab/fpl-core/apphost/retention"
+	"github.com/future-props-lab/fpl-core/embedded"
 	"github.com/future-props-lab/fpl-core/protocol"
 	"github.com/future-props-lab/thought-workshop/internal/httpapi"
 	"github.com/future-props-lab/thought-workshop/internal/schema"
@@ -24,7 +25,7 @@ import (
 )
 
 func definition() apphost.Definition {
-	return apphost.Definition{ApplicationID: "dsh-thought-workshop", Version: "0.6.0-dev", Port: 9363, Editors: true, Upgrade: schema.Upgrade, Initialize: func(ctx context.Context, root string) error {
+	return apphost.Definition{DisplayName: "思绪工坊", HomePath: "/apps/thought-workshop", Embedded: embedded.Provider{}, ApplicationID: "dsh-thought-workshop", Version: "0.6.0-dev", Port: 9363, Editors: true, Upgrade: schema.Upgrade, Initialize: func(ctx context.Context, root string) error {
 		if err := schema.Initialize(ctx, root); err != nil {
 			return err
 		}
