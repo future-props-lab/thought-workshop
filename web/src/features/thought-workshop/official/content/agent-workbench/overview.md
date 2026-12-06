@@ -10,5 +10,5 @@
 
 ## 相关阅读
 
-- [配对并开始会话](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/workflow)
-- [设备密钥与旧会话归档](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/storage)
+- [配对并开始会话](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/workflow)
+- [设备密钥与旧会话归档](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/storage)

@@ -199,6 +199,10 @@ async def import_archive(
         fingerprint = await fingerprint_upload(
             upload, limits.maximum_bytes, knowledge_base_id, expected_revision
         )
+        # The desktop migration action replays the same content by its server-computed
+        # fingerprint, even after publication; no large client-side hash buffer is needed.
+        if request_key == "hub-content":
+            request_key = "hub-" + fingerprint
         batch_id, prior = await begin_import(session, owner, fingerprint, request_key)
         if prior in {"commit", "published"}:
             return await delivery.deliver(owner, batch_id)

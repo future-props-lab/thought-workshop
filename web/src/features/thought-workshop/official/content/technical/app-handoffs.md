@@ -58,9 +58,9 @@ App 默认不相互导入。Web 的交接从目标公共入口导入，`tests/ar
 
 ## 相关阅读
 
-- [时间线与媒体渲染](/apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
-- [组件契约与可替换边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/component-contracts)
-- [视觉创作工坊：节点图与生成任务](/apps/thought-workshop/official-knowledge-bases/technical/documents/visual-workshop)
+- [时间线与媒体渲染](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
+- [组件契约与可替换边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/component-contracts)
+- [视觉创作工坊：节点图与生成任务](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/visual-workshop)
 
 ## 代码入口
 

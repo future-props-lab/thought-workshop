@@ -17,5 +17,5 @@
 
 ## 相关阅读
 
-- [面试助手：核对任务与资料版本](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/workflow)
-- [面试助手：材料和练习分别保存](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/storage)
+- [面试助手：核对任务与资料版本](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/workflow)
+- [面试助手：材料和练习分别保存](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/storage)

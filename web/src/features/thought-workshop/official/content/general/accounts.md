@@ -41,6 +41,6 @@
 
 ## 相关阅读
 
-- [入门与基本概念](/apps/thought-workshop/official-knowledge-bases/general/documents/start)
-- [SDK/API 使用指南](/apps/thought-workshop/official-knowledge-bases/general/documents/automation)
-- [思绪工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
+- [入门与基本概念](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/start)
+- [SDK/API 使用指南](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/automation)
+- [思绪工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)

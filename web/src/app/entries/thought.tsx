@@ -10,6 +10,8 @@ import "@app/tailwind.css";
 import "@app/styles.css";
 import "./independent.css";
 
+if(new URLSearchParams(location.search).get('import') === 'desktop')sessionStorage.setItem('fpl-import-backup','1');
+
 const ThoughtApplication = lazy(() => import("./ThoughtApplication"));
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 10000, retry: 1 } },

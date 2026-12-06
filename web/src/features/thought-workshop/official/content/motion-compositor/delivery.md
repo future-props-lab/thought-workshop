@@ -33,5 +33,5 @@
 
 ## 相关阅读
 
-- [保存与任务快照](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/storage)：源工程修改为什么不会替换已交接媒体。
-- [视频剪辑主要流程](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/workflow)：继续完成多镜头与音轨编排。
+- [保存与任务快照](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/storage)：源工程修改为什么不会替换已交接媒体。
+- [视频剪辑主要流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/workflow)：继续完成多镜头与音轨编排。

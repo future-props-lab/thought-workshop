@@ -19,7 +19,7 @@
 
 ## 手动同步到飞书
 
-当前账号的管理员与拥有者先在[集成中心配置飞书连接](/apps/thought-workshop/official-knowledge-bases/general/documents/integrations)。准备一份已经授权给应用的专用新版文档。可以粘贴 `/docx/` 链接，也可以粘贴知识库中的 `/wiki/` 链接；检查目标时会解析成对应的新版文档。表格、旧版文档和其他知识库节点不能同步。应用需要知识库节点读取权限，以及该文档的编辑权限。检查失败时，侧栏会给出打开这篇文档、开通权限和开启机器人的入口。
+当前账号的管理员与拥有者先在[集成中心配置飞书连接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/integrations)。准备一份已经授权给应用的专用新版文档。可以粘贴 `/docx/` 链接，也可以粘贴知识库中的 `/wiki/` 链接；检查目标时会解析成对应的新版文档。表格、旧版文档和其他知识库节点不能同步。应用需要知识库节点读取权限，以及该文档的编辑权限。检查失败时，侧栏会给出打开这篇文档、开通权限和开启机器人的入口。
 
 1. 打开普通文章，点顶部「同步到…」。文章保存成功后打开同步侧栏；手机端以弹层显示。
 2. 选择飞书连接，粘贴目标链接，点「检查目标」。核对显示的文档标题与正文，编辑权限应为可编辑，再点「绑定文档」。一篇文章只绑定一个目标，同一目标只能由一个有效绑定维护。
@@ -107,9 +107,9 @@ Mermaid 使用 `mermaid` 代码块；画板使用 `fpl-canvas` JSON 代码块。
 
 ## 相关阅读
 
-- [思绪工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
-- [思绪工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/workflow)
-- [SDK/API 使用指南](/apps/thought-workshop/official-knowledge-bases/general/documents/automation)
+- [思绪工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
+- [思绪工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/workflow)
+- [SDK/API 使用指南](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/automation)
 
 ## 导出卡片与动态目录
 

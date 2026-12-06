@@ -62,9 +62,9 @@ flowchart TD
 
 ## 相关阅读
 
-- [系统全景与一次操作的完整路径](/apps/thought-workshop/official-knowledge-bases/technical/documents/system)
-- [代码组织与依赖方向](/apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
-- [关键设计决策与当前限制](/apps/thought-workshop/official-knowledge-bases/technical/documents/decisions)
+- [系统全景与一次操作的完整路径](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/system)
+- [代码组织与依赖方向](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
+- [关键设计决策与当前限制](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/decisions)
 
 ## 代码入口
 

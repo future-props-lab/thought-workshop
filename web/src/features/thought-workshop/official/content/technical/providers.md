@@ -89,10 +89,10 @@ sequenceDiagram
 
 ## 相关阅读
 
-- [后台任务与恢复](/apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
-- [模型测试与后台任务](/apps/thought-workshop/official-knowledge-bases/general/documents/testing)
-- [调用日志与排查](/apps/thought-workshop/official-knowledge-bases/general/documents/logs)
-- [OpenAPI、Web 与 SDK 契约](/apps/thought-workshop/official-knowledge-bases/technical/documents/contracts)
+- [后台任务与恢复](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
+- [模型测试与后台任务](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/testing)
+- [调用日志与排查](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/logs)
+- [OpenAPI、Web 与 SDK 契约](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/contracts)
 
 ## 代码入口
 

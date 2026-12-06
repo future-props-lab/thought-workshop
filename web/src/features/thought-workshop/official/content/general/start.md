@@ -50,6 +50,6 @@
 
 ## 相关阅读
 
-- [应用总览与选用](/apps/thought-workshop/official-knowledge-bases/general/documents/applications)
-- [账号与账号权限](/apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
-- [模型配置与连接](/apps/thought-workshop/official-knowledge-bases/general/documents/models)
+- [应用总览与选用](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/applications)
+- [账号与账号权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
+- [模型配置与连接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/models)

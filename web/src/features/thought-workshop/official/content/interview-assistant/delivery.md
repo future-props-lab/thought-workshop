@@ -17,5 +17,5 @@
 
 ## 相关阅读
 
-- [面试助手：连接、失败和模拟边界](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/help)
-- [面试助手：先准备资料再练习](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/overview)
+- [面试助手：连接、失败和模拟边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/help)
+- [面试助手：先准备资料再练习](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/overview)

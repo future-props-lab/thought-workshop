@@ -17,5 +17,5 @@
 
 ## 相关阅读
 
-- [面试助手：导出结构化资料和报告](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/delivery)
-- [面试助手：连接、失败和模拟边界](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/help)
+- [面试助手：导出结构化资料和报告](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/delivery)
+- [面试助手：连接、失败和模拟边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/help)

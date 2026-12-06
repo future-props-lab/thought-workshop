@@ -70,9 +70,9 @@ schema_version 决定正文节点如何解释，sceneVersion 决定场景如何�
 
 ## 相关阅读
 
-- [前端组件与状态分工](/apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
-- [后端功能切片与用例边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
-- [思绪工坊：富文本、画板与知识库](/apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
+- [前端组件与状态分工](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
+- [后端功能切片与用例边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
+- [思绪工坊：富文本、画板与知识库](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
 
 ## 代码入口
 

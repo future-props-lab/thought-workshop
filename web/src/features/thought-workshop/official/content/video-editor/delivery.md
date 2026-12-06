@@ -48,6 +48,6 @@
 
 ## 相关阅读
 
-- [视频剪辑工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/storage)
-- [视频剪辑工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/help)
-- [视觉创作工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/delivery)
+- [视频剪辑工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/storage)
+- [视频剪辑工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/help)
+- [视觉创作工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/delivery)

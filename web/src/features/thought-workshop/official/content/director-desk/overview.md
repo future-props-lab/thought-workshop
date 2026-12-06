@@ -27,5 +27,5 @@
 
 ## 相关阅读
 
-- [场景、演员与运镜流程](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/workflow)：按对象和时间组织表演。
-- [工程与输出交付](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/delivery)：同时保留可编辑工程与预演结果。
+- [场景、演员与运镜流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/workflow)：按对象和时间组织表演。
+- [工程与输出交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/delivery)：同时保留可编辑工程与预演结果。

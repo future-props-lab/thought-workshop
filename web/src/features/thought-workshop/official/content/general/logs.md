@@ -45,6 +45,6 @@
 
 ## 相关阅读
 
-- [模型测试与后台任务](/apps/thought-workshop/official-knowledge-bases/general/documents/testing)
-- [模型配置与连接](/apps/thought-workshop/official-knowledge-bases/general/documents/models)
-- [账号与账号权限](/apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
+- [模型测试与后台任务](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/testing)
+- [模型配置与连接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/models)
+- [账号与账号权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/accounts)

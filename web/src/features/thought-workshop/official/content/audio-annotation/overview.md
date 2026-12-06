@@ -29,5 +29,5 @@
 
 ## 相关阅读
 
-- [切分、人物与情绪流程](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/workflow)：处理紧邻片段和多人发言。
-- [JSON 与字幕交付](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)：明确不同文件保留什么信息。
+- [切分、人物与情绪流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/workflow)：处理紧邻片段和多人发言。
+- [JSON 与字幕交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)：明确不同文件保留什么信息。

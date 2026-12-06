@@ -89,6 +89,6 @@
 
 ## 相关阅读
 
-- [思绪工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
-- [视频剪辑工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/storage)
-- [账号与账号权限](/apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
+- [思绪工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
+- [视频剪辑工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/storage)
+- [账号与账号权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/accounts)

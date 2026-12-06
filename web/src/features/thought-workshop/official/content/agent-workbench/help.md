@@ -10,5 +10,5 @@
 
 ## 相关阅读
 
-- [打开 Happier 工作台](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/overview)
-- [配对并开始会话](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/workflow)
+- [打开 Happier 工作台](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/overview)
+- [配对并开始会话](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/workflow)

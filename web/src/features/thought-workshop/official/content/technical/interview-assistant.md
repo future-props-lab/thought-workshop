@@ -52,8 +52,8 @@ CLI 获得任务专用工具和受控执行目录，个人插件、通用 Shell 
 
 ## 相关阅读
 
-- [主要操作流程](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/workflow)
-- [后台任务与恢复](/apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
+- [主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/workflow)
+- [后台任务与恢复](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
 
 ## 代码入口
 

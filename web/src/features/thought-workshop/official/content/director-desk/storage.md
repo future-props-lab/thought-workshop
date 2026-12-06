@@ -35,5 +35,5 @@
 
 ## 相关阅读
 
-- [导入导出与 Agent 交付](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/delivery)：正确打开工程并准备自动化入口。
-- [保存与版本并发原理](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)：了解冲突为什么不能直接覆盖。
+- [导入导出与 Agent 交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/delivery)：正确打开工程并准备自动化入口。
+- [保存与版本并发原理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)：了解冲突为什么不能直接覆盖。

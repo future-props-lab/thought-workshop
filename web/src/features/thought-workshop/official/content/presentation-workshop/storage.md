@@ -88,6 +88,6 @@ Agent 可以通过已有项目和批量编辑 API 写入同一原生场景。批
 
 ## 相关阅读
 
-- [演示工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/delivery)
-- [演示工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/help)
-- [文件管理与引用](/apps/thought-workshop/official-knowledge-bases/general/documents/files)
+- [演示工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/delivery)
+- [演示工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/help)
+- [文件管理与引用](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/files)

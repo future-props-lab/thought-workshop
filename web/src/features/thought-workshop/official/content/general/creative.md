@@ -50,6 +50,6 @@
 
 ## 相关阅读
 
-- [工具 API、MCP 与 Skill](/apps/thought-workshop/official-knowledge-bases/general/documents/integrations)
-- [账号与账号权限](/apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
-- [桌面、Amadeus 与本地 Agent](/apps/thought-workshop/official-knowledge-bases/general/documents/desktop)
+- [工具 API、MCP 与 Skill](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/integrations)
+- [账号与账号权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
+- [桌面、Amadeus 与本地 Agent](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/desktop)

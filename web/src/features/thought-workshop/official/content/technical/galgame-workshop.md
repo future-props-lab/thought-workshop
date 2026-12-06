@@ -61,10 +61,10 @@ Story 入口处理格式适配并调用纯校验。身份与角色检查确认 I
 
 ## 相关阅读
 
-- [时间线与媒体渲染](/apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
-- [素材上传、引用与预览](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
-- [Galgame 工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)
-- [公共能力复用与应用交接](/apps/thought-workshop/official-knowledge-bases/technical/documents/app-handoffs)
+- [时间线与媒体渲染](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
+- [素材上传、引用与预览](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
+- [Galgame 工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)
+- [公共能力复用与应用交接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/app-handoffs)
 
 ## 代码入口
 

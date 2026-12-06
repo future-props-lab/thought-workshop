@@ -48,6 +48,6 @@
 
 ## 相关阅读
 
-- [演示工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/workflow)
-- [演示工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/storage)
-- [演示工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/delivery)
+- [演示工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/workflow)
+- [演示工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/storage)
+- [演示工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/delivery)

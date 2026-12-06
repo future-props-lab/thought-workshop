@@ -63,6 +63,6 @@ with Client(
 
 ## 相关阅读
 
-- [账号与账号权限](/apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
-- [桌面、Amadeus 与本地 Agent](/apps/thought-workshop/official-knowledge-bases/general/documents/desktop)
-- [思绪工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)
+- [账号与账号权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
+- [桌面、Amadeus 与本地 Agent](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/desktop)
+- [思绪工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)

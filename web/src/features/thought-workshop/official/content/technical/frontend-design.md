@@ -64,9 +64,9 @@ Models、思绪工坊等功能的查询键由各自 key factory 拥有。其他�
 
 ## 相关阅读
 
-- [组件契约与生命周期](/apps/thought-workshop/official-knowledge-bases/technical/documents/component-contracts)
-- [编辑、保存、历史与并发](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
-- [思绪工坊：富文本、画板与知识库](/apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
+- [组件契约与生命周期](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/component-contracts)
+- [编辑、保存、历史与并发](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
+- [思绪工坊：富文本、画板与知识库](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
 
 ## 代码入口
 

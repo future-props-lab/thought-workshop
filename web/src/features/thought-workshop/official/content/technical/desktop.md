@@ -44,10 +44,10 @@ flowchart LR
 
 ## 相关阅读
 
-- [网站与 Amadeus](/apps/thought-workshop/official-knowledge-bases/general/documents/desktop)
-- [自动化接口](/apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
+- [网站与 Amadeus](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/desktop)
+- [自动化接口](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
 
-- [系统全景](/apps/thought-workshop/official-knowledge-bases/technical/documents/system)
+- [系统全景](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/system)
 
 ## 代码入口
 
@@ -58,7 +58,7 @@ flowchart LR
 > [!NOTE]
 > 公网与本机共用业务进程，但主机配置授权独立检查。配置来源和数据锁在数据库导入前就必须确定；不能靠页面隐藏或伪造请求头代替后端校验。
 
-- [SQLite 与迁移](/apps/thought-workshop/official-knowledge-bases/technical/documents/sqlite)
-- [项目边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/scope)
+- [SQLite 与迁移](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/sqlite)
+- [项目边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/scope)
 
 本地语音迁入后若环境引用旧绝对路径，使用模型详情的「修复运行环境」。该操作通过正式模型管理 API 执行，保留权重、暂停共享推理并在失败时恢复旧环境，不手工改安装记录或数据库。

@@ -65,10 +65,10 @@ Notes 确认笔记未删除、目录归属不被正文保存改变，校验引�
 
 ## 相关阅读
 
-- [编辑、保存、历史与并发](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
-- [素材上传、引用与预览](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
-- [代码组织与依赖方向](/apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
-- [项目定位与系统边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/scope)
+- [编辑、保存、历史与并发](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
+- [素材上传、引用与预览](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
+- [代码组织与依赖方向](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
+- [项目定位与系统边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/scope)
 
 ## 代码入口
 

@@ -35,5 +35,5 @@
 
 ## 相关阅读
 
-- [保存与工程资源](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/storage)：保留戏段、对象和素材引用。
-- [镜头问题排查](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/help)：检查错机位、遮挡和资源加载。
+- [保存与工程资源](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/storage)：保留戏段、对象和素材引用。
+- [镜头问题排查](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/help)：检查错机位、遮挡和资源加载。

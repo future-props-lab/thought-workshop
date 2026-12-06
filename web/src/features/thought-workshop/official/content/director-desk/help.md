@@ -32,5 +32,5 @@
 
 ## 相关阅读
 
-- [场景、演员与运镜](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/workflow)：从实际操作检查空间与时间。
-- [工程、视频与 Agent 交付](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/delivery)：确认输出与自动化的前置条件。
+- [场景、演员与运镜](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/workflow)：从实际操作检查空间与时间。
+- [工程、视频与 Agent 交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/delivery)：确认输出与自动化的前置条件。

@@ -9,5 +9,5 @@ Happier 的设备密钥保护新会话。旧 FPL 会话随停机快照归档，�
 
 ## 相关阅读
 
-- [打开 Happier 工作台](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/overview)
-- [排查连接与解锁](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/help)
+- [打开 Happier 工作台](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/overview)
+- [排查连接与解锁](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/help)

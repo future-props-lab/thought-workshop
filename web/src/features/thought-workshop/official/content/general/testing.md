@@ -61,6 +61,6 @@
 
 ## 相关阅读
 
-- [模型配置与连接](/apps/thought-workshop/official-knowledge-bases/general/documents/models)
-- [调用日志与排查](/apps/thought-workshop/official-knowledge-bases/general/documents/logs)
-- [视觉创作工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)
+- [模型配置与连接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/models)
+- [调用日志与排查](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/logs)
+- [视觉创作工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)

@@ -49,6 +49,6 @@ MP4 是最终媒体，不是可编辑工程备份；当前会话剪贴板也不�
 
 ## 相关阅读
 
-- [视频剪辑工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/workflow)
-- [视频剪辑工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/storage)
-- [视频剪辑工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/delivery)
+- [视频剪辑工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/workflow)
+- [视频剪辑工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/storage)
+- [视频剪辑工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/delivery)

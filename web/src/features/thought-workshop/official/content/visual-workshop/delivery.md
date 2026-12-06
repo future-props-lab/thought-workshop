@@ -79,6 +79,6 @@
 
 ## 相关阅读
 
-- [视觉创作工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)
-- [视频剪辑工坊：功能概览与快速开始](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/overview)
-- [文件管理与引用](/apps/thought-workshop/official-knowledge-bases/general/documents/files)
+- [视觉创作工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)
+- [视频剪辑工坊：功能概览与快速开始](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/overview)
+- [文件管理与引用](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/files)

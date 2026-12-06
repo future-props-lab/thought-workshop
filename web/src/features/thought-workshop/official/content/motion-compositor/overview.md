@@ -27,5 +27,5 @@
 
 ## 接下来阅读
 
-- [主要操作流程](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/workflow)：继续处理图层局部时间、关键帧和路径遮罩。
-- [导入导出与交付](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/delivery)：按播放、透明叠加或逐帧交付选择输出。
+- [主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/workflow)：继续处理图层局部时间、关键帧和路径遮罩。
+- [导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/delivery)：按播放、透明叠加或逐帧交付选择输出。

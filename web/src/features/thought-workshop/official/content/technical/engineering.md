@@ -68,9 +68,9 @@ Agent Note 解释工程决策和验收证据，用户指南解释如何完成任
 
 ## 相关阅读
 
-- [OpenAPI、Web 与 SDK 契约](/apps/thought-workshop/official-knowledge-bases/technical/documents/contracts)
-- [关键设计决策与当前限制](/apps/thought-workshop/official-knowledge-bases/technical/documents/decisions)
-- [思绪工坊：富文本、画板与知识库](/apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
+- [OpenAPI、Web 与 SDK 契约](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/contracts)
+- [关键设计决策与当前限制](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/decisions)
+- [思绪工坊：富文本、画板与知识库](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
 
 ## 代码入口
 

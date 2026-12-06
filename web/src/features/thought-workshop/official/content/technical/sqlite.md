@@ -61,10 +61,10 @@ stateDiagram-v2
 
 ## 相关阅读
 
-- [编辑、保存、历史与并发](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
-- [桌面启动、更新与打包](/apps/thought-workshop/official-knowledge-bases/technical/documents/desktop)
-- [素材上传、引用与预览](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
-- [关键设计决策与当前限制](/apps/thought-workshop/official-knowledge-bases/technical/documents/decisions)
+- [编辑、保存、历史与并发](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
+- [桌面启动、更新与打包](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/desktop)
+- [素材上传、引用与预览](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
+- [关键设计决策与当前限制](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/decisions)
 
 ## 代码入口
 

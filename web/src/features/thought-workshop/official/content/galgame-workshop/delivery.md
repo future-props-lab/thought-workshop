@@ -43,6 +43,6 @@
 
 ## 相关阅读
 
-- [Galgame 工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/workflow)
-- [Galgame 工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/storage)
-- [视频剪辑工坊：功能概览与快速开始](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/overview)
+- [Galgame 工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/workflow)
+- [Galgame 工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/storage)
+- [视频剪辑工坊：功能概览与快速开始](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/overview)

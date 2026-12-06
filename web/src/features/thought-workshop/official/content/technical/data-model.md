@@ -61,9 +61,9 @@ erDiagram
 
 ## 相关阅读
 
-- [账号与权限](/apps/thought-workshop/official-knowledge-bases/technical/documents/identity)
-- [素材上传、引用与预览](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
-- [思绪工坊：富文本、画板与知识库](/apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
+- [账号与权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/identity)
+- [素材上传、引用与预览](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
+- [思绪工坊：富文本、画板与知识库](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
 
 ## 代码入口
 

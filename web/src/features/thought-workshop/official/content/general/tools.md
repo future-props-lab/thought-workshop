@@ -49,6 +49,6 @@
 
 ## 相关阅读
 
-- [视觉创作工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/workflow)
-- [文件管理与引用](/apps/thought-workshop/official-knowledge-bases/general/documents/files)
-- [录音标注工坊：功能概览与快速开始](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/overview)
+- [视觉创作工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/workflow)
+- [文件管理与引用](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/files)
+- [录音标注工坊：功能概览与快速开始](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/overview)

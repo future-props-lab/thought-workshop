@@ -19,7 +19,9 @@ def main():
         storage_main(PROJECT_ROOT, APP_ID, "fpl_thought", PORT)
         return
     parser = argparse.ArgumentParser(description="思绪工坊 独立服务")
-    parser.add_argument("command", choices=["init", "serve", "desktop", "open", "connect-core", "status"])
+    parser.add_argument("command", choices=["init", "serve", "desktop", "open", "connect-core", "status", "hub-lifecycle"])
+    parser.add_argument("--hub-action", choices=["begin", "finish", "resume"])
+    parser.add_argument("--operation")
     parser.add_argument("--state-root", type=Path)
     parser.add_argument("--web-root", type=Path)
     parser.add_argument("--port", type=int, default=PORT)
@@ -41,7 +43,10 @@ def main():
     root = candidate or root_for(APP_ID, PROJECT_ROOT / ".runtime/application", options.state_root)
     if not 1024 <= options.port <= 65535:
         parser.error("端口必须在 1024–65535 之间")
-    if options.command == "desktop":
+    if options.command == "hub-lifecycle":
+        from .hub_lifecycle import cli
+        cli(root, options.port, options.hub_action, options.operation)
+    elif options.command == "desktop":
         import os
         from .embedded import prepare
         from .gateway import create_app

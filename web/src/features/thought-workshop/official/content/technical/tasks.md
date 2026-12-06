@@ -62,10 +62,10 @@ stateDiagram-v2
 
 ## 相关阅读
 
-- [供应商适配与流式推理](/apps/thought-workshop/official-knowledge-bases/technical/documents/providers)
-- [视觉创作工坊：节点图与生成任务](/apps/thought-workshop/official-knowledge-bases/technical/documents/visual-workshop)
-- [调用日志与排查](/apps/thought-workshop/official-knowledge-bases/general/documents/logs)
-- [后端功能切片与用例边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
+- [供应商适配与流式推理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/providers)
+- [视觉创作工坊：节点图与生成任务](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/visual-workshop)
+- [调用日志与排查](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/logs)
+- [后端功能切片与用例边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
 
 ## 代码入口
 

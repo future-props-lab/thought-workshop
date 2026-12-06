@@ -40,6 +40,6 @@
 
 ## 相关阅读
 
-- [视觉创作工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/workflow)
-- [视觉创作工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)
-- [模型配置与连接](/apps/thought-workshop/official-knowledge-bases/general/documents/models)
+- [视觉创作工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/workflow)
+- [视觉创作工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)
+- [模型配置与连接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/models)

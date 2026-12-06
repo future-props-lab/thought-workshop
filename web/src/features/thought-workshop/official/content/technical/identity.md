@@ -68,10 +68,10 @@ Web 按 Principal 的有效权限显示复制入口，创建个人笔记仍调�
 
 ## 相关阅读
 
-- [集成与 Agent/CLI/SDK](/apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
-- [素材上传、引用与预览](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
-- [账号与私人数据](/apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
-- [核心对象与数据归属](/apps/thought-workshop/official-knowledge-bases/technical/documents/data-model)
+- [集成与 Agent/CLI/SDK](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
+- [素材上传、引用与预览](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
+- [账号与私人数据](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/accounts)
+- [核心对象与数据归属](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/data-model)
 
 ## 代码入口
 

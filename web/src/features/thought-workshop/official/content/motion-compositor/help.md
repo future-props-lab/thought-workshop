@@ -29,5 +29,5 @@
 
 ## 相关阅读
 
-- [图层、关键帧与遮罩](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/workflow)：检查动画数据对应的时间和对象。
-- [导入导出与交付](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/delivery)：确认格式、输出范围和接收方能力。
+- [图层、关键帧与遮罩](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/workflow)：检查动画数据对应的时间和对象。
+- [导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/delivery)：确认格式、输出范围和接收方能力。

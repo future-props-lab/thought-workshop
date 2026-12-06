@@ -43,6 +43,6 @@
 
 ## 相关阅读
 
-- [Galgame 工坊：功能概览与快速开始](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/overview)
-- [Galgame 工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)
-- [Galgame 工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/help)
+- [Galgame 工坊：功能概览与快速开始](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/overview)
+- [Galgame 工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)
+- [Galgame 工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/help)

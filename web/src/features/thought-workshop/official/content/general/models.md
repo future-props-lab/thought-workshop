@@ -139,6 +139,6 @@ temp_media_upload_url = "https://your-media-service.example/upload"
 
 ## 相关阅读
 
-- [模型测试与后台任务](/apps/thought-workshop/official-knowledge-bases/general/documents/testing)
-- [调用日志与排查](/apps/thought-workshop/official-knowledge-bases/general/documents/logs)
-- [视觉创作工坊：功能概览与快速开始](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/overview)
+- [模型测试与后台任务](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/testing)
+- [调用日志与排查](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/logs)
+- [视觉创作工坊：功能概览与快速开始](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/overview)

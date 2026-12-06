@@ -87,6 +87,6 @@
 
 ## 相关阅读
 
-- [视觉创作工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/help)
-- [视觉创作工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/delivery)
-- [调用日志与排查](/apps/thought-workshop/official-knowledge-bases/general/documents/logs)
+- [视觉创作工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/help)
+- [视觉创作工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/delivery)
+- [调用日志与排查](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/logs)

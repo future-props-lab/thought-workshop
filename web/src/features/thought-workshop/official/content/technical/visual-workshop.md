@@ -114,10 +114,10 @@ flowchart TD
 
 ## 相关阅读
 
-- [后台任务与恢复](/apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
-- [供应商适配与流式推理](/apps/thought-workshop/official-knowledge-bases/technical/documents/providers)
-- [视觉创作工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/workflow)
-- [前端组件与状态分工](/apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
+- [后台任务与恢复](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
+- [供应商适配与流式推理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/providers)
+- [视觉创作工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/workflow)
+- [前端组件与状态分工](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
 
 ## 代码入口
 

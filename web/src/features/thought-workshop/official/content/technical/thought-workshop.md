@@ -138,10 +138,10 @@ flowchart TD
 
 ## 相关阅读
 
-- [编辑、保存、历史与并发](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
-- [素材上传、引用与预览](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
-- [思绪工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/workflow)
-- [组件契约与生命周期](/apps/thought-workshop/official-knowledge-bases/technical/documents/component-contracts)
+- [编辑、保存、历史与并发](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
+- [素材上传、引用与预览](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
+- [思绪工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/workflow)
+- [组件契约与生命周期](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/component-contracts)
 
 ## 代码入口
 

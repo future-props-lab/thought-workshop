@@ -44,6 +44,6 @@ Galgame 工坊适合叙事、分支和舞台演出，不是通用实时多人游
 
 ## 相关阅读
 
-- [Galgame 工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/workflow)
-- [Galgame 工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/storage)
-- [Galgame 工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)
+- [Galgame 工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/workflow)
+- [Galgame 工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/storage)
+- [Galgame 工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)

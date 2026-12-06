@@ -35,5 +35,5 @@
 
 ## 相关阅读
 
-- [导入导出与交付](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)：按继续编辑或字幕交付选择格式。
-- [素材与可移植导出原理](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)：了解元信息、素材字节与资源引用的区别。
+- [导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)：按继续编辑或字幕交付选择格式。
+- [素材与可移植导出原理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)：了解元信息、素材字节与资源引用的区别。

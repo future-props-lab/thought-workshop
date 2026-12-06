@@ -68,10 +68,10 @@ useNoteDraft 按账号、账号、笔记和标签页保存本机草稿，提供�
 
 ## 相关阅读
 
-- [思绪工坊：富文本、画板与知识库](/apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
-- [SQLite、事务与迁移](/apps/thought-workshop/official-knowledge-bases/technical/documents/sqlite)
-- [思绪工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
-- [前端组件与状态分工](/apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
+- [思绪工坊：富文本、画板与知识库](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
+- [SQLite、事务与迁移](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/sqlite)
+- [思绪工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
+- [前端组件与状态分工](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
 
 ## 代码入口
 

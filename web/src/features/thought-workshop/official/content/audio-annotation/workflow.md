@@ -33,5 +33,5 @@
 
 ## 相关阅读
 
-- [保存与源录音管理](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/storage)：保留可恢复的工作稿与正确音轨。
-- [常见问题](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/help)：按导入、识别与字幕遗漏排查。
+- [保存与源录音管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/storage)：保留可恢复的工作稿与正确音轨。
+- [常见问题](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/help)：按导入、识别与字幕遗漏排查。

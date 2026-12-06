@@ -66,9 +66,9 @@ API 参考精确列字段，技术文档解释字段为何存在及消费者怎�
 
 ## 相关阅读
 
-- [集成与 Agent/CLI/SDK](/apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
-- [测试与交付证据](/apps/thought-workshop/official-knowledge-bases/technical/documents/engineering)
-- [后端功能切片与用例边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
+- [集成与 Agent/CLI/SDK](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
+- [测试与交付证据](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/engineering)
+- [后端功能切片与用例边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
 
 ## 代码入口
 

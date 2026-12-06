@@ -65,9 +65,9 @@ import_backup 先限制上传大小、检查归档路径和内容，再准备新
 
 ## 相关阅读
 
-- [素材上传、引用与预览](/apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
-- [编辑、保存、历史与并发](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
-- [时间线与媒体渲染](/apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
+- [素材上传、引用与预览](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/assets)
+- [编辑、保存、历史与并发](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
+- [时间线与媒体渲染](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
 
 ## 代码入口
 

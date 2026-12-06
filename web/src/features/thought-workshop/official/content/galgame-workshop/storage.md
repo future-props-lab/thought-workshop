@@ -47,6 +47,6 @@ Story 作为整体文档进行版本检测保存。项目名称有独立版本�
 
 ## 相关阅读
 
-- [Galgame 工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)
-- [Galgame 工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/help)
-- [文件管理与引用](/apps/thought-workshop/official-knowledge-bases/general/documents/files)
+- [Galgame 工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/delivery)
+- [Galgame 工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/galgame-workshop/documents/help)
+- [文件管理与引用](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/files)

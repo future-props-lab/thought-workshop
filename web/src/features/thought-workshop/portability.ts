@@ -120,9 +120,10 @@ function relativePath(base: string, source: string): string | null {
 export async function importFile(
   file: File,
   resolveProject?: () => Promise<KnowledgeBase>,
+  migration = false,
 ) {
   if (file.name.toLowerCase().endsWith(".zip") && (await isBackup(file)))
-    return { ...(await importArchive(file)), open_note_id: null };
+    return { ...(await importArchive(file, undefined, migration ? {requestId: "hub-content"} : {})), open_note_id: null };
   if (file.size > 128 * 1024 * 1024)
     throw new Error("Markdown 内容包不能超过 128 MiB；完整备份由服务端校验");
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -147,7 +148,7 @@ export async function importFile(
       },
     });
     if (files["manifest.json"])
-      return { ...(await importArchive(file)), open_note_id: null };
+      return { ...(await importArchive(file, undefined, migration ? {requestId: "hub-content"} : {})), open_note_id: null };
   }
   const markdownPaths = Object.keys(files).filter((p) =>
     p.toLowerCase().endsWith(".md"),

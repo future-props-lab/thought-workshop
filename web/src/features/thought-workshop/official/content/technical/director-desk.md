@@ -62,10 +62,10 @@ flowchart TD
 
 ## 相关阅读
 
-- [时间线与媒体渲染](/apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
-- [集成与 Agent/CLI/SDK](/apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
-- [导演台：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/director-desk/documents/storage)
-- [前端组件与状态分工](/apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
+- [时间线与媒体渲染](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
+- [集成与 Agent/CLI/SDK](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/automation)
+- [导演台：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/director-desk/documents/storage)
+- [前端组件与状态分工](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/frontend-design)
 
 ## 代码入口
 

@@ -147,6 +147,12 @@ export function ThoughtWorkshopPage({
   );
   const coverInput = useRef<HTMLInputElement>(null);
   const importInput = useRef<HTMLInputElement>(null);
+  const [hubImport, setHubImport] = useState(new URLSearchParams(location.search).get('import') === 'desktop' || sessionStorage.getItem('fpl-import-backup') === '1');
+  useEffect(() => {
+    const show = () => setHubImport(true);
+    window.addEventListener('fpl:import-backup', show);
+    return () => window.removeEventListener('fpl:import-backup', show);
+  }, []);
   const focus = useDrawerFocus(() => setDrawer(false), drawer);
   const projects = useQuery({
     retry: false,
@@ -793,11 +799,12 @@ export function ThoughtWorkshopPage({
                 const { importFile } = await import("./portability");
                 const result = await importFile(
                   f,
-                  projectId
+                  projectId && !hubImport
                     ? async () => (await getDirectory(projectId)).knowledge_base
                     : undefined,
+                  hubImport,
                 );
-                setNotice(result.warnings?.join(" ") || "导入完成");
+                setNotice("导入完成，内容与引用附件已保存。" + (result.warnings?.join(" ") || ""));
                 if (result.open_note_id) {
                   const importedNote = await getNote(result.open_note_id);
                   onNavigate(importedNote.knowledge_base_id, importedNote.id);
@@ -811,6 +818,11 @@ export function ThoughtWorkshopPage({
               });
           }}
         />
+        {hubImport && <aside role="region" aria-label="迁入桌面业务备份">
+          <h2>迁入旧桌面的业务内容</h2>
+          <p>在旧思绪桌面中导出当前账号的完整业务备份，再选择 ZIP 文件。知识库、文档、历史、表格、模板及引用附件归新 Core 账号，模型连接和原登录不迁入。</p>
+          <button type="button" onClick={() => importInput.current?.click()}>选择桌面业务备份</button>
+        </aside>}
         <p className="knowledge-import-hint">
           完整备份由服务器校验；Markdown 内容包上限 128 MiB。
         </p>

@@ -212,6 +212,7 @@ def create_app(
     app.state.thought_sync_artifacts = sync_artifacts
     app.state.thought_sync_transport = sync_transport
     app.state.thought_sync_runner = sync_runner
+    app.state.thought_reference_delivery = delivery
     if upload_receipt_credential is not None:
         app.state.thought_upload_configuration = UploadConfiguration(
             root=state_root,

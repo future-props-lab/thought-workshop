@@ -15,7 +15,10 @@ from fpl_thought.service import APP_ID, PORT, PROJECT_ROOT, SERVICE, create_comp
 
 def create_app(root, *, port=PORT, run_worker=True, web_root=None, embedded_core=None, launch_secret=None, lock_held=False):
     root = root.resolve()
-    access, catalog, transport = create_components(root, run_worker=run_worker, embedded_core=embedded_core)
+    import json
+    lifecycle_file = root / "hub-lifecycle.json"
+    pending_uninstall = lifecycle_file.exists() and json.loads(lifecycle_file.read_text()).get("phase") not in {"idle", "failed"}
+    access, catalog, transport = create_components(root, run_worker=run_worker and not pending_uninstall, embedded_core=embedded_core)
     web = web_root or PROJECT_ROOT / ".runtime/web"
 
     @asynccontextmanager
@@ -67,6 +70,9 @@ def create_app(root, *, port=PORT, run_worker=True, web_root=None, embedded_core
             return current
         return access.session(request.cookies.get(access.cookie, ""))
 
+    from .hub_lifecycle import install as install_hub_lifecycle
+    hub = install_hub_lifecycle(app, root, transport, actor)
+
     @app.middleware("http")
     async def boundary(request: Request, call_next):
         if request.method not in {"GET", "HEAD", "OPTIONS"} and (root / ".storage-paused").exists():
@@ -101,6 +107,7 @@ def create_app(root, *, port=PORT, run_worker=True, web_root=None, embedded_core
         except HTTPException as exc:
             return JSONResponse(exc.detail, status_code=exc.status_code)
         peer_request = (
+            request.url.path == "/__hub/lifecycle" or
             request.url.path.startswith("/__app_peer/") or request.url.path == "/__core_peer"
         )
         if peer_request and ("origin" in request.headers or "cookie" in request.headers):
@@ -125,7 +132,30 @@ def create_app(root, *, port=PORT, run_worker=True, web_root=None, embedded_core
                         {"code": "session_or_csrf_required"},
                         status_code=exc.status_code,
                     )
-        response = await call_next(request)
+        lifecycle_request = request.url.path in {"/__hub/lifecycle", "/v1/app/editor-session"}
+        writing = request.method not in {"GET", "HEAD", "OPTIONS"} and not lifecycle_request
+        session = hub.value['sessions'].get(request.headers.get('x-fpl-editor-session', ''))
+        if writing and hub.paused and session is not None and session['owner'] != actor(request).user_id:
+            return JSONResponse({"code": "editor_owner_mismatch"}, 403)
+        if writing and not hub.allows_write(request):
+            return JSONResponse({"code": "application_stopping", "detail": "应用正在保存并停止任务"}, 409)
+        if writing:
+            hub.inflight += 1
+        try:
+            response = await call_next(request)
+        except BaseException:
+            if writing:
+                hub.inflight -= 1
+            raise
+        if writing:
+            original = response.body_iterator
+            async def drain():
+                try:
+                    async for chunk in original:
+                        yield chunk
+                finally:
+                    hub.inflight -= 1
+            response.body_iterator = drain()
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Frame-Options"] = "DENY"

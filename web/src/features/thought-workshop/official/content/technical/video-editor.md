@@ -123,10 +123,10 @@ flowchart LR
 
 ## 相关阅读
 
-- [时间线与媒体渲染](/apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
-- [编辑、保存、历史与并发](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
-- [视频剪辑工坊：主要操作流程](/apps/thought-workshop/official-knowledge-bases/video-editor/documents/workflow)
-- [导入、备份与导出](/apps/thought-workshop/official-knowledge-bases/technical/documents/data-exchange)
+- [时间线与媒体渲染](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
+- [编辑、保存、历史与并发](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
+- [视频剪辑工坊：主要操作流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/video-editor/documents/workflow)
+- [导入、备份与导出](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/data-exchange)
 
 ## 代码入口
 

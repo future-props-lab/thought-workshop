@@ -36,6 +36,6 @@
 
 ## 相关阅读
 
-- [工具 API、MCP 与 Skill](/apps/thought-workshop/official-knowledge-bases/general/documents/integrations)
-- [SDK/API 使用指南](/apps/thought-workshop/official-knowledge-bases/general/documents/automation)
-- [模型测试与后台任务](/apps/thought-workshop/official-knowledge-bases/general/documents/testing)
+- [工具 API、MCP 与 Skill](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/integrations)
+- [SDK/API 使用指南](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/automation)
+- [模型测试与后台任务](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/testing)

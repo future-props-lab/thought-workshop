@@ -32,5 +32,5 @@
 
 ## 相关阅读
 
-- [时间、人物与情绪操作](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/workflow)：回到正确编辑入口修复。
-- [项目与字幕交付](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)：确认格式保留的信息与导出条件。
+- [时间、人物与情绪操作](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/workflow)：回到正确编辑入口修复。
+- [项目与字幕交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)：确认格式保留的信息与导出条件。

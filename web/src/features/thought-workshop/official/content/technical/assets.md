@@ -63,9 +63,9 @@ useApiBlobUrl 统一管理鉴权读取、请求取消、异步竞态与 Object U
 
 ## 相关阅读
 
-- [核心对象与数据归属](/apps/thought-workshop/official-knowledge-bases/technical/documents/data-model)
-- [导入、备份与导出](/apps/thought-workshop/official-knowledge-bases/technical/documents/data-exchange)
-- [账号与权限](/apps/thought-workshop/official-knowledge-bases/technical/documents/identity)
+- [核心对象与数据归属](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/data-model)
+- [导入、备份与导出](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/data-exchange)
+- [账号与权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/identity)
 
 ## 代码入口
 

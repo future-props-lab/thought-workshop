@@ -10,5 +10,5 @@
 
 ## 相关阅读
 
-- [查看文件与继续会话](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/delivery)
-- [排查连接与解锁](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/help)
+- [查看文件与继续会话](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/delivery)
+- [排查连接与解锁](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/help)

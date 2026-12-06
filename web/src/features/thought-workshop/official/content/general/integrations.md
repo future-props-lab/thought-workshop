@@ -65,12 +65,12 @@ Skill 是指引和资源。启用它不会自动执行全部步骤，对话中�
 3. 点「检查连接」，查看鉴权结果。鉴权通过仅表示应用凭据可用，目标文档权限还需在文章中检查。
 4. 在思绪工坊打开一篇普通文章，点「同步到…」，选择连接并填写飞书新版文档链接。知识库中的新版文档可以直接粘贴 `/wiki/` 链接。
 
-**完成标志：** 连接列表显示鉴权通过；文章中检查目标后能看到飞书标题、当前正文和编辑权限。继续阅读[文章同步操作](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)。
+**完成标志：** 连接列表显示鉴权通过；文章中检查目标后能看到飞书标题、当前正文和编辑权限。继续阅读[文章同步操作](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)。
 
 密钥由后端加密保存，管理时 App Secret 留空会保留原凭据。停用连接后不开始新的外部写入；已有待核对任务仍需人工检查后结束。首版只提供飞书，连接不会作为对话能力自动执行。
 
 ## 相关阅读
 
-- [创意工坊与固定版本安装](/apps/thought-workshop/official-knowledge-bases/general/documents/creative)
-- [桌面、Amadeus 与本地 Agent](/apps/thought-workshop/official-knowledge-bases/general/documents/desktop)
-- [调用日志与排查](/apps/thought-workshop/official-knowledge-bases/general/documents/logs)
+- [创意工坊与固定版本安装](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/creative)
+- [桌面、Amadeus 与本地 Agent](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/desktop)
+- [调用日志与排查](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/logs)

@@ -17,5 +17,5 @@
 
 ## 相关阅读
 
-- [面试助手：先准备资料再练习](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/overview)
-- [面试助手：核对任务与资料版本](/apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/workflow)
+- [面试助手：先准备资料再练习](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/overview)
+- [面试助手：核对任务与资料版本](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/interview-assistant/documents/workflow)

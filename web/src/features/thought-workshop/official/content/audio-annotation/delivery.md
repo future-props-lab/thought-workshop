@@ -36,5 +36,5 @@ SRT 使用“说话人：内容”，多人按选择顺序显示，时间来自�
 
 ## 相关阅读
 
-- [片段与文本流程](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/workflow)：在导出前修正时间、人物和正文。
-- [常见问题](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/help)：处理字幕禁用、音轨缺失和文本匹配失败。
+- [片段与文本流程](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/workflow)：在导出前修正时间、人物和正文。
+- [常见问题](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/help)：处理字幕禁用、音轨缺失和文本匹配失败。

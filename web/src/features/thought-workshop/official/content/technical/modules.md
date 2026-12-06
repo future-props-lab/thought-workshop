@@ -60,10 +60,10 @@ Web 的 app 装配入口，features 拥有业务，shared 提供通用 UI，plat
 
 ## 相关阅读
 
-- [系统全景与一次操作的完整路径](/apps/thought-workshop/official-knowledge-bases/technical/documents/system)
-- [测试与交付证据](/apps/thought-workshop/official-knowledge-bases/technical/documents/engineering)
-- [思绪工坊：富文本、画板与知识库](/apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
-- [后端功能切片与用例边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
+- [系统全景与一次操作的完整路径](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/system)
+- [测试与交付证据](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/engineering)
+- [思绪工坊：富文本、画板与知识库](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/thought-workshop)
+- [后端功能切片与用例边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/backend-design)
 
 ## 代码入口
 

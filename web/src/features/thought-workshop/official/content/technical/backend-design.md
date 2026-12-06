@@ -63,9 +63,9 @@ StudioPrincipal 是唯一租户来源，业务请求不接收客户端声明 own
 
 ## 相关阅读
 
-- [代码组织与依赖方向](/apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
-- [账号与权限](/apps/thought-workshop/official-knowledge-bases/technical/documents/identity)
-- [SQLite、事务与迁移](/apps/thought-workshop/official-knowledge-bases/technical/documents/sqlite)
+- [代码组织与依赖方向](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
+- [账号与权限](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/identity)
+- [SQLite、事务与迁移](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/sqlite)
 
 ## 代码入口
 

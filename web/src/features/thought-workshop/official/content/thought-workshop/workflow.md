@@ -117,6 +117,6 @@
 
 ## 相关阅读
 
-- [思绪工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
-- [思绪工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)
-- [思绪工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/help)
+- [思绪工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/storage)
+- [思绪工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)
+- [思绪工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/help)

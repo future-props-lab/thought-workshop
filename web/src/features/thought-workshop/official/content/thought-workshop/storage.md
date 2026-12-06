@@ -55,6 +55,6 @@
 
 ## 相关阅读
 
-- [思绪工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)
-- [思绪工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/help)
-- [文件管理与引用](/apps/thought-workshop/official-knowledge-bases/general/documents/files)
+- [思绪工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/delivery)
+- [思绪工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/thought-workshop/documents/help)
+- [文件管理与引用](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/files)

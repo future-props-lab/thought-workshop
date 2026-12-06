@@ -205,6 +205,6 @@ SVG 预检失败时回原矢量工具简化，不要反复导入同一个不兼�
 
 ## 相关阅读
 
-- [演示工坊：功能概览与快速开始](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/overview)
-- [演示工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/storage)
-- [演示工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/help)
+- [演示工坊：功能概览与快速开始](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/overview)
+- [演示工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/storage)
+- [演示工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/presentation-workshop/documents/help)

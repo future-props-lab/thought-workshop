@@ -182,12 +182,13 @@ export async function uploadAttachment(
 export async function importArchive(
   file: File,
   project?: KnowledgeBase,
-  transfer: TransferOptions = {},
+  transfer: UploadTransferOptions = {},
 ) {
   const uploadTransfer = createUploadTransfer(transfer.onProgress);
 
   return unwrap(
     await api.POST("/v1/thought-workshop/imports", {
+      headers: transfer.requestId ? {"Idempotency-Key": transfer.requestId} : undefined,
       fetch: uploadTransfer.fetch,
       params: {
         query: project

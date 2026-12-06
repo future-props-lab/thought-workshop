@@ -61,9 +61,9 @@ flowchart TD
 
 ## 相关阅读
 
-- [项目定位与系统边界](/apps/thought-workshop/official-knowledge-bases/technical/documents/scope)
-- [代码组织与依赖方向](/apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
-- [后台任务与恢复](/apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
+- [项目定位与系统边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/scope)
+- [代码组织与依赖方向](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/modules)
+- [后台任务与恢复](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/tasks)
 
 ## 代码入口
 

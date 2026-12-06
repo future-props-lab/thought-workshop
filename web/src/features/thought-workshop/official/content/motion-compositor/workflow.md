@@ -31,5 +31,5 @@
 
 检查首帧、运动中点、遮罩边缘和图层退出的前一帧；确认没有意外露底或闪烁。保存后使用同一段范围导出，比较播放画面与下载结果。
 
-- [保存与素材管理](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/storage)：理解媒体替换和任务快照。
-- [常见问题](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/help)：排查动画停止、遮罩跳动和透明效果异常。
+- [保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/storage)：理解媒体替换和任务快照。
+- [常见问题](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/help)：排查动画停止、遮罩跳动和透明效果异常。

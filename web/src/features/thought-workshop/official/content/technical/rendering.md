@@ -60,10 +60,10 @@ Galgame 把确定路线转换成公共渲染输入，特效把图层与关键帧
 
 ## 相关阅读
 
-- [视频剪辑：多轨、速度与接缝](/apps/thought-workshop/official-knowledge-bases/technical/documents/video-editor)
-- [特效制作：关键帧与二维合成](/apps/thought-workshop/official-knowledge-bases/technical/documents/motion-compositor)
-- [Galgame 工坊：故事图与路线求值](/apps/thought-workshop/official-knowledge-bases/technical/documents/galgame-workshop)
-- [公共能力复用与应用交接](/apps/thought-workshop/official-knowledge-bases/technical/documents/app-handoffs)
+- [视频剪辑：多轨、速度与接缝](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/video-editor)
+- [特效制作：关键帧与二维合成](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/motion-compositor)
+- [Galgame 工坊：故事图与路线求值](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/galgame-workshop)
+- [公共能力复用与应用交接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/app-handoffs)
 
 ## 代码入口
 

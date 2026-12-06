@@ -63,10 +63,10 @@ erDiagram
 
 ## 相关阅读
 
-- [供应商适配与流式推理](/apps/thought-workshop/official-knowledge-bases/technical/documents/providers)
-- [编辑、保存、历史与并发](/apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
-- [录音标注工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)
-- [核心对象与数据归属](/apps/thought-workshop/official-knowledge-bases/technical/documents/data-model)
+- [供应商适配与流式推理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/providers)
+- [编辑、保存、历史与并发](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/revision)
+- [录音标注工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/audio-annotation/documents/delivery)
+- [核心对象与数据归属](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/data-model)
 
 ## 代码入口
 

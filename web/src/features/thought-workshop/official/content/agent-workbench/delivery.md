@@ -9,5 +9,5 @@ Happier 原生会话管理回复、审批和项目文件浏览。
 
 ## 相关阅读
 
-- [配对并开始会话](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/workflow)
-- [排查连接与解锁](/apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/help)
+- [配对并开始会话](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/workflow)
+- [排查连接与解锁](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/agent-workbench/documents/help)

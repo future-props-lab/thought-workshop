@@ -69,10 +69,10 @@ classDiagram
 
 ## 相关阅读
 
-- [时间线与媒体渲染](/apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
-- [视频剪辑：多轨、速度与接缝](/apps/thought-workshop/official-knowledge-bases/technical/documents/video-editor)
-- [特效制作工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/delivery)
-- [公共能力复用与应用交接](/apps/thought-workshop/official-knowledge-bases/technical/documents/app-handoffs)
+- [时间线与媒体渲染](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/rendering)
+- [视频剪辑：多轨、速度与接缝](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/video-editor)
+- [特效制作工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/motion-compositor/documents/delivery)
+- [公共能力复用与应用交接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/technical/documents/app-handoffs)
 
 ## 代码入口
 

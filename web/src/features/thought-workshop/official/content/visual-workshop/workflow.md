@@ -32,7 +32,7 @@
 
 ## 使用 AutoDL 视频工作流
 
-先按[模型配置与连接](/apps/thought-workshop/official-knowledge-bases/general/documents/models)添加 AutoDL 连接和模型，再打开视频生成面板选择对应预设。
+先按[模型配置与连接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/models)添加 AutoDL 连接和模型，再打开视频生成面板选择对应预设。
 
 1. 按当前模型显示的生成方式选择素材：多图参考按顺序添加图片和可选音频，首尾帧分别选择首帧、尾帧；画布图片连线按输入顺序用于双帧槽位。
 2. 对口型必须选择一张图片和一段音频，参数中的“音频截取时长”决定取用长度；动作迁移必须选择一张图片和一段 MP4／WebM 视频，时长随输入视频。这两种模式不显示提示词框。
@@ -117,7 +117,7 @@
 
 ## 使用 Seedance 官方视频模型
 
-先按[模型配置与连接](/apps/thought-workshop/official-knowledge-bases/general/documents/models)建立火山方舟视频连接，并启用 Seedance 2.0 或 2.5。
+先按[模型配置与连接](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/general/documents/models)建立火山方舟视频连接，并启用 Seedance 2.0 或 2.5。
 
 1. 在视频节点底部选择模型，打开“视频参数”，确认时长、清晰度与画面比例。2.5 可选 30 秒与自动时长，2.0 最长 15 秒；仅 2.0 提供 4K。
 2. 选择文生视频、图生视频、首尾帧或全能参考。2.5 首帧／首尾帧模式使用自适应比例；全能参考允许图片、音频、视频组合，2.5 也可只添加音频。
@@ -140,6 +140,6 @@
 
 ## 相关阅读
 
-- [视觉创作工坊：保存与素材管理](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)
-- [视觉创作工坊：导入导出与交付](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/delivery)
-- [视觉创作工坊：常见问题与能力边界](/apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/help)
+- [视觉创作工坊：保存与素材管理](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/storage)
+- [视觉创作工坊：导入导出与交付](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/delivery)
+- [视觉创作工坊：常见问题与能力边界](../../../../../../../../../../../../../apps/thought-workshop/official-knowledge-bases/visual-workshop/documents/help)
