@@ -90,6 +90,21 @@ func pointer(value string) *string {
 	return &value
 }
 func (a Thought) Install(mux *http.ServeMux) {
+	mux.HandleFunc("GET /v1/thought-workshop/source-recovery", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, e := principal(r, false)
+		if e != nil {
+			return e
+		}
+		out, e := a.Store.SourceRecovery(r.Context(), p.OwnerID)
+		if e != nil {
+			return e
+		}
+		if e = p.Refresh(r.Context()); e != nil {
+			return e
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
 	a.installKnowledge(mux)
 	a.installNotes(mux)
 	a.installTables(mux)

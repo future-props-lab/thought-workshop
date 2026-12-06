@@ -34,11 +34,17 @@ func (s *Store) LifecycleBlockers(ctx context.Context) ([]protocol.LifecycleBloc
 		return nil, err
 	}
 	result := []protocol.LifecycleBlocker{}
+	states, err := s.uploadLifecycleBlockers(ctx)
+	if err != nil {
+		return nil, err
+	}
+	for _, state := range states {
+		result = append(result, protocol.LifecycleBlocker{Kind: "thought_upload_intents", Error: state})
+	}
 	for _, check := range []struct{ table, column, terminal string }{
 		{"thought_archive_imports", "state", "'published','discarded'"},
 		{"thought_community_upload_intents", "state", "'published','discarded'"},
 		{"thought_reference_mutations", "state", "'delivered','aborted'"},
-		{"thought_upload_intents", "state", "'confirmed','aborted'"},
 		{"thought_sync_tasks", "status", "'succeeded','cancelled','failed','conflict','preview'"},
 	} {
 		rows, err := s.db.QueryContext(ctx, "SELECT DISTINCT "+check.column+" FROM "+check.table+" WHERE "+check.column+" NOT IN ("+check.terminal+")")

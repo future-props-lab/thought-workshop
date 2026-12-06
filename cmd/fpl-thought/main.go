@@ -2,8 +2,11 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/future-props-lab/fpl-core/maintenance/publication"
+	"github.com/future-props-lab/fpl-kit/privatefile"
 	"net/http"
 	"os"
 	"os/signal"
@@ -62,6 +65,11 @@ func definition() apphost.Definition {
 			cleanup()
 			return nil, nil, err
 		}
+		files, err = configureSourceOriginals(ctx, runtime, filesDB, files)
+		if err != nil {
+			cleanup()
+			return nil, nil, err
+		}
 		refs, err := retention.New(db, files, "thought_reference_mutations", "thought")
 		if err != nil {
 			cleanup()
@@ -76,6 +84,22 @@ func definition() apphost.Definition {
 			return nil, nil, err
 		}
 		store := storage.New(db, files, refs)
+		if _, e := os.Lstat(filepath.Join(runtime.Root, "application-source-publication.json")); e == nil {
+			raw, e := privatefile.Read(filepath.Join(runtime.Root, "application-source-publication.json"), 64<<20)
+			var p publication.Provider
+			if e != nil || json.Unmarshal(raw, &p) != nil {
+				cleanup()
+				return nil, nil, fmt.Errorf("来源上传历史归属未确认")
+			}
+			store.SourceUploads, e = storage.OpenSourceUploadHistory(ctx, runtime.Root, p)
+			if e != nil {
+				cleanup()
+				return nil, nil, e
+			}
+		} else if !os.IsNotExist(e) {
+			cleanup()
+			return nil, nil, e
+		}
 		if err := store.RecoverImportsExclusive(ctx); err != nil {
 			cleanup()
 			return nil, nil, err

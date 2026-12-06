@@ -14,11 +14,12 @@ import (
 )
 
 type Store struct {
-	db         *sql.DB
-	Assets     *assets.Store
-	References *retention.Source
-	writes     chan struct{}
-	backups    chan struct{}
+	SourceUploads *SourceUploadHistory
+	db            *sql.DB
+	Assets        *assets.Store
+	References    *retention.Source
+	writes        chan struct{}
+	backups       chan struct{}
 }
 
 func New(db *sql.DB, files *assets.Store, refs *retention.Source) *Store {
