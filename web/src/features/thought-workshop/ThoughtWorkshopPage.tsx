@@ -832,11 +832,15 @@ export function ThoughtWorkshopPage({
         title={input?.title || ""}
         label="名称或内容"
         initialValue={input?.initial}
+        pending={busy}
+        error={notice}
         onCancel={() => setInput(null)}
         onConfirm={(value) => {
           const pending = input;
-          setInput(null);
-          if (pending) void run(() => pending.apply(value));
+          if (pending) void run(async () => {
+            await pending.apply(value);
+            setInput(current => current === pending ? null : current);
+          });
         }}
       />
       <ConfirmDialog
