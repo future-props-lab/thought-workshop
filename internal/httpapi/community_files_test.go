@@ -34,18 +34,26 @@ import (
 type communityMediaAuthority struct {
 	revoked bool
 	checks  int
+	account string
+}
+
+func (a *communityMediaAuthority) id() string {
+	if a.account != "" {
+		return a.account
+	}
+	return "reader"
 }
 
 func (*communityMediaAuthority) ApplicationID() string { return "dsh-thought-workshop" }
 func (a *communityMediaAuthority) Exchange(context.Context, string) (client.Credentials, error) {
-	return client.Credentials{Token: "reader-session", Account: protocol.Account{ID: "reader", Role: "user", Active: true}}, nil
+	return client.Credentials{Token: a.id() + "-session", Account: protocol.Account{ID: a.id(), Role: "user", Active: true}}, nil
 }
 func (a *communityMediaAuthority) Introspect(context.Context, string) (client.Session, error) {
 	a.checks++
 	if a.revoked {
 		return client.Session{}, &client.Error{Status: 401, Code: "unauthorized", Detail: "reader revoked"}
 	}
-	return client.Session{Account: protocol.Account{ID: "reader", Role: "user", Active: true}, ID: "reader-browser", Expires: time.Now().Add(time.Hour).Unix()}, nil
+	return client.Session{Account: protocol.Account{ID: a.id(), Role: "user", Active: true}, ID: "reader-browser", Expires: time.Now().Add(time.Hour).Unix()}, nil
 }
 func (a *communityMediaAuthority) Revoke(context.Context, string) error { a.revoked = true; return nil }
 func (a *communityMediaAuthority) Directory(_ context.Context, id string, ids, names []string) (client.Directory, error) {
@@ -73,6 +81,7 @@ type communityMediaHarness struct {
 	db                       *sql.DB
 	filesDB                  *sql.DB
 	publication, asset, note string
+	library                  string
 	original                 []byte
 }
 
@@ -193,7 +202,7 @@ func communityMediaFixture(t *testing.T, renderer *mediarender.Renderer, svg boo
 	}
 	mux := http.NewServeMux()
 	(Thought{Store: store, Accounts: authority, Renderer: renderer}).Install(mux)
-	h := communityMediaHarness{handler: host.Handler(mux), authority: authority, store: store, db: db, filesDB: filesDB, publication: result.Publication.ID, asset: file.ID, note: note.ID, original: data}
+	h := communityMediaHarness{handler: host.Handler(mux), authority: authority, store: store, db: db, filesDB: filesDB, publication: result.Publication.ID, asset: file.ID, note: note.ID, library: base.ID, original: data}
 	login := httptest.NewRequest("POST", "http://127.0.0.1:9363/v1/app/login", strings.NewReader(`{}`))
 	login.Header.Set("Origin", "http://127.0.0.1:9363")
 	w := httptest.NewRecorder()
