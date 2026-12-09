@@ -1,6 +1,6 @@
 # 思绪 Go 来源迁入核验
 
-本阶段已具备提供方独立的离线命令 `fpl-migrate-thought`。命令通过 Core 公开 [sourcebusiness.Reader](../../fpl-core/apphost/sourcebusiness/README.md) 复制并核对显式冻结数据库，仅解释本应用自己的历史表、账号归属及引用槽位。源服务不启动，原数据库不由 SQLite 打开。
+本阶段已具备提供方独立的离线命令 `fpl-migrate-thought`。命令通过 Core 公开 [sourcebusiness.Reader](../../../../fpl-core/apphost/sourcebusiness/README.md) 复制并核对显式冻结数据库，仅解释本应用自己的历史表、账号归属及引用槽位。源服务不启动，原数据库不由 SQLite 打开。
 
 ```sh
 go run ./cmd/fpl-migrate-thought inspect --request /absolute/private/requests/inspect.json
@@ -23,7 +23,7 @@ go run ./cmd/fpl-migrate-thought export-selectors --request /absolute/private/re
 
 补齐未完成的来源迁入模块及多维表格历史读取。按各修订的字段类型重建变更前后两侧，保留附件列转成文本、删除字段与旧历史的原件引用；普通文本不成为素材授权。沿用旧提供方对可选元数据的规范化，兼容 SQL NULL 与 JSON null；检查历史链、检查点、所属账号及附件 pin，不重放同步或官方导入。
 
-2026-12-06 已使用原冻结清单和原账号成功核验 13,141 条本账号业务记录，导出 24,695 条去重定位记录，覆盖 33,393 次引用。它们包括原件 ID、外部回执和其他明确声明的引用类别，不能将定位数量当作原件数量。清单本身留在私有运行目录，公开组合回执见[三工坊核验记录](../../../docs/migrations/go/three-workshops-source-audit-2026-12-06.md)。
+2026-12-06 已使用原冻结清单和原账号成功核验 13,141 条本账号业务记录，导出 24,695 条去重定位记录，覆盖 33,393 次引用。它们包括原件 ID、外部回执和其他明确声明的引用类别，不能将定位数量当作原件数量。清单本身留在私有运行目录，公开组合回执见[三工坊核验记录](../../../../../.agent-workbench/requirements/%E8%BF%9B%E8%A1%8C%E4%B8%AD/go/three-workshops-source-audit-2026-12-06.md)。
 
 三个提供方共 35 个包结果的完整 `go test -race` 通过；定向验证包含真实合成旧库、公开冻结 Reader、账号隔离、损坏/未知历史、清单失败不落盘、冲突保留、并发发布及私有请求拒绝。未调用模型。
 

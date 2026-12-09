@@ -48,6 +48,7 @@ else{
    })()`).then(async()=>{const stopped=await service('stop');if(stopped.running)throw Error('本工坊后端尚未停止');allowed=true;window.close()}).catch(async error=>{
     try{await service('resume');await window.webContents.executeJavaScript('window.__fplNativeResumeEditorSession?.()')}catch{}
 
+    console.error('保存与公开停机尚未确认:',error.message);
     closing=false;void dialog.showMessageBox(window,{type:'error',message:'保存尚未确认，窗口继续保留',detail:String(error.message),buttons:['继续编辑']});
    });
   });
