@@ -8,7 +8,7 @@ from fpl_thought.business.multitable.schemas import Snapshot
 from fpl_thought.business.multitable.validation import validate_snapshot
 
 def main():
-    root=Path(__file__).resolve().parents[1];source=root/'python/fpl_thought/business/multitable/archive.py'
+    root=Path(__file__).resolve().parents[1];source=root/'maintenance/reference-python/python/fpl_thought/business/multitable/archive.py'
     functions=[n for n in ast.parse(source.read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='remap_state']
     scope=dict(deepcopy=deepcopy,Snapshot=Snapshot);exec(compile(ast.Module(body=functions,type_ignores=[]),str(source),'exec'),scope)
     query=json.loads((root/'internal/multitable/testdata/python-query.json').read_text())[0]

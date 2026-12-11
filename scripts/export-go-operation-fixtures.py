@@ -13,7 +13,7 @@ from fpl_thought.runtime.operation_errors import OperationError
 
 def main():
     root=Path(__file__).resolve().parents[1]
-    source=root/"python/fpl_thought/business/operations.py"
+    source=root/"maintenance/reference-python/python/fpl_thought/business/operations.py"
     functions=[node for node in ast.parse(source.read_text()).body if isinstance(node,ast.FunctionDef) and node.name=="transform"]
     if len(functions)!=1:
         raise ValueError("review editor transform before exporting")

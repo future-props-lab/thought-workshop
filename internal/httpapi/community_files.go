@@ -8,10 +8,10 @@ import (
 	"slices"
 	"time"
 
-	"github.com/future-props-lab/fpl-core/apphost"
-	"github.com/future-props-lab/fpl-core/apphost/assetapi"
-	"github.com/future-props-lab/fpl-core/apphost/mediarender"
-	"github.com/future-props-lab/fpl-kit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assetapi"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediarender"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 )
 
 func (a Thought) communityFile(w http.ResponseWriter, r *http.Request, cover bool) error {

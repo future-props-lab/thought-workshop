@@ -4,11 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"github.com/future-props-lab/fpl-core/apphost/operations"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"reflect"
 	"strings"
 
-	"github.com/future-props-lab/fpl-kit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 	"github.com/google/uuid"
 )

@@ -4,8 +4,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/thought-workshop/internal/storage"
 )
 

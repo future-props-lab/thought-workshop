@@ -13,10 +13,10 @@ from fpl_thought.business.multitable.validation import convert_records, validate
 
 async def main():
     root = Path(__file__).resolve().parents[1]
-    source = root / "python/fpl_thought/business/multitable/use_cases.py"
+    source = root / "maintenance/reference-python/python/fpl_thought/business/multitable/use_cases.py"
     cls = next(n for n in ast.parse(source.read_text()).body if isinstance(n, ast.ClassDef) and n.name == "Multitable")
     apply = next(n for n in cls.body if isinstance(n, ast.AsyncFunctionDef) and n.name == "apply")
-    storage = root / "python/fpl_thought/business/multitable/storage.py"
+    storage = root / "maintenance/reference-python/python/fpl_thought/business/multitable/storage.py"
     functions = [n for n in ast.parse(storage.read_text()).body if isinstance(n, ast.FunctionDef) and n.name in {"entities", "changes", "asset_ids"}]
     scope = dict(deepcopy=deepcopy, ThoughtError=ThoughtError, validate_table=validate_table, convert_records=convert_records)
     exec(compile(ast.Module(body=functions, type_ignores=[]), str(storage), "exec"), scope)

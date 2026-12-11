@@ -7,11 +7,11 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/future-props-lab/fpl-core/apphost"
-	"github.com/future-props-lab/fpl-core/client"
-	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/jsonio"
-	"github.com/future-props-lab/fpl-kit/textutil"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost"
+	"github.com/future-props-lab/fpl-core/packages/go/core-client"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"
 	"github.com/future-props-lab/thought-workshop/internal/storage"
 )

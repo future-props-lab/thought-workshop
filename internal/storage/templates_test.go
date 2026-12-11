@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/future-props-lab/fpl-core/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/thought-workshop/internal/knowledgetools"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"
 )

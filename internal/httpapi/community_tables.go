@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/future-props-lab/fpl-core/apphost"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"
 )
 

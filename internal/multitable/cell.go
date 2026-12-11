@@ -10,9 +10,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/future-props-lab/fpl-kit/jsonio"
-	"github.com/future-props-lab/fpl-kit/textutil"
-	"github.com/future-props-lab/fpl-kit/urltext"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/urltext"
 )
 
 var userID = regexp.MustCompile(`^[A-Za-z0-9_-]{1,36}$`)

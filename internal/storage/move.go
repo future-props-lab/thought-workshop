@@ -3,8 +3,8 @@ package storage
 import (
 	"context"
 	"database/sql"
-	"github.com/future-props-lab/fpl-core/apphost/operations"
-	"github.com/future-props-lab/fpl-kit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 )
 
 func (s *Store) Move(ctx context.Context, owner, knowledge, request, item string, expected int64, parent, before *string) (Directory, error) {

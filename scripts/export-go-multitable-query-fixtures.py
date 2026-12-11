@@ -20,7 +20,7 @@ class DataRecord(Base):
 
 
 def main():
-    root=Path(__file__).resolve().parents[1];source=root/"python/fpl_thought/business/multitable/query.py"
+    root=Path(__file__).resolve().parents[1];source=root/"maintenance/reference-python/python/fpl_thought/business/multitable/query.py"
     functions=[n for n in ast.parse(source.read_text()).body if isinstance(n,ast.FunctionDef) and n.name=="statement"]
     scope=dict(DataRecord=DataRecord,ThoughtError=ThoughtError,String=String,and_=and_,case=case,cast=cast,exists=exists,func=func,or_=or_,select=select,json=json)
     exec(compile(ast.Module(body=functions,type_ignores=[]),str(source),"exec"),scope)

@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/future-props-lab/fpl-core/protocol"
+	"github.com/future-props-lab/fpl-core/packages/go/protocol"
 )
 
 // EditorFlush permits saving existing note/table documents only. Creating,

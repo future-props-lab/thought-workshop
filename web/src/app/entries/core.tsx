@@ -10,7 +10,9 @@ configureCorePlatform({
   apiPrefix: "/v1/core",
   routePrefix: "/core",
   csrfCookie: "dsh_thought_workshop_csrf",
-  brandAsset: "/app-icon.svg",
+  brandAsset: import.meta.env.VITE_FPL_LOCAL_BRAND === "1"
+    ? "/brand/thought-workshop-mark.png"
+    : "/app-icon.svg",
   assetPrefix: "/core-assets",
   localBrand: import.meta.env.VITE_FPL_LOCAL_BRAND === "1",
   product: {

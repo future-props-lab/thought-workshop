@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/future-props-lab/fpl-core/apphost/retention"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/retention"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"
 )

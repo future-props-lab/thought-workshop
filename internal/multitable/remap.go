@@ -3,7 +3,7 @@ package multitable
 import (
 	"slices"
 
-	"github.com/future-props-lab/fpl-kit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 )
 
 // EntityIDs are database-owned table/field/view/record IDs. Group, option and

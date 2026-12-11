@@ -12,7 +12,7 @@ from fpl_thought.business.multitable.validation import cell, validate_table
 
 def main():
     root=Path(__file__).resolve().parents[1]
-    source=root/"python/fpl_thought/business/multitable/csv_exchange.py"
+    source=root/"maintenance/reference-python/python/fpl_thought/business/multitable/csv_exchange.py"
     functions=[n for n in ast.parse(source.read_text()).body if isinstance(n,ast.FunctionDef) and n.name in {"parse","preview"}]
     scope=dict(csv=csv,io=io,ThoughtError=ThoughtError,CsvPreview=CsvPreview,cell=cell,validate_table=validate_table)
     exec(compile(ast.Module(body=functions,type_ignores=[]),str(source),"exec"),scope)

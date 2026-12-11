@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/future-props-lab/fpl-core/apphost/sourcebusiness"
-	"github.com/future-props-lab/fpl-kit/sqlite"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/sourcebusiness"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"
 	"github.com/future-props-lab/thought-workshop/internal/schema"
 )

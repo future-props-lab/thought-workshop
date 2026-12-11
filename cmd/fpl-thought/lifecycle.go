@@ -3,7 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
-	"github.com/future-props-lab/fpl-core/protocol"
+	"github.com/future-props-lab/fpl-core/packages/go/protocol"
 )
 
 func ownedLifecycleJobs(ctx context.Context, files, rendering *sql.DB) ([]protocol.LifecycleBlocker, error) {

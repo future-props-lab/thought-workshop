@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"slices"
 
-	"github.com/future-props-lab/fpl-kit/textutil"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
 	"github.com/future-props-lab/thought-workshop/internal/community"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"

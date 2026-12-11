@@ -4,8 +4,8 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/future-props-lab/fpl-core/apphost/operations"
-	"github.com/future-props-lab/fpl-kit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 )
 
 func (s *Store) TransitionKnowledge(ctx context.Context, owner, id, request string, expected int64, restore bool) (KnowledgeBase, error) {

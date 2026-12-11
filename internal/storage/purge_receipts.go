@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/future-props-lab/fpl-core/apphost/operations"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 )
 
 func eraseNoteReceipts(ctx context.Context, tx *sql.Tx, current operations.Scope, knowledge string) error {

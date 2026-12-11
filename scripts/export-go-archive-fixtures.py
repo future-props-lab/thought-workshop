@@ -19,7 +19,7 @@ from fpl_thought.business.multitable.validation import validate_snapshot
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    business = root / 'python/fpl_thought/business'
+    business = root / 'maintenance/reference-python/python/fpl_thought/business'
     sequence = [0]
     def new_id():
         sequence[0] += 1
