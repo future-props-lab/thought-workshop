@@ -5,7 +5,7 @@ import {
   WorkshopSidebar,
   WorkshopNavigation,
 } from "@shared/ui/WorkshopSidebar";
-import { ThemeToggle } from "@shared/ui/ThemeToggle";
+import { ThemeToggle } from "@fpl/theme/react";
 import { documentViews } from "./knowledgeViews";
 import { KnowledgeSidebarResize } from "./KnowledgeSidebarResize";
 import {
