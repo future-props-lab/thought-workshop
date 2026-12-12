@@ -12,7 +12,7 @@ import {
   Trash2,
   type LucideIcon,
 } from "lucide-react";
-import { useSelectPopover } from "@shared/ui/useSelectPopover";
+import { useSelectPopover } from "@fpl/controls";
 import type { Field, View } from "./api";
 import { FieldIcon } from "./FieldValue";
 import { groupByField, hideField, sortFieldFirst } from "./fieldHeaderActions";

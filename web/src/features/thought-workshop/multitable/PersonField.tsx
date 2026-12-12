@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { api, unwrap } from "@platform/api/client";
 import { thoughtKeys } from "../queryKeys";
 import { personText, type People } from "./formatting";

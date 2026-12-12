@@ -2,8 +2,7 @@ import { LoadingState } from "@shared/ui/LoadingState";
 import { lazy, Suspense, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ChevronLeft, ChevronRight, History, X } from "lucide-react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
+import { CustomSelect, TextInputDialog, ConfirmDialog, useDrawerFocus } from "@fpl/controls";
 import {
   listCheckpoints,
   createCheckpoint,
@@ -11,8 +10,6 @@ import {
   deleteCheckpoint,
   type Checkpoint,
 } from "./knowledge-tools/api";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
 import { ApiError } from "@platform/api/client";
 import type { Note } from "./api";
 import {

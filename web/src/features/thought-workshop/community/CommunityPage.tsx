@@ -13,7 +13,7 @@ import {
   useAccountPermission,
 } from "@platform/auth/AccountAccess";
 import { useImagePreviewUrl } from "@platform/api/useImagePreviewUrl";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { useDrawerFocus } from "@fpl/controls";
 import { KnowledgeSidebar } from "../KnowledgeSidebar";
 import { KnowledgeSections, type KnowledgeSection } from "../KnowledgeSections";
 import { KnowledgeActionMenu } from "../KnowledgeActionMenu";

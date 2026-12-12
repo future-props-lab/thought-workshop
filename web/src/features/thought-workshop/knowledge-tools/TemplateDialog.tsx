@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
+import { ConfirmDialog, CustomSelect, TextInputDialog } from "@fpl/controls";
 import { RichEditor } from "../RichEditor";
 import { NoteTags } from "../NoteTags";
 import { createNote, type KnowledgeBase, type Note } from "../api";

@@ -17,9 +17,7 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpen } from "lucide-react";
 import { useAccountId } from "@platform/auth/AccountAccess";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
+import { CustomSelect, TextInputDialog, ConfirmDialog, useDrawerFocus } from "@fpl/controls";
 import { KnowledgeSidebar } from "./KnowledgeSidebar";
 import type { ReactNode } from "react";
 import { PublicationDialog } from "./community/PublicationDialog";
@@ -61,7 +59,6 @@ import { DocumentRelations } from "./knowledge-tools/DocumentRelations";
 import { useNoteResults } from "./useNoteResults";
 import { thoughtKeys } from "./queryKeys";
 import { download } from "./download";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
 import type { NavigationGuard } from "./NoteEditorPane";
 import type { NoteEditorChrome } from "./noteEditorChrome";
 import type { NoteSummary } from "./api";

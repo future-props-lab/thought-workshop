@@ -7,7 +7,7 @@ import {
   type NodeViewProps,
 } from "@tiptap/react";
 import { useQuery } from "@tanstack/react-query";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
 import { useDocumentAccess } from "../DocumentAccess";
 import { thoughtKeys } from "../queryKeys";

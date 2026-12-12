@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, FileCode2, FileText, Save, Shield } from "lucide-react";
 import { useAccountId } from "@platform/auth/AccountAccess";
 import { ApiError } from "@platform/api/client";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { useDrawerFocus } from "@fpl/controls";
 import { DocumentAccessProvider, type DocumentAccess } from "../DocumentAccess";
 import { KnowledgeTree } from "../KnowledgeTree";
 import { KnowledgeSidebar } from "../KnowledgeSidebar";

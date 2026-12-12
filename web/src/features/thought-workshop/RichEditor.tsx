@@ -19,7 +19,7 @@ import { useReadingPosition } from "./knowledge-tools/ReadingPosition";
 import { ReferencePicker } from "./knowledge-tools/ReferencePicker";
 import { referenceTrigger } from "./knowledge-tools/ContentNodes";
 import { FindDecorations, FindPanel } from "./knowledge-tools/Find";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
+import { TextInputDialog } from "@fpl/controls";
 import { TextSelection } from "@tiptap/pm/state";
 import { editorExtensions } from "./editorExtensions";
 import { useFileUploads } from "./useFileUploads";

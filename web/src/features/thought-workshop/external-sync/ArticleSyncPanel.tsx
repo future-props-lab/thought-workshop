@@ -15,7 +15,7 @@ import {
   Unlink,
 } from "lucide-react";
 import { FeishuMark } from "@shared/ui/FeishuMark";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { ApiError } from "@platform/api/errors";
 import { SyncConfirmation } from "./SyncConfirmation";
 import {

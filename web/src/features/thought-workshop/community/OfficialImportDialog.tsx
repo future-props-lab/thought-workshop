@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAccountId } from "@platform/auth/AccountAccess";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
+import { ConfirmDialog } from "@fpl/controls";
 import type { components } from "@generated/api";
 import { unwrap } from "@platform/api/client";
 import { thoughtKeys } from "../queryKeys";

@@ -9,7 +9,7 @@ import { Plugin } from "@tiptap/pm/state";
 import { useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAccountId } from "@platform/auth/AccountAccess";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { thoughtKeys } from "../queryKeys";
 import { useLegacyReference } from "../community/legacyReference";
 import { useDocumentAccess } from "../DocumentAccess";

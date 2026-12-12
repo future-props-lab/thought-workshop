@@ -1,6 +1,6 @@
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useEffect, useId, useState } from "react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { renderDiagram } from "../diagram";
 import { DiagramViewer } from "./DiagramViewer";
 import { UML_TEMPLATES } from "./templates";

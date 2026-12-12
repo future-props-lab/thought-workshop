@@ -5,8 +5,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useAccountId } from "@platform/auth/AccountAccess";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { TextInputDialog, CustomSelect } from "@fpl/controls";
 import { thoughtKeys } from "../queryKeys";
 import { officialPath } from "../community/legacyReference";
 import { listPublications } from "../community/api";

@@ -1,8 +1,7 @@
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { ConfirmDialog, CustomSelect } from "@fpl/controls";
 import type { KnowledgeBase, NoteSummary } from "../api";
 import { getDirectory } from "../knowledgeApi";
 import { thoughtKeys } from "../queryKeys";

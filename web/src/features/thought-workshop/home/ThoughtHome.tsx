@@ -7,7 +7,7 @@ import { listKnowledge, createKnowledge } from "../knowledgeApi";
 import { thoughtKeys } from "../queryKeys";
 import { relativeTime } from "@shared/lib/date";
 import { ProjectCoverPreview } from "@shared/ui/project-library/ProjectCoverPreview";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
+import { TextInputDialog } from "@fpl/controls";
 import "./home.css";
 import hero from "./assets/hero.png";
 import { KnowledgeCover } from "../KnowledgeCover";

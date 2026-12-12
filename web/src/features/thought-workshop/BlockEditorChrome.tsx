@@ -20,8 +20,7 @@ import {
   Trash2,
   Undo2,
 } from "lucide-react";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 import { BlockInsertMenu } from "./BlockInsertMenu";
 import { findMarqueeTargets, isGutterPointer } from "./blockSelection";
 import {

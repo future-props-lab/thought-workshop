@@ -1,6 +1,5 @@
 import type { Field } from "./api";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomSelect, CustomColorPicker } from "@fpl/controls";
 import { fieldTypes, uid } from "./model";
 import { FieldValue } from "./FieldValue";
 import { PersonChoices } from "./PersonField";

@@ -3,7 +3,7 @@ import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { CustomDateInput } from "@shared/ui/CustomDateInput";
 import { useApiBlobUrl } from "@platform/api/useApiBlobUrl";
 import { useDocumentAccess } from "../DocumentAccess";

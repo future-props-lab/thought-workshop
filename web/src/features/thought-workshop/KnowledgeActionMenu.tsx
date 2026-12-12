@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { MoreHorizontal, Plus, type LucideIcon } from "lucide-react";
-import { useSelectPopover } from "@shared/ui/useSelectPopover";
+import { useSelectPopover } from "@fpl/controls";
 import "./knowledge-topbar.css";
 
 export type TopbarAction = {

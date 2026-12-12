@@ -14,8 +14,7 @@ import {
   Underline,
   Unlink,
 } from "lucide-react";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 
 function keepSelection(event: React.MouseEvent) {
   if ((event.target as HTMLElement).closest("button")) event.preventDefault();

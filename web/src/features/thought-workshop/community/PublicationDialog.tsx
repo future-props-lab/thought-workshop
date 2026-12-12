@@ -2,7 +2,7 @@ import { LoadingState } from "@shared/ui/LoadingState";
 import { useState } from "react";
 import { useAccountId } from "@platform/auth/AccountAccess";
 import { useQuery } from "@tanstack/react-query";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
+import { ConfirmDialog } from "@fpl/controls";
 import type { Directory } from "../knowledgeApi";
 import { thoughtKeys } from "../queryKeys";
 import {

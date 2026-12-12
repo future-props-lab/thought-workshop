@@ -5,7 +5,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Pin, Star } from "lucide-react";
 import { NoteTags } from "./NoteTags";
 import type { Editor, JSONContent } from "@tiptap/react";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
+import { ConfirmDialog } from "@fpl/controls";
 import { useNoteDraft } from "./useNoteDraft";
 import type { Note } from "./api";
 import { exportHtml, exportMarkdown } from "./portability";

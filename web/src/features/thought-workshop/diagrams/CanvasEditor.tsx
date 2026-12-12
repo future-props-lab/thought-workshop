@@ -15,8 +15,7 @@ import {
   type NodeProps,
   type Connection,
 } from "@xyflow/react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomSelect, CustomColorPicker } from "@fpl/controls";
 import { useDocumentAccess } from "../DocumentAccess";
 import { CanvasConnection } from "./CanvasConnection";
 import { CanvasShape } from "./CanvasSvg";

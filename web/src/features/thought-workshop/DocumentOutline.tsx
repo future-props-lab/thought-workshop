@@ -8,8 +8,7 @@ import {
   ListTree,
   X,
 } from "lucide-react";
-import { useSelectPopover } from "@shared/ui/useSelectPopover";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { useSelectPopover, useDrawerFocus } from "@fpl/controls";
 import { useDocumentOutline } from "./useDocumentOutline";
 import type { OutlineHeading } from "./outlineHeadings";
 import type { DocumentChrome } from "./document-layout/useDocumentChrome";

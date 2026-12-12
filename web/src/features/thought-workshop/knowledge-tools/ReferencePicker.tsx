@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
+import { ConfirmDialog } from "@fpl/controls";
 import { thoughtKeys } from "../queryKeys";
 import { useDocumentAccess } from "../DocumentAccess";
 import type { DocumentReference } from "./ContentNodes";

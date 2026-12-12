@@ -4,7 +4,7 @@ import "./document-layout/reading.css";
 import { useQuery } from "@tanstack/react-query";
 import { lazy, Suspense, useState, type ReactNode } from "react";
 import { FileCode2 } from "lucide-react";
-import { useDrawerFocus } from "@shared/ui/useDrawerFocus";
+import { useDrawerFocus } from "@fpl/controls";
 import { getNote } from "./api";
 import { getDirectory, listKnowledge } from "./knowledgeApi";
 import { thoughtKeys } from "./queryKeys";

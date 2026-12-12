@@ -9,7 +9,7 @@ import {
   Settings2,
   Trash2,
 } from "lucide-react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { KnowledgeActionMenu } from "../KnowledgeActionMenu";
 import type { Table, View } from "./api";
 
