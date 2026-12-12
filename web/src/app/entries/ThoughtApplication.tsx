@@ -20,11 +20,11 @@ import { RuntimeAccessProvider } from "@features/accounts/RuntimeAccessProvider"
 import type { KnowledgeSection } from "@features/thought-workshop/KnowledgeSections";
 import type { NavigationGuard } from "@features/thought-workshop/NoteEditorPane";
 import { THOUGHT_WORKSHOP_MODULE as thought } from "@features/thought-workshop/module";
-import { NavigationProtection } from "@shared/ui/NavigationProtection";
-import { useNavigationProtection } from "@shared/ui/navigationGuards";
+import { NavigationProtection } from "@fpl/navigation";
+import { useNavigationProtection } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
-import { guardedNavigation } from "@shared/ui/navigationGuards";
+import { guardedNavigation } from "@fpl/navigation";
 import "@app/layout/workshop-shell.css";
 
 const ThoughtWorkshopPage = lazy(thought.pages.notes);
