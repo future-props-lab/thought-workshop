@@ -388,15 +388,21 @@ it("keeps the one-second automatic save and closes an edited session on the newe
       await vi.advanceTimersByTimeAsync(1);
     });
     expect(save).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      edit("关闭时保存");
+    });
+    // Closing waits for a passive React effect. Let act commit the saved
+    // revision before awaiting the close receipt.
+    let closing!: ReturnType<typeof closeEditorSession>;
+    await act(async () => {
+      closing = closeEditorSession(scope);
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    await closing;
   } finally {
     vi.useRealTimers();
   }
-  await act(async () => {
-    edit("关闭时保存");
-  });
-  await act(async () => {
-    await closeEditorSession(scope);
-  });
+  expect(save).toHaveBeenCalledTimes(2);
   expect(save).toHaveBeenLastCalledWith(
     "n",
     expect.objectContaining({ title: "关闭时保存" }),
