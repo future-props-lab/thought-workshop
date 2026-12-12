@@ -1,7 +1,7 @@
 import {
   assistantElementSource,
   useAssistantElements,
-} from "@platform/assistantElements";
+} from "@fpl/assistant-runtime/elements";
 import { WorkshopSearch } from "@shared/ui/WorkshopAppChrome";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
