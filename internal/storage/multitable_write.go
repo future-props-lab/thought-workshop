@@ -108,7 +108,7 @@ func persistTableState(ctx context.Context, tx *sql.Tx, note string, before, aft
 				if err != nil {
 					return err
 				}
-				if _, err := tx.ExecContext(ctx, "INSERT INTO thought_data_fields(id,table_id,name,type,position,options,config) VALUES(?,?,?,?,?,?,?)", field.ID, table.ID, field.Name, field.Type, int64(field.Position), string(options), string(config)); err != nil {
+				if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_data_fields(id,table_id,name,type,position,options,config) VALUES(?,?,?,?,?,?,?)", field.ID, table.ID, field.Name, field.Type, int64(field.Position), string(options), string(config))); err != nil {
 					return err
 				}
 			}
@@ -117,7 +117,7 @@ func persistTableState(ctx context.Context, tx *sql.Tx, note string, before, aft
 				if err != nil {
 					return err
 				}
-				if _, err := tx.ExecContext(ctx, "INSERT INTO thought_data_views(id,table_id,name,type,position,config) VALUES(?,?,?,?,?,?)", view.ID, table.ID, view.Name, view.Type, int64(view.Position), string(config)); err != nil {
+				if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_data_views(id,table_id,name,type,position,config) VALUES(?,?,?,?,?,?)", view.ID, table.ID, view.Name, view.Type, int64(view.Position), string(config))); err != nil {
 					return err
 				}
 			}
@@ -144,7 +144,7 @@ func persistTableState(ctx context.Context, tx *sql.Tx, note string, before, aft
 			if err != nil {
 				return err
 			}
-			if _, err := tx.ExecContext(ctx, `INSERT INTO thought_data_records(id,table_id,position,"values") VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET position=excluded.position,"values"=excluded."values"`, r.ID, table.ID, int64(r.Position), string(values)); err != nil {
+			if err := operations.RequireProjectInsert(tx.ExecContext(ctx, `INSERT INTO thought_data_records(id,table_id,position,"values") VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET position=excluded.position,"values"=excluded."values"`, r.ID, table.ID, int64(r.Position), string(values))); err != nil {
 				return err
 			}
 		}
@@ -188,12 +188,36 @@ func journalTables(ctx context.Context, tx *sql.Tx, note string, revision int64,
 		return err
 	}
 	for _, id := range after.AssetIDs() {
-		if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO thought_data_assets(note_id,asset_id) VALUES(?,?)", note, id); err != nil {
+		if err := retainTableAsset(ctx, tx, note, id); err != nil {
 			return err
 		}
 	}
 	return nil
 }
+
+// Revisions may share an attachment. An ignored insert is safe only when
+// this particular note already retains this particular asset.
+func retainTableAsset(ctx context.Context, tx *sql.Tx, note, asset string) error {
+	result, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO thought_data_assets(note_id,asset_id) VALUES(?,?)", note, asset)
+	if err != nil {
+		return err
+	}
+	count, err := result.RowsAffected()
+	if err != nil || count == 1 {
+		return err
+	}
+	if count == 0 {
+		var linked bool
+		if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM thought_data_assets WHERE note_id=? AND asset_id=?)", note, asset).Scan(&linked); err != nil {
+			return err
+		}
+		if linked {
+			return nil
+		}
+	}
+	return fault.New(503, "thought_retention_unavailable", "未能确认多维表历史素材关联")
+}
+
 func tableSearchText(state multitable.Snapshot) string {
 	values := []string{}
 	for _, table := range state.Tables {

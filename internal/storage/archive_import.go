@@ -26,10 +26,12 @@ var thoughtArchiveRequest = regexp.MustCompile(`^[A-Za-z0-9_-]{1,128}$`)
 var thoughtArchiveContentType = regexp.MustCompile(`^[a-z0-9.+-]+/[a-z0-9.+-]+$`)
 
 type ImportOptions struct {
-	Into           string
-	Expected       *int64
-	Staging        string
-	Author         Author
+	Into     string
+	Expected *int64
+	Staging  string
+	Author   Author
+	// Authorize checks the independent identity service. It may run while the
+	// import holds the business writer and must not re-enter this store.
 	Authorize      func() error
 	CompleteUpload func() error
 }
@@ -77,10 +79,14 @@ func (s *Store) ImportBackup(ctx context.Context, owner, request string, upload 
 		return result, err
 	}
 	defer unlock()
-	if authorize != nil {
-		if err := authorize(); err != nil {
-			return result, err
+	refresh := func(context.Context) error {
+		if authorize != nil {
+			return authorize()
 		}
+		return nil
+	}
+	if err := refresh(ctx); err != nil {
+		return result, err
 	}
 	staged, err := stageBackupArchive(ctx, upload, staging)
 	if err != nil {
@@ -96,7 +102,8 @@ func (s *Store) ImportBackup(ctx context.Context, owner, request string, upload 
 	if err != nil {
 		return result, err
 	}
-	if saved, found, err := replay[ImportResult](ctx, s.db, scope); found || err != nil {
+	read := operations.AuthorizedReplay(ctx, scope, refresh, replay[ImportResult])
+	if saved, found, err := read(s.db); found || err != nil {
 		return saved, err
 	}
 	state := ""
@@ -121,30 +128,34 @@ func (s *Store) ImportBackup(ctx context.Context, owner, request string, upload 
 		if active != 0 {
 			return fault.New(409, "archive_pending", "同一备份正在导入，请核对原回执")
 		}
-		_, err = tx.ExecContext(ctx, "INSERT INTO thought_archive_imports(owner_user_id,batch_id,request_key,source_sha256,state,updated_at) VALUES(?,?,?,?,'staging',?)", owner, key.BatchID, effectiveRequest, key.SourceSHA, now())
 		state = "new"
-		return err
+		return operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_archive_imports(owner_user_id,batch_id,request_key,source_sha256,state,updated_at) VALUES(?,?,?,?,'staging',?)", owner, key.BatchID, effectiveRequest, key.SourceSHA, now()))
 	})
 	if err != nil {
 		return result, err
 	}
-	if state == "new" {
-		defer func() {
-			if err != nil {
-				s.abortThoughtImport(owner, key)
-			}
-		}()
-	}
+	defer func() {
+		if state == "new" && err != nil {
+			s.abortThoughtImport(owner, key)
+		}
+	}()
 	if err := operations.Reserve(ctx, s.db, scope); err != nil {
 		return result, err
 	}
+	// A durable outcome must settle independently of the caller's access.
+	// Only the request path rechecks access before returning the receipt.
+	authorizedResult := func(saved ImportResult, err error) (ImportResult, error) {
+		if denied := refresh(ctx); denied != nil {
+			return ImportResult{}, denied
+		}
+		return saved, err
+	}
 	if state == "commit" || state == "published" {
 		result, err = s.deliverThoughtImport(ctx, owner, key)
-		if err != nil {
-			return result, err
+		if err == nil {
+			err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error { return operations.Record(ctx, tx, scope, result) })
 		}
-		err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error { return operations.Record(ctx, tx, scope, result) })
-		return result, err
+		return authorizedResult(result, err)
 	}
 	if state != "new" {
 		return result, fault.New(409, "archive_pending", "归档请求正在处理或已中止")
@@ -216,11 +227,6 @@ func (s *Store) ImportBackup(ctx context.Context, owner, request string, upload 
 	if _, err := s.Assets.SealThoughtArchive(ctx, owner, key, plan.Manifest); err != nil {
 		return result, err
 	}
-	if authorize != nil {
-		if err := authorize(); err != nil {
-			return result, err
-		}
-	}
 	digest, err := plan.Manifest.Fingerprint()
 	if err != nil {
 		return result, err
@@ -232,6 +238,9 @@ func (s *Store) ImportBackup(ctx context.Context, owner, request string, upload 
 	if len(raw) > 64<<20 {
 		return result, fault.New(413, "archive_capacity", "导入提交清单超过大小限制")
 	}
+	if err := refresh(ctx); err != nil {
+		return result, err
+	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
 		var current string
 		if err := tx.QueryRowContext(ctx, "SELECT state FROM thought_archive_imports WHERE owner_user_id=? AND batch_id=? AND source_sha256=?", owner, key.BatchID, key.SourceSHA).Scan(&current); err != nil {
@@ -240,13 +249,18 @@ func (s *Store) ImportBackup(ctx context.Context, owner, request string, upload 
 		if current != "staging" {
 			return fault.New(409, "archive_outcome_conflict", "归档源状态已变化")
 		}
-		_, err := tx.ExecContext(ctx, "UPDATE thought_archive_imports SET state='commit',manifest_sha256=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state='staging'", digest, string(raw), now(), owner, key.BatchID)
-		return err
+		// Waiting for the writer can outlive the access checked before the transaction.
+		// A recorded decision must still settle during recovery.
+		if err := refresh(ctx); err != nil {
+			return err
+		}
+		return operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_archive_imports SET state='commit',manifest_sha256=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state='staging'", digest, string(raw), now(), owner, key.BatchID))
 	})
 	if err != nil {
 		return result, err
 	}
-	return s.deliverThoughtImport(ctx, owner, key)
+	state = "commit"
+	return authorizedResult(s.deliverThoughtImport(ctx, owner, key))
 }
 
 func (s *Store) abortThoughtImport(owner string, key assets.ArchiveKey) error {
@@ -262,6 +276,11 @@ func (s *Store) abortThoughtImport(owner string, key assets.ArchiveKey) error {
 	var state string
 	if err := s.db.QueryRowContext(ctx, "SELECT state FROM thought_archive_imports WHERE owner_user_id=? AND batch_id=? AND source_sha256=?", owner, key.BatchID, key.SourceSHA).Scan(&state); err != nil {
 		return err
+	}
+	// A durable decision can win a conditional abort. An unconfirmed abort
+	// must still block exclusive recovery while the batch remains staged.
+	if state == "staging" || state == "retry" {
+		return fault.New(503, "archive_pending", "归档中止尚未确认")
 	}
 	if state != "abort" {
 		return nil
@@ -338,8 +357,7 @@ func (s *Store) deliverThoughtImport(ctx context.Context, owner string, key asse
 			}
 			output = string(encoded)
 		}
-		_, err := tx.ExecContext(ctx, "UPDATE thought_archive_imports SET state=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state=?", target, output, now(), owner, key.BatchID, state)
-		return err
+		return operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_archive_imports SET state=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND state=?", target, output, now(), owner, key.BatchID, state))
 	})
 	if err != nil {
 		return result, fault.New(503, "archive_pending", "归档已保存，等待业务发布")

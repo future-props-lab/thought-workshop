@@ -90,7 +90,7 @@ func TestPortableImportRestoresWholeClosureWithIndependentIDsAndImmutableReceipt
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(result.Knowledge) != 1 || len(result.Notes) != 2 || len(result.Warnings) != 0 || authorized != 2 {
+	if len(result.Knowledge) != 1 || len(result.Notes) != 2 || len(result.Warnings) != 0 || authorized != 4 {
 		t.Fatal("unexpected import closure or authorization", result, authorized)
 	}
 	if rows(t, db, "SELECT count(*) FROM thought_notes") != 3 || rows(t, db, "SELECT count(*) FROM thought_note_history") != 6 || rows(t, db, "SELECT count(*) FROM thought_templates") != 1 || rows(t, db, "SELECT count(*) FROM thought_checkpoints") != 1 || rows(t, files, "SELECT count(*) FROM visual_assets") != 1 {
@@ -223,18 +223,22 @@ func TestImportRevocationAndPreflightFailureAbortBeforeBusinessCommit(t *testing
 
 func TestKnownImportCommitResumesAfterFileOrBusinessPublicationFailure(t *testing.T) {
 	content := portableImportFixture(t)
-	for _, failBusiness := range []bool{false, true} {
+	for _, failure := range []string{"assets", "business", "receipt"} {
 		store, db, files := fixture(t)
 		ctx := context.Background()
 		calls := 0
-		if !failBusiness {
+		if failure == "receipt" {
+			if _, err := db.Exec("CREATE TRIGGER injected_import_publish BEFORE UPDATE OF state ON thought_archive_imports WHEN NEW.state='published' BEGIN SELECT RAISE(IGNORE); END"); err != nil {
+				t.Fatal(err)
+			}
+		} else if failure == "assets" {
 			if _, err := files.Exec("CREATE TRIGGER injected_import_publish BEFORE INSERT ON visual_assets BEGIN SELECT RAISE(ABORT,'synthetic failure'); END"); err != nil {
 				t.Fatal(err)
 			}
 		}
 		options := ImportOptions{Staging: t.TempDir(), Authorize: func() error {
 			calls++
-			if failBusiness && calls == 2 {
+			if failure == "business" && calls == 2 {
 				_, err := db.Exec("CREATE TRIGGER injected_import_publish BEFORE INSERT ON thought_notes BEGIN SELECT RAISE(ABORT,'synthetic failure'); END")
 				return err
 			}
@@ -243,16 +247,24 @@ func TestKnownImportCommitResumesAfterFileOrBusinessPublicationFailure(t *testin
 		_, err := store.ImportBackup(ctx, "destination", "known-commit", bytes.NewReader(content), options)
 		var public *fault.Error
 		if !errors.As(err, &public) || public.Status != 503 {
-			t.Fatal("known pending commit hidden", err)
+			t.Errorf("%s failure did not report pending publication: %v", failure, err)
 		}
 		if rows(t, db, "SELECT count(*) FROM thought_notes") != 0 {
-			t.Fatal("half-restored business visible")
+			t.Errorf("%s failure exposed half-restored business", failure)
 		}
 		var state string
 		if err := db.QueryRow("SELECT state FROM thought_archive_imports").Scan(&state); err != nil || state != "commit" {
 			t.Fatal("known commit converted to abort", state, err)
 		}
-		if failBusiness {
+		hash := sha256.Sum256(content)
+		_, scope, _, err := thoughtImportIdentity("destination", "known-commit", hex.EncodeToString(hash[:]), "", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, found, err := replay[ImportResult](ctx, db, scope); err != nil || found {
+			t.Errorf("%s failure exposed a completed receipt: found=%t err=%v", failure, found, err)
+		}
+		if failure != "assets" {
 			if _, err := store.CreateKnowledge(ctx, "owner", "while-pending", knowledgeInput(t, "Blocked"), Author{}, context.Context.Err); err == nil {
 				t.Fatal("new write bypassed a pending commit")
 			}
@@ -265,7 +277,11 @@ func TestKnownImportCommitResumesAfterFileOrBusinessPublicationFailure(t *testin
 			}
 		}
 		if err := store.RecoverImportsExclusive(ctx); err != nil {
-			t.Fatal("restart could not deliver known outcome", err)
+			t.Fatal("restart could not deliver known outcome", failure, err)
+		}
+		var retained string
+		if err := db.QueryRow("SELECT result FROM thought_archive_imports WHERE state='published'").Scan(&retained); err != nil || strings.Contains(retained, "go_protocol") || strings.Contains(retained, "document") {
+			t.Fatal("recovered receipt did not replace the plan", failure, err)
 		}
 		if rows(t, db, "SELECT count(*) FROM thought_notes") != 3 || rows(t, files, "SELECT count(*) FROM visual_assets") != 1 {
 			t.Fatal("recovery duplicated or lost closure")
@@ -280,6 +296,56 @@ func TestKnownImportCommitResumesAfterFileOrBusinessPublicationFailure(t *testin
 	}
 }
 
+func TestIgnoredImportBatchWriteCannotPublish(t *testing.T) {
+	content := portableImportFixture(t)
+	for _, tc := range []struct {
+		event  string
+		status int
+	}{
+		{"INSERT ON thought_archive_imports", 503},
+		{"UPDATE OF state ON thought_archive_imports WHEN NEW.state='commit'", 409},
+	} {
+		store, db, files := fixture(t)
+		if _, err := db.Exec("CREATE TRIGGER ignore_import BEFORE " + tc.event + " BEGIN SELECT RAISE(IGNORE); END"); err != nil {
+			t.Fatal(err)
+		}
+		_, err := store.ImportBackup(context.Background(), "destination", "ignored-import", bytes.NewReader(content), ImportOptions{Staging: t.TempDir()})
+		var public *fault.Error
+		if !errors.As(err, &public) || public.Status != tc.status {
+			t.Errorf("%s: unexpected import error: %v", tc.event, err)
+		}
+		if rows(t, db, "SELECT count(*) FROM thought_notes") != 0 || rows(t, files, "SELECT count(*) FROM visual_assets") != 0 || rows(t, db, "SELECT count(*) FROM thought_archive_imports WHERE state!='discarded'") != 0 {
+			t.Fatal("unconfirmed write leaked business or batch state", tc.event)
+		}
+		if tc.event == "INSERT ON thought_archive_imports" && rows(t, db, "SELECT count(*) FROM project_operation_receipts WHERE resource_kind='thought-archive-import'") != 0 {
+			t.Error("unconfirmed staging reserved an orphaned operation")
+		}
+	}
+}
+
+func TestIgnoredImportAbortRemainsRecoverable(t *testing.T) {
+	store, db, _ := fixture(t)
+	ctx := context.Background()
+	if _, err := db.Exec("INSERT INTO thought_archive_imports(owner_user_id,batch_id,source_sha256,state,updated_at) VALUES(?,?,?,'staging',?)", "owner", strings.Repeat("1", 32), strings.Repeat("2", 64), now()); err != nil {
+		t.Fatal(err)
+	}
+	for _, target := range []string{"abort", "discarded"} {
+		if _, err := db.Exec("CREATE TRIGGER ignore_outcome BEFORE UPDATE OF state ON thought_archive_imports WHEN NEW.state='" + target + "' BEGIN SELECT RAISE(IGNORE); END"); err != nil {
+			t.Fatal(err)
+		}
+		var public *fault.Error
+		if err := store.RecoverImportsExclusive(ctx); !errors.As(err, &public) || public.Status != 503 {
+			t.Errorf("ignored transition to %s was not reported: %v", target, err)
+		}
+		if _, err := db.Exec("DROP TRIGGER ignore_outcome"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := store.RecoverImportsExclusive(ctx); err != nil || rows(t, db, "SELECT count(*) FROM thought_archive_imports WHERE state='discarded' AND result IS NULL") != 1 {
+		t.Fatal("failed to recover the original abort", err)
+	}
+}
+
 func knowledgeInput(t *testing.T, title string) document.KnowledgeInput {
 	t.Helper()
 	raw, _ := json.Marshal(map[string]any{"title": title})
@@ -288,6 +354,68 @@ func knowledgeInput(t *testing.T, title string) document.KnowledgeInput {
 		t.Fatal(err)
 	}
 	return body
+}
+
+func requireImportRevocationAfterUpload(t *testing.T, store *Store, request string, content []byte) {
+	t.Helper()
+	revoked := fault.New(401, "revoked", "Synthetic revocation")
+	uploaded := false
+	options := ImportOptions{
+		Staging:        t.TempDir(),
+		CompleteUpload: func() error { uploaded = true; return nil },
+		Authorize: func() error {
+			if uploaded {
+				return revoked
+			}
+			return nil
+		},
+	}
+	result, err := store.ImportBackup(t.Context(), "destination", request, bytes.NewReader(content), options)
+	if !errors.Is(err, revoked) || !multitable.Equal(result, ImportResult{}) {
+		t.Errorf("revocation during upload exposed %s result: notes=%d err=%v", request, len(result.Notes), err)
+	}
+}
+
+func TestImportRevocationAfterDecisionPreservesOutcome(t *testing.T) {
+	content := portableImportFixture(t)
+	for _, pending := range []bool{false, true} {
+		store, db, files := fixture(t)
+		if pending {
+			if _, err := db.Exec("CREATE TRIGGER hold_import BEFORE UPDATE OF state ON thought_archive_imports WHEN NEW.state='published' BEGIN SELECT RAISE(IGNORE); END"); err != nil {
+				t.Fatal(err)
+			}
+		}
+		revoked := fault.New(401, "revoked", "Synthetic revocation")
+		options := ImportOptions{Staging: t.TempDir(), Authorize: func() error {
+			// The decision writer is single-connection. Observe only committed state.
+			if db.Stats().InUse == 0 && rows(t, db, "SELECT count(*) FROM thought_archive_imports WHERE state IN ('commit','published')") != 0 {
+				return revoked
+			}
+			return nil
+		}}
+		result, err := store.ImportBackup(t.Context(), "destination", "decision", bytes.NewReader(content), options)
+		if !errors.Is(err, revoked) || !multitable.Equal(result, ImportResult{}) {
+			t.Errorf("revocation after decision exposed result: pending=%t notes=%d err=%v", pending, len(result.Notes), err)
+		}
+		if pending {
+			if _, err := db.Exec("DROP TRIGGER hold_import"); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := store.ResumeImportOutcomes(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		var raw string
+		var saved ImportResult
+		if err := db.QueryRow("SELECT result FROM thought_archive_imports WHERE state='published'").Scan(&raw); err != nil || json.Unmarshal([]byte(raw), &saved) != nil || len(saved.Notes) != 2 {
+			t.Fatal("revocation undid a durable decision", err)
+		}
+		requireImportRevocationAfterUpload(t, store, "decision", content)
+		replayed, err := store.ImportBackup(t.Context(), "destination", "decision", bytes.NewReader(content), ImportOptions{Staging: options.Staging})
+		if err != nil || !multitable.Equal(replayed, saved) || rows(t, db, "SELECT count(*) FROM thought_note_history") != 6 || rows(t, files, "SELECT count(*) FROM visual_assets") != 1 {
+			t.Fatal("authorized retry lost the receipt or repeated publication", err)
+		}
+	}
 }
 
 func TestLegacyPublishedImportReceiptDoesNotRecreatePurgedBusiness(t *testing.T) {
@@ -306,6 +434,7 @@ func TestLegacyPublishedImportReceiptDoesNotRecreatePurgedBusiness(t *testing.T)
 	if _, err := db.Exec("INSERT INTO thought_archive_imports(owner_user_id,batch_id,request_key,source_sha256,state,result,updated_at) VALUES(?,?,?,?,'published',?,?)", "destination", key.BatchID, request, key.SourceSHA, string(raw), now()); err != nil {
 		t.Fatal(err)
 	}
+	requireImportRevocationAfterUpload(t, store, "old-client-receipt", content)
 	for range 2 {
 		result, err := store.ImportBackup(ctx, "destination", "old-client-receipt", bytes.NewReader(content), ImportOptions{Staging: staging})
 		if err != nil || !multitable.Equal(result, prior) {
@@ -344,5 +473,34 @@ func TestExclusiveImportRecoveryDeliversLegacyCommitAndAbortsOnlyUncommittedStag
 	}
 	if rows(t, db, "SELECT count(*) FROM thought_notes") != 1 || rows(t, db, "SELECT count(*) FROM thought_note_history") != 1 || rows(t, files, "SELECT count(*) FROM asset_thought_archive_batches WHERE state='published'") != 1 {
 		t.Fatal("legacy commit replayed business writes")
+	}
+}
+
+func TestImportRechecksAccessAfterAcquiringDecisionWriter(t *testing.T) {
+	content := portableImportFixture(t)
+	store, db, files := fixture(t)
+	ctx := t.Context()
+	revoked := fault.New(401, "revoked", "Synthetic revocation")
+	// No other operations use the fixture's single connection. Only a
+	// confirmation made inside the decision transaction can see the loss.
+	options := ImportOptions{Staging: t.TempDir(), Authorize: func() error {
+		if db.Stats().InUse != 0 {
+			return revoked
+		}
+		return nil
+	}}
+	result, err := store.ImportBackup(ctx, "destination", "scope-change", bytes.NewReader(content), options)
+	if !errors.Is(err, revoked) || !multitable.Equal(result, ImportResult{}) {
+		t.Fatal("lost authorization published a receipt", err)
+	}
+	if rows(t, db, "SELECT count(*) FROM thought_archive_imports WHERE state='discarded'") != 1 ||
+		rows(t, db, "SELECT count(*) FROM thought_knowledge_bases") != 0 ||
+		rows(t, files, "SELECT count(*) FROM visual_assets") != 0 {
+		t.Fatal("revocation did not discard the staged import")
+	}
+	options.Authorize = func() error { return nil }
+	saved, err := store.ImportBackup(ctx, "destination", "after-regrant", bytes.NewReader(content), options)
+	if err != nil || len(saved.Knowledge) != 1 || rows(t, db, "SELECT count(*) FROM thought_knowledge_bases") != 1 {
+		t.Fatal("authorized import did not create a single copy", err)
 	}
 }

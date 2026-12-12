@@ -7,6 +7,7 @@ import (
 	"database/sql"
 	"encoding/json"
 
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"
 )
@@ -69,7 +70,7 @@ func persistThoughtImport(ctx context.Context, tx *sql.Tx, owner string, plan th
 		}
 	}
 	for _, row := range plan.Payload.Knowledge {
-		if _, err := tx.ExecContext(ctx, "INSERT INTO thought_knowledge_bases(id,owner_user_id,title,description,cover_asset_id,home_note_id,revision,deleted_at,created_at,updated_at) VALUES(?,?,?,?,?,?,0,?,?,?)", row.ID, owner, row.Title, row.Description, row.CoverID, row.HomeID, row.Deleted, row.CreatedAt, row.UpdatedAt); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_knowledge_bases(id,owner_user_id,title,description,cover_asset_id,home_note_id,revision,deleted_at,created_at,updated_at) VALUES(?,?,?,?,?,?,0,?,?,?)", row.ID, owner, row.Title, row.Description, row.CoverID, row.HomeID, row.Deleted, row.CreatedAt, row.UpdatedAt)); err != nil {
 			return err
 		}
 	}
@@ -100,7 +101,7 @@ func persistThoughtImport(ctx context.Context, tx *sql.Tx, owner string, plan th
 		if data, exists := plan.Payload.Multitables[row.ID]; exists {
 			search = tableSearchText(data.State)
 		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO thought_notes(id,owner_user_id,knowledge_base_id,parent_id,position,is_home,title,kind,document,schema_version,search_text,tags,pinned,favorite,revision,deleted_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,3,?,?,?,?,?,?,?,?)", row.ID, owner, row.KnowledgeID, row.ParentID, row.Position, row.Home, row.Title, row.Kind, string(row.Document), search, string(tags), row.Pinned, row.Favorite, revision, row.Deleted, row.CreatedAt, row.UpdatedAt); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_notes(id,owner_user_id,knowledge_base_id,parent_id,position,is_home,title,kind,document,schema_version,search_text,tags,pinned,favorite,revision,deleted_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,3,?,?,?,?,?,?,?,?)", row.ID, owner, row.KnowledgeID, row.ParentID, row.Position, row.Home, row.Title, row.Kind, string(row.Document), search, string(tags), row.Pinned, row.Favorite, revision, row.Deleted, row.CreatedAt, row.UpdatedAt)); err != nil {
 			return err
 		}
 		if err := indexAssets(ctx, tx, row.ID, doc); err != nil {
@@ -111,21 +112,14 @@ func persistThoughtImport(ctx context.Context, tx *sql.Tx, owner string, plan th
 		}
 	}
 	for _, row := range plan.Payload.History {
-		tags, err := json.Marshal(row.Tags)
-		if err != nil {
-			return err
-		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO thought_note_history(id,note_id,revision,title,document,schema_version,tags,author_id,author_name,source,created_at) VALUES(?,?,?,?,?,?,?,NULL,?,?,?)", row.ID, row.NoteID, row.Revision, row.Title, string(row.Document), row.SchemaVersion, string(tags), row.AuthorName, row.Source, row.CreatedAt); err != nil {
-			return err
-		}
 		doc, err := document.Normalize(row.Document)
 		if err != nil {
 			return err
 		}
-		for _, id := range fileIDs(doc) {
-			if _, err := tx.ExecContext(ctx, "INSERT INTO thought_history_assets(history_id,asset_id) VALUES(?,?)", row.ID, id); err != nil {
-				return err
-			}
+		// Portable history preserves the display name, never a local account ID.
+		row.AuthorID = nil
+		if err := insertHistorySnapshot(ctx, tx, row, doc); err != nil {
+			return err
 		}
 	}
 	for _, row := range notes {
@@ -152,7 +146,7 @@ func persistThoughtImport(ctx context.Context, tx *sql.Tx, owner string, plan th
 			}
 			table = string(raw)
 		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO thought_templates(id,owner_user_id,name,description,document,kind,multitable,schema_version,tags,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,?,3,?,0,?,?)", row.ID, owner, row.Name, row.Description, string(row.Document), row.Kind, table, string(tags), row.Created, row.Updated); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_templates(id,owner_user_id,name,description,document,kind,multitable,schema_version,tags,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,?,3,?,0,?,?)", row.ID, owner, row.Name, row.Description, string(row.Document), row.Kind, table, string(tags), row.Created, row.Updated)); err != nil {
 			return err
 		}
 		doc, err := document.Normalize(row.Document)
@@ -169,13 +163,13 @@ func persistThoughtImport(ctx context.Context, tx *sql.Tx, owner string, plan th
 				continue
 			}
 			seen[id] = true
-			if _, err := tx.ExecContext(ctx, "INSERT INTO thought_template_assets(template_id,asset_id) VALUES(?,?)", row.ID, id); err != nil {
+			if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_template_assets(template_id,asset_id) VALUES(?,?)", row.ID, id)); err != nil {
 				return err
 			}
 		}
 	}
 	for _, row := range plan.Payload.Checkpoints {
-		if _, err := tx.ExecContext(ctx, "INSERT INTO thought_checkpoints(id,note_id,history_id,name,revision,created_at) VALUES(?,?,?,?,0,?)", row.ID, row.Note, row.History, row.Name, row.Created); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_checkpoints(id,note_id,history_id,name,revision,created_at) VALUES(?,?,?,?,0,?)", row.ID, row.Note, row.History, row.Name, row.Created)); err != nil {
 			return err
 		}
 	}
@@ -215,12 +209,12 @@ func persistThoughtImport(ctx context.Context, tx *sql.Tx, owner string, plan th
 			if err := journalTables(ctx, tx, id, row.Revision, previous, current, author, row.Checkpoint != nil); err != nil {
 				return err
 			}
-			if _, err := tx.ExecContext(ctx, "UPDATE thought_data_changes SET created_at=? WHERE note_id=? AND revision=?", row.Created, id, row.Revision); err != nil {
+			if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_data_changes SET created_at=? WHERE note_id=? AND revision=?", row.Created, id, row.Revision)); err != nil {
 				return err
 			}
 			previous = current
 		}
-		if _, err := tx.ExecContext(ctx, "UPDATE thought_notes SET revision=? WHERE id=? AND owner_user_id=?", data.Revision, id, owner); err != nil {
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_notes SET revision=? WHERE id=? AND owner_user_id=?", data.Revision, id, owner)); err != nil {
 			return err
 		}
 	}

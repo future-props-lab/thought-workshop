@@ -230,3 +230,47 @@ func TestTableAtomicEditsGlobalQueryHistoryAndReplay(t *testing.T) {
 		t.Fatal("restore search text stale", list, err)
 	}
 }
+
+func TestTableAssetRetentionRequiresTheSameNoteAndAsset(t *testing.T) {
+	store, db, _ := fixture(t)
+	note, table := tableFixture(t, store)
+	upload := func(key string) string {
+		t.Helper()
+		asset, err := store.Assets.UploadLibrary(t.Context(), "owner", assets.Upload{RequestID: key, Filename: key + ".txt", MIME: "text/plain", Data: []byte(key), MaxBytes: 1 << 20})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return asset.ID
+	}
+	first, second := upload("first-file"), upload("second-file")
+	table.Fields = append(table.Fields, multitable.Field{ID: "files", Name: "Attachment", Type: "attachment", Position: 4, Options: []multitable.Option{}})
+	write := func(request, file string, revision int64) error {
+		t.Helper()
+		record := multitable.Record{ID: "row", Values: map[string]any{table.Fields[0].ID: request, "files": []string{file}}}
+		batch := tableBatch(t, revision, multitable.Operation{Op: "table.put", Table: &table}, multitable.Operation{Op: "records.put", TableID: table.ID, Records: []multitable.Record{record}})
+		_, err := store.ApplyTables(t.Context(), "owner", note.ID, request, batch, Author{}, nil)
+		return err
+	}
+	if err := write("first", first, 0); err != nil {
+		t.Fatal(err)
+	}
+	// The asset exists under another note and this note already has another asset.
+	if _, err := db.Exec("INSERT INTO thought_data_assets(note_id,asset_id) SELECT id,? FROM thought_notes WHERE is_home=1", second); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec("CREATE TRIGGER ignore_link BEFORE INSERT ON thought_data_assets BEGIN SELECT RAISE(IGNORE); END"); err != nil {
+		t.Fatal(err)
+	}
+	if err := write("same", first, 1); err != nil {
+		t.Fatal("already retained link rejected", err)
+	}
+	if err := write("changed", second, 2); err == nil || rows(t, db, "SELECT count(*) FROM thought_data_changes WHERE revision=3") != 0 {
+		t.Fatal("a different link masked a missing attachment", err)
+	}
+	if _, err := db.Exec("DROP TRIGGER ignore_link"); err != nil {
+		t.Fatal(err)
+	}
+	if err := write("changed", second, 2); err != nil || rows(t, db, "SELECT count(*) FROM thought_data_assets") != 3 {
+		t.Fatal("retry did not retain both attachments", err)
+	}
+}

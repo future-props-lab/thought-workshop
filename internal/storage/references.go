@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 )
@@ -226,7 +227,7 @@ func indexAssets(ctx context.Context, tx *sql.Tx, note string, doc document.Docu
 		return err
 	}
 	for _, id := range fileIDs(doc) {
-		if _, err := tx.ExecContext(ctx, "INSERT INTO thought_note_assets(note_id,asset_id) VALUES(?,?)", note, id); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_note_assets(note_id,asset_id) VALUES(?,?)", note, id)); err != nil {
 			return err
 		}
 	}

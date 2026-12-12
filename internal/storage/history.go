@@ -4,10 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"reflect"
 	"strings"
 
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 	"github.com/google/uuid"
@@ -143,11 +143,6 @@ type HistorySummary struct {
 }
 
 func appendHistory(ctx context.Context, tx *sql.Tx, note Note, doc document.Document, author Author, source string) error {
-	id := uuid.NewString()
-	tags, err := json.Marshal(note.Tags)
-	if err != nil {
-		return err
-	}
 	var authorID *string
 	if author.ID != "" {
 		authorID = &author.ID
@@ -156,12 +151,23 @@ func appendHistory(ctx context.Context, tx *sql.Tx, note Note, doc document.Docu
 	if name == "" {
 		name = "未知编辑者"
 	}
-	name = prefix(name, 120)
-	if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_note_history(id,note_id,revision,title,document,schema_version,tags,author_id,author_name,source,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", id, note.ID, note.Revision, note.Title, string(note.Document), note.SchemaVersion, string(tags), authorID, name, source, now())); err != nil {
+	return insertHistorySnapshot(ctx, tx, HistorySnapshot{
+		ID: uuid.NewString(), NoteID: note.ID, Revision: note.Revision, Title: note.Title,
+		Document: note.Document, SchemaVersion: note.SchemaVersion, Tags: note.Tags,
+		AuthorID: authorID, AuthorName: prefix(name, 120), Source: source, CreatedAt: now(),
+	}, doc)
+}
+
+func insertHistorySnapshot(ctx context.Context, tx *sql.Tx, row HistorySnapshot, doc document.Document) error {
+	tags, err := json.Marshal(row.Tags)
+	if err != nil {
+		return err
+	}
+	if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_note_history(id,note_id,revision,title,document,schema_version,tags,author_id,author_name,source,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", row.ID, row.NoteID, row.Revision, row.Title, string(row.Document), row.SchemaVersion, string(tags), row.AuthorID, row.AuthorName, row.Source, row.CreatedAt)); err != nil {
 		return err
 	}
 	for _, asset := range fileIDs(doc) {
-		if _, err := tx.ExecContext(ctx, "INSERT INTO thought_history_assets(history_id,asset_id) VALUES(?,?)", id, asset); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_history_assets(history_id,asset_id) VALUES(?,?)", row.ID, asset)); err != nil {
 			return err
 		}
 	}
