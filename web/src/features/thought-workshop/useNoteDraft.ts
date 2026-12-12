@@ -13,6 +13,8 @@ import { ApiError } from "@platform/api/client";
 import { publishResourceRevision } from "@platform/sync/resourceBroadcast";
 import { noteInput, type Note, type NoteInput } from "./api";
 
+const emptyTitleMessage = "标题为空，请完成输入后再保存。";
+
 export type SaveState = "saved" | "dirty" | "saving" | "error" | "conflict";
 export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
   const access = useDocumentAccess();
@@ -34,6 +36,7 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
   const titleInputRef = useRef<string | null>(null);
   const [state, setState] = useState<SaveState>("saved");
   const [error, setError] = useState("");
+  const [titleRejected, setTitleRejected] = useState(false);
   const [conflict, setConflict] = useState<Note | null>(null);
   const [composing, setComposing] = useState(false);
   const composition = useRef<Promise<void> | null>(null);
@@ -129,14 +132,29 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
     if (!blocked.current) setState("dirty");
   }, []);
 
-  const flush = useCallback(async (): Promise<Note> => {
+  // A pending recovery belongs to an earlier session. Merely opening it does
+  // not create an edit or require discarding it to visit another document.
+  const hasPendingChanges = useCallback(
+    () => generation.current !== savedGeneration.current || !!composition.current,
+    [],
+  );
+  const checkTitle = useCallback(() => {
+    const input = titleInputRef.current;
+    if (input !== null && !input.trim()) {
+      setTitleRejected(true);
+      throw new Error(emptyTitleMessage);
+    }
+  }, []);
+
+  const flush = useCallback(async (intent: "auto" | "explicit"): Promise<Note> => {
     if (key) await ready.current;
     if (recoveryRef.current.length) throw new Error("请先恢复或丢弃本机草稿");
-    if (composition.current) await composition.current;
+    while (composition.current) await composition.current;
     if (!alive.current) throw new Error("文档已关闭");
+    if (intent === "explicit") checkTitle();
     if (flight.current) {
       await flight.current;
-      if (generation.current !== savedGeneration.current) return flush();
+      if (generation.current !== savedGeneration.current) return flush(intent);
       return saved.current;
     }
     if (blocked.current)
@@ -194,28 +212,37 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
     } finally {
       flight.current = null;
     }
-  }, [initial.id, key, access]);
+  }, [initial.id, key, access, checkTitle]);
+
+  // Explicit actions need the acknowledged revision of the latest edit.
+  // Autosave only sends one snapshot and keeps its existing debounce.
+  const saveLatest = useCallback(async () => {
+    let latest: Note;
+    do {
+      latest = await flush("explicit");
+    } while (hasPendingChanges());
+    if (!alive.current) throw new Error("文档已关闭");
+    checkTitle();
+    return latest;
+  }, [flush, hasPendingChanges, checkTitle]);
 
   useEffect(() => {
     if (state !== "dirty" || composing || recovery.length) return;
     const timer = window.setTimeout(() => {
-      void flush().catch(() => {});
+      void flush("auto").catch(() => {});
     }, 1000);
     return () => clearTimeout(timer);
   }, [draft, state, flush, composing, recovery.length]);
   useEffect(() => {
     const unload = (event: BeforeUnloadEvent) => {
-      if (
-        generation.current !== savedGeneration.current ||
-        composition.current
-      ) {
+      if (hasPendingChanges()) {
         event.preventDefault();
         event.returnValue = "";
       }
     };
     window.addEventListener("beforeunload", unload);
     return () => window.removeEventListener("beforeunload", unload);
-  }, []);
+  }, [hasPendingChanges]);
   const adopt = (server: Note) => {
     if (key)
       writes.current = writes.current
@@ -231,6 +258,7 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
     setDraft(draftRef.current);
     titleInputRef.current = null;
     setTitleInputState(null);
+    setTitleRejected(false);
     setState("saved");
     setSavedAt(server.updated_at);
   };
@@ -273,6 +301,7 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
     change(row.body);
     titleInputRef.current = row.titleInput ?? null;
     setTitleInputState(titleInputRef.current);
+    setTitleRejected(false);
     if (different) {
       blocked.current = true;
       setConflict(saved.current);
@@ -304,12 +333,13 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
     setTitleInput: (value: string | null) => {
       titleInputRef.current = value;
       setTitleInputState(value);
+      setTitleRejected(false);
       persist.current();
     },
     change,
-    flush,
+    saveLatest,
     state,
-    error,
+    error: error || (titleRejected ? emptyTitleMessage : ""),
     conflict,
     adopt,
     duplicate,
@@ -321,7 +351,6 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
       setState("conflict");
       setError("文档已在其他地方更新，请先处理保存冲突。");
     },
-    isDirty: () =>
-      generation.current !== savedGeneration.current || !!composition.current,
+    hasPendingChanges,
   };
 }

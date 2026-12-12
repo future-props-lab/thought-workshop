@@ -59,14 +59,10 @@ export function NoteEditorPane({
   current.current = editing;
   const editorRef = useRef(editor);
   editorRef.current = editor;
-  const save = async () => {
-    let latest = await current.current.flush();
-    while (current.current.isDirty()) latest = await current.current.flush();
-    return latest;
-  };
+  const save = () => current.current.saveLatest();
   useEditorSave(async () => {
-    if (!current.current.localReady || current.current.recovery.length) throw new Error("请先恢复文档草稿");
-    if(current.current.titleInput !== null && !current.current.titleInput.trim()) throw new Error("标题为空，请完成输入后重试卸载");
+    // The host must not acknowledge closing during the initial recovery scan.
+    if (!current.current.localReady) throw new Error("请先完成文档草稿检查");
     return save();
   });
   const finishNavigation = async () => {
@@ -91,7 +87,7 @@ export function NoteEditorPane({
   useEffect(() => {
     registerNavigationGuard((proceed) => {
       if (leaveFlight.current || continuation.current) return true;
-      if (!current.current.isDirty()) return false;
+      if (!current.current.hasPendingChanges()) return false;
       continuation.current = proceed;
       void navigation.current();
       return true;
@@ -102,19 +98,21 @@ export function NoteEditorPane({
     const key = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
-        void current.current.flush().catch(() => {});
+        void current.current.saveLatest().catch(() => {});
       }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, []);
-  const exportNote = async (format: string) => {
+  const exportNote = async (format: string, confirmed = false) => {
+    // Draft errors already appear in the editor. Only keep export errors as notices.
+    const saved = await save().catch(() => null);
+    if (!saved) return;
     try {
-      const saved = await save();
       if (format === "html" && editorRef.current)
         await exportHtml(saved, editorRef.current, access.assetUrl, access);
       if (format === "markdown") {
-        const warnings = markdownWarnings(saved.document as JSONContent);
+        const warnings = confirmed ? [] : markdownWarnings(saved.document as JSONContent);
         if (warnings.length) setExportWarnings(warnings);
         else await exportMarkdown(saved, access.assetUrl, access);
       }
@@ -439,11 +437,7 @@ export function NoteEditorPane({
         onCancel={() => setExportWarnings(null)}
         onConfirm={async () => {
           setExportWarnings(null);
-          try {
-            await exportMarkdown(await save(), access.assetUrl, access);
-          } catch (e) {
-            setNotice(e instanceof Error ? e.message : "导出失败");
-          }
+          await exportNote("markdown", true);
         }}
       />
     </div>
