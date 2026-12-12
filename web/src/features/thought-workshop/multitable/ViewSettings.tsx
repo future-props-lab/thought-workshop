@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { CustomSelect } from "@fpl/controls";
-import { CustomDateInput } from "@shared/ui/CustomDateInput";
+import { CustomDateInput } from "@fpl/controls/date-input";
 import type { Config, Field, Table, View } from "./api";
 import type { ViewSection } from "./Toolbar";
 import { ColorRuleEditor } from "./ColorRuleEditor";

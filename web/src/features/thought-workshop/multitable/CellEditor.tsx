@@ -4,7 +4,7 @@ import { LoadingState } from "@shared/ui/LoadingState";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CustomSelect } from "@fpl/controls";
-import { CustomDateInput } from "@shared/ui/CustomDateInput";
+import { CustomDateInput } from "@fpl/controls/date-input";
 import { useApiBlobUrl } from "@platform/api/useApiBlobUrl";
 import { useDocumentAccess } from "../DocumentAccess";
 import { thoughtKeys } from "../queryKeys";

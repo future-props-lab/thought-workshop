@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { FeishuMark } from "@shared/ui/FeishuMark";
 import { CustomSelect } from "@fpl/controls";
+import { guardedNavigation } from "@fpl/navigation";
 import { ApiError } from "@platform/api/errors";
 import { SyncConfirmation } from "./SyncConfirmation";
 import {
@@ -226,6 +227,7 @@ export function ArticleSyncPanel({
   const connections = useQuery({
     queryKey: integrationKeys.catalog("external-connections"),
     queryFn: getExternalConnections,
+    enabled: state.isSuccess,
   });
   const client = useQueryClient();
   const [connection, setConnection] = useState("");
@@ -241,7 +243,7 @@ export function ArticleSyncPanel({
     null,
   );
   const [remoteText, setRemoteText] = useState("");
-  const binding = state.data?.binding;
+  const binding = state.isSuccess ? state.data.binding : undefined;
   const latest = state.data?.tasks[0];
   const unresolved = state.data?.tasks.find((t) =>
     ["queued", "running", "needs_review"].includes(t.status),
@@ -339,6 +341,9 @@ export function ArticleSyncPanel({
             )}
             {state.isPending && (
               <LoadingState label="正在读取同步配置…" variant="region" />
+            )}
+            {state.isSuccess && !binding && connections.isPending && (
+              <LoadingState label="正在读取外部连接…" variant="region" />
             )}
             {binding ? (
               <>
@@ -570,7 +575,8 @@ export function ArticleSyncPanel({
                 </div>
               </>
             ) : (
-              !state.isPending && (
+              state.isSuccess &&
+              connections.isSuccess && (
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -606,22 +612,35 @@ export function ArticleSyncPanel({
                       }}
                       options={[
                         { value: "", label: "选择飞书连接" },
-                        ...(connections.data?.items
+                        ...connections.data.items
                           .filter((c) => c.enabled)
-                          .map((c) => ({ value: c.id, label: c.name })) || []),
+                          .map((c) => ({ value: c.id, label: c.name })),
                       ]}
                     />
                   </label>
-                  {!connections.isPending &&
-                    !connections.data?.items.some((c) => c.enabled) && (
-                      <p>
-                        尚无可用连接，请到
-                        <a href="/integrations/external-connections">
-                          集成中心配置外部连接
-                        </a>
-                        。
-                      </p>
-                    )}
+                  {!connections.data.items.some((c) => c.enabled) && (
+                    <p>
+                      尚无可用连接，请到
+                      <a
+                        href="/core/integrations?kind=external-connections"
+                        onClick={(event) => {
+                          if (
+                            event.metaKey ||
+                            event.ctrlKey ||
+                            event.shiftKey ||
+                            event.altKey
+                          )
+                            return;
+                          event.preventDefault();
+                          const url = event.currentTarget.href;
+                          guardedNavigation(() => location.assign(url), true);
+                        }}
+                      >
+                        集成中心配置外部连接
+                      </a>
+                      。
+                    </p>
+                  )}
                   <label>
                     <span>目标文档链接</span>
                     <input

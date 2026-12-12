@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, type ReactNode } from "react";
+import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -14,19 +14,6 @@ const mock = vi.hoisted(() => ({
 vi.mock("@platform/api/client", () => ({
   api: { POST: mock.create, GET: mock.reload },
   unwrap: (response: unknown) => response,
-}));
-vi.mock("@fpl/core-ui", () => ({
-  WorkshopHomeFrame: (p: any) => (
-    <section>
-      <h1>{p.title}</h1>
-      {p.links}
-      <h2>{p.headline}</h2>
-      {p.primaryAction}
-      {p.secondaryAction}
-      {p.mascot}
-      {p.children}
-    </section>
-  ),
 }));
 vi.mock("../src/features/thought-workshop/knowledgeApi", async (load) => ({
   ...(await load<typeof import("../src/features/thought-workshop/knowledgeApi")>()),

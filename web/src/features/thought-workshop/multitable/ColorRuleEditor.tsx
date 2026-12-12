@@ -1,6 +1,6 @@
 import { Plus, X } from "lucide-react";
 import { CustomColorPicker, CustomSelect } from "@fpl/controls";
-import { CustomDateInput } from "@shared/ui/CustomDateInput";
+import { CustomDateInput } from "@fpl/controls/date-input";
 import type { Config, Field, Table } from "./api";
 import { uid } from "./model";
 import { PersonChoices } from "./PersonField";
