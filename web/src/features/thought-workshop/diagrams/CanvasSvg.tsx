@@ -1,6 +1,6 @@
 import { useDocumentAccess } from "../DocumentAccess";
 import { useId } from "react";
-import { imagePreviewSource } from "@shared/lib/imageSources";
+import { imagePreviewSource } from "@fpl/responsive-image/sources";
 import { useApiBlobUrl } from "@platform/api/useApiBlobUrl";
 import {
   edgePath,
