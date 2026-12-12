@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { useStudioSession } from "@app/StudioAuthGate";
-import { WorkshopUtilities } from "@app/layout/StudioGlobalHeader";
+import { WorkshopUtilities } from "@fpl/theme/workshop-utilities";
 import {
   AmadeusPageProvider,
   AmadeusWorkspace,
@@ -24,7 +24,7 @@ import { useNavigationProtection } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
 import { guardedNavigation } from "@fpl/navigation";
-import "@app/layout/workshop-shell.css";
+import "@fpl/controls/workshop-shell.css";
 
 const ThoughtWorkshopPage = lazy(thought.pages.notes);
 const ReadOnly = lazy(() =>

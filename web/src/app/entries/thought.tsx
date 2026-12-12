@@ -7,10 +7,10 @@ import { recoverPage } from "@app/recovery";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { ViewportBounds, DialogLoadingContext } from "@fpl/controls";
 import "@fpl/controls/viewport-bounds.css";
-import "@shared/ui/theme.css";
+import "@fpl/theme/base.css";
 import "@app/tailwind.css";
-import "@app/styles.css";
-import "./independent.css";
+import "@fpl/theme/studio.css";
+import "@fpl/theme/independent.css";
 
 if(new URLSearchParams(location.search).get('import') === 'desktop')sessionStorage.setItem('fpl-import-backup','1');
 
