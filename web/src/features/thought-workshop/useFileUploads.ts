@@ -1,4 +1,4 @@
-import type { TransferProgress } from "@platform/api/transfer";
+import type { TransferProgress } from "@fpl/transfer";
 import { useEffect, useRef, useState } from "react";
 import type { Editor, JSONContent } from "@tiptap/core";
 import type { Transaction } from "@tiptap/pm/state";

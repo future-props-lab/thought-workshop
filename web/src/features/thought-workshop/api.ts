@@ -1,7 +1,6 @@
-import { createUploadTransfer } from "@platform/api/transfer";
-import { type TransferOptions } from "@platform/api/transfer";
+import type { TransferOptions } from "@fpl/transfer";
 import type { components, paths } from "@generated/api";
-import { api, unwrap, fetchApiBlob } from "@platform/api/client";
+import { api, createUploadTransfer, unwrap, fetchApiBlob } from "@platform/api/client";
 
 export type Note = components["schemas"]["ThoughtNoteOut"];
 export type LinkPreview = components["schemas"]["ThoughtLinkPreview"];

@@ -3,7 +3,7 @@ import {
   useAssistantElements,
 } from "@platform/assistantElements";
 import { WorkshopSearch } from "@shared/ui/WorkshopAppChrome";
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { LoadingState } from "@shared/ui/LoadingState";
 import {

@@ -1,5 +1,5 @@
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useDocumentAccess } from "./DocumentAccess";
 import { Node, mergeAttributes } from "@tiptap/core";
