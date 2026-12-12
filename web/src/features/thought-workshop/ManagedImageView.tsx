@@ -1,6 +1,7 @@
 import { LoadingState } from "@shared/ui/LoadingState";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { useDocumentAccess } from "./DocumentAccess";
+import { selectMediaNode } from "./selectMediaNode";
 import {
   useEffect,
   useRef,
@@ -241,22 +242,7 @@ export function ManagedImageView({
             previewRef.current = element;
           }}
           className="thought-image-frame"
-          onClick={(event) => {
-            if (
-              !editor.isEditable ||
-              (event.target as Element).closest("button")
-            )
-              return;
-            const position = getPos();
-            if (typeof position !== "number") return;
-            event.stopPropagation();
-            editor.view.dispatch(
-              editor.state.tr.setSelection(
-                NodeSelection.create(editor.state.doc, position),
-              ),
-            );
-            editor.view.focus();
-          }}
+          onClick={selectMediaNode(editor, getPos)}
         >
           {url ? (
             crop && cropAspect ? (

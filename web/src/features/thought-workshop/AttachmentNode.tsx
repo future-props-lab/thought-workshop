@@ -2,6 +2,7 @@ import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useDocumentAccess } from "./DocumentAccess";
+import { selectMediaNode } from "./selectMediaNode";
 import { Node, mergeAttributes } from "@tiptap/core";
 import {
   NodeViewWrapper,
@@ -20,7 +21,7 @@ function fileSize(bytes: number) {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
   return `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 }
-function AttachmentCard({ node, selected }: NodeViewProps) {
+function AttachmentCard({ node, selected, editor, getPos }: NodeViewProps) {
   const { run: runTransfer, progress: activeTransferProgress } =
     useTransferProgress();
 
@@ -32,6 +33,7 @@ function AttachmentCard({ node, selected }: NodeViewProps) {
     <NodeViewWrapper
       className={`thought-attachment${selected ? " is-selected" : ""}`}
       contentEditable={false}
+      onClick={selectMediaNode(editor, getPos)}
     >
       <TransferFeedback progress={activeTransferProgress} />
 
