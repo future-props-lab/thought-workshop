@@ -350,9 +350,7 @@ export function CommunityReader({
                 ref={documentUI.toolsRef}
               />
               <AmadeusButton
-                className="btn"
-                source={{ application: "思绪工坊", projectId: undefined }}
-              />
+                className="btn" />
               {directory.data?.publication.is_official && (
                 <span className="official-badge">官方</span>
               )}

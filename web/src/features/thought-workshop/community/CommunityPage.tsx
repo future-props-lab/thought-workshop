@@ -157,9 +157,7 @@ export function CommunityPage({
           </div>
           <div className="knowledge-top-actions">
             <AmadeusButton
-              className="btn"
-              source={{ application: "思绪工坊", projectId: undefined }}
-            />
+              className="btn" />
             {seed.data && (
               <button className="btn" onClick={() => setImporting(true)}>
                 导入现有官方文档

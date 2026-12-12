@@ -37,9 +37,7 @@ export function LegacyOfficialPage({
           返回知识社区
         </button>
         <AmadeusButton
-          className="btn"
-          source={{ application: "思绪工坊", projectId: undefined }}
-        />
+          className="btn" />
       </header>
       <section className="community-content">
         {targets.isPending && libraryId && (

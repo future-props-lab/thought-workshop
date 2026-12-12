@@ -2,10 +2,7 @@ import { LoadingState } from "@shared/ui/LoadingState";
 import { useEffect, useMemo, useState } from "react";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { ConfirmDialog } from "@fpl/controls";
-import {
-  useAccountPermission,
-  useAccountId,
-} from "@platform/auth/AccountAccess";
+import { useAccountPermission } from "@platform/auth/AccountAccess";
 import { thoughtKeys } from "../queryKeys";
 import { download } from "../download";
 import type { NavigationGuard } from "../NoteEditorPane";
@@ -58,8 +55,7 @@ export function TableEditor({
 }) {
   const controller = useTableDocument(noteId, scope, guard),
     client = useQueryClient();
-  const workspaceWrite = useAccountPermission("content.write"),
-    user = useAccountId();
+  const workspaceWrite = useAccountPermission("content.write");
   const cellScope = {
     ...scope,
     publication: controller.structure.data?.publication_id ?? scope.publication,
@@ -190,7 +186,7 @@ export function TableEditor({
   };
   const move = (r: RecordRow, field: string, value: string) =>
     change([{ ...r, values: { ...r.values, [field]: value || null } }]);
-  const preference = `${user}/${controller.context}/${noteId}`;
+  const preference = controller.identity;
   useEffect(() => {
     if (embedded) return;
     try {

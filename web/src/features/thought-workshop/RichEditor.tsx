@@ -1,7 +1,4 @@
-import {
-  ProductFilePicker,
-  readLibraryFile,
-} from "@shared/ui/LibraryAttachmentPicker";
+import { ProductFilePicker } from "@shared/ui/LibraryAttachmentPicker";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { Search, TextSearch, Link2 } from "lucide-react";
 import { KnowledgeActionMenu } from "./KnowledgeActionMenu";
@@ -408,15 +405,14 @@ export function RichEditor({
                   projectId={libraryId || undefined}
                   accept={"image/*," + attachmentAccept}
                   multiple
-                  onSelect={async (items, signal) => {
+                  onSelect={async (items, signal, readFile) => {
                     for (const item of items) {
                       signal.throwIfAborted();
-                      if (item.source === "core")
-                        uploadRef.current(
-                          [await readLibraryFile(item, signal)],
-                          editor.state.selection.from,
-                        );
-                      else
+                      if (item.source === "core") {
+                        const file = await readFile(item);
+                        signal.throwIfAborted();
+                        uploadRef.current([file], editor.state.selection.from);
+                      } else
                         editor.commands.insertContent(
                           item.kind === "image"
                             ? {
@@ -479,15 +475,14 @@ export function RichEditor({
               projectId={libraryId || undefined}
               accept={"image/*," + attachmentAccept}
               multiple
-              onSelect={async (items, signal) => {
+              onSelect={async (items, signal, readFile) => {
                 for (const item of items) {
                   signal.throwIfAborted();
-                  if (item.source === "core")
-                    uploadRef.current(
-                      [await readLibraryFile(item, signal)],
-                      editor.state.selection.from,
-                    );
-                  else
+                  if (item.source === "core") {
+                    const file = await readFile(item);
+                    signal.throwIfAborted();
+                    uploadRef.current([file], editor.state.selection.from);
+                  } else
                     editor.commands.insertContent(
                       item.kind === "image"
                         ? {

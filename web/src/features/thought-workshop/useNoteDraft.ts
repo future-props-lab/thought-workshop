@@ -18,9 +18,8 @@ const emptyTitleMessage = "标题为空，请完成输入后再保存。";
 export type SaveState = "saved" | "dirty" | "saving" | "error" | "conflict";
 export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
   const access = useDocumentAccess();
-  const activeAccount = useAccountId();
   const userId = useAccountId(),
-    accountId = access.community ? access.namespace : activeAccount;
+    accountId = access.community ? access.namespace : userId;
   const [tabId] = useState(draftTabId);
   const identity = userId && accountId ? { userId, accountId } : null;
   const key = identity ? draftKey(identity, initial.id, tabId) : null;
@@ -180,11 +179,7 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
           .catch(localFailure);
         if (generation.current !== sent) persist.current();
       }
-      publishResourceRevision({
-        kind: "thought-note",
-        id: initial.id,
-        revision: next.revision,
-      });
+      publishResourceRevision(userId, initial.id, next.revision);
       if (alive.current) {
         callback.current(next);
         setSavedAt(next.updated_at);
@@ -212,7 +207,7 @@ export function useNoteDraft(initial: Note, onSaved: (note: Note) => void) {
     } finally {
       flight.current = null;
     }
-  }, [initial.id, key, access, checkTitle]);
+  }, [initial.id, key, access, checkTitle, userId]);
 
   // Explicit actions need the acknowledged revision of the latest edit.
   // Autosave only sends one snapshot and keeps its existing debounce.

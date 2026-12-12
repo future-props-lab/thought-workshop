@@ -42,9 +42,6 @@ vi.mock(
     removeLocalDraft: io.remove,
   }),
 );
-vi.mock("../src/platform/sync/resourceBroadcast", () => ({
-  publishResourceRevision: vi.fn(),
-}));
 vi.mock("../src/features/thought-workshop/portability", () => ({
   exportMarkdown: io.markdown,
 }));
@@ -122,6 +119,7 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   host.remove();
+  vi.unstubAllGlobals();
 });
 async function mount(community = false) {
   await act(async () => {
@@ -447,3 +445,30 @@ it("validates the current title after IME finishes, before submitting any change
   });
   expect(save).not.toHaveBeenCalled();
 });
+
+it.each(["unavailable", "constructor", "postMessage", "close"])(
+  "keeps the note save receipt when broadcast fails at %s",
+  async (failure) => {
+    const closed = vi.fn();
+    class Channel {
+      constructor() {
+        if (failure === "constructor") throw new Error("blocked");
+      }
+      postMessage() {
+        if (failure === "postMessage") throw new Error("not available");
+      }
+      close() {
+        closed();
+        if (failure === "close") throw new Error("close failed");
+      }
+    }
+    vi.stubGlobal("BroadcastChannel", failure === "unavailable" ? undefined : Channel);
+    await mount();
+    await act(async () => edit("保存成功"));
+    await act(async () => { await chrome.save(); });
+    expect(chrome.state).toBe("saved");
+    expect(save).toHaveBeenCalledTimes(1);
+    if (failure === "postMessage" || failure === "close")
+      expect(closed).toHaveBeenCalledTimes(1);
+  },
+);

@@ -1,6 +1,9 @@
-import { THOUGHT_WORKSHOP_DEFINITION } from "@features/applications";
+import {
+  THOUGHT_WORKSHOP_DEFINITION,
+  type ApplicationDefinition,
+} from "@features/applications";
 import { BookOpen } from "lucide-react";
-import { defineApplicationModule } from "@features/applications";
+import type { WorkshopModule } from "@fpl/navigation";
 import { officialPath } from "./community/legacyReference";
 
 const moduleDefinition = {
@@ -89,4 +92,4 @@ const moduleDefinition = {
 } as const;
 
 export const THOUGHT_WORKSHOP_MODULE =
-  defineApplicationModule(moduleDefinition);
+  moduleDefinition satisfies WorkshopModule<ApplicationDefinition>;

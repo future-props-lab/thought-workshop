@@ -1,28 +1,17 @@
-import { getEditorSessionId } from "@fpl/core-ui/lifecycle";
-export const AUTH_REQUIRED_EVENT = "future-props:auth-required";
+import { createWorkshopSessionHeaders } from "@fpl/core-ui/auth";
 
-export function getCsrfToken(): string {
-  const name =
-    import.meta.env.VITE_FPL_SERVICE === "management"
-      ? "fpl_management_csrf="
-      : "dsh_thought_workshop_csrf=";
-  const item = document.cookie
-    .split(";")
-    .map((value) => value.trim())
-    .find((value) => value.startsWith(name));
-  return item ? decodeURIComponent(item.slice(name.length)) : "";
-}
+export {
+  AUTH_REQUIRED_EVENT,
+  notifyAuthRequired,
+  notifyPermissionsChanged,
+} from "@fpl/core-ui/auth";
 
-export function applySessionHeaders(request: Request): Request {
-  if (!["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase())) {
-    const editor = getEditorSessionId("dsh-thought-workshop");
-    if (editor) request.headers.set("X-FPL-Editor-Session", editor);
-    const csrf = getCsrfToken();
-    if (csrf) request.headers.set("X-CSRF-Token", csrf);
-  }
-  return request;
-}
-
-export function notifyAuthRequired(): void {
-  window.dispatchEvent(new Event(AUTH_REQUIRED_EVENT));
-}
+export const APPLICATION_ID = "dsh-thought-workshop";
+export const { getCsrfToken, applySessionHeaders } =
+  createWorkshopSessionHeaders({
+    application: APPLICATION_ID,
+    csrfCookie:
+      import.meta.env.VITE_FPL_SERVICE === "management"
+        ? "fpl_management_csrf"
+        : "dsh_thought_workshop_csrf",
+  });

@@ -1,5 +1,5 @@
 import {useEditorSave} from "@fpl/core-ui/lifecycle";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@platform/api/client";
 import { useAccountId } from "@platform/auth/AccountAccess";
@@ -28,12 +28,16 @@ export function useTableDocument(
 ) {
   const client = useQueryClient(),
     access = useDocumentAccess(),
-    user = useAccountId(),
-    workspace = useAccountId();
-  const context = scope.publication
+    user = useAccountId();
+  // Keep the existing draft and view preference keys. Community reads also
+  // depend on the signed-in account, not only the publication and parent.
+  const documentScope = scope.publication
     ? `${scope.publication}/${scope.parent ?? note}`
-    : (workspace ?? "");
-  const identity = `${user}/${context}/${note}`;
+    : (user ?? "");
+  const identity = `${user}/${documentScope}/${note}`;
+  const context = scope.publication
+    ? JSON.stringify([user, scope.publication, scope.parent ?? note])
+    : documentScope;
   const [tab] = useState(() => crypto.randomUUID());
   const key = `${identity}/${tab}`;
   const structure = useQuery({
@@ -130,11 +134,7 @@ export function useTableDocument(
         });
         setPending([...queue.current]);
         await persist();
-        publishResourceRevision({
-          kind: "thought-note",
-          id: note,
-          revision: result.structure.revision,
-        });
+        publishResourceRevision(user, note, result.structure.revision);
         void client.invalidateQueries({ queryKey: thoughtKeys.note(note) });
         setState(queue.current.length ? "dirty" : "saved");
       } catch (e) {
@@ -170,8 +170,14 @@ export function useTableDocument(
   });
   const enqueue = (operation: Operation) => {
     if (!ready || recovery.length || blocked.current) return;
-    if (!queue.current.length && !flight.current)
+    if (!queue.current.length && !flight.current) {
+      // A read started by another tab must not land after this edit's receipt.
+      void client.cancelQueries({
+        queryKey: thoughtKeys.multitable(context, note),
+        exact: true,
+      });
       savedRevision.current = dataRef.current?.revision ?? null;
+    }
     const last = queue.current.at(-1);
     if (
       last?.op === "records.put" &&
@@ -204,19 +210,32 @@ export function useTableDocument(
     }, 800);
     return () => clearTimeout(timer);
   }, [pending, state, flush]);
-  useEffect(
-    () =>
-      subscribeResourceRevisions((message) => {
-        if (message.kind !== "thought-note" || message.id !== note) return;
-        void client.invalidateQueries({
-          queryKey: thoughtKeys.multitable(context, note),
-        });
-        void client.invalidateQueries({
-          queryKey: thoughtKeys.multitableRecords(context, note),
-        });
-      }),
-    [client, context, note],
+  // A hint can arrive while loading or editing. Only the server may supply
+  // the next revision, and a local queue keeps its original CAS base.
+  const [hint, setHint] = useState<{ identity: string; revision: number }>();
+  useLayoutEffect(
+    () => subscribeResourceRevisions(user, note, (revision) =>
+      setHint(previous =>
+        previous?.identity === identity && previous.revision >= revision
+          ? previous
+          : { identity, revision },
+      ),
+    ),
+    [identity, user, note],
   );
+  useEffect(() => {
+    if (!hint || hint.identity !== identity || !ready || recovery.length ||
+        state !== "saved" || queue.current.length || flight.current || blocked.current ||
+        !structure.data) return;
+    setHint(undefined);
+    const key = thoughtKeys.multitable(context, note);
+    const current = client.getQueryData<Structure>(key);
+    if (!current || hint.revision <= current.revision) return;
+    void client.invalidateQueries({ queryKey: key, exact: true });
+    void client.invalidateQueries({
+      queryKey: thoughtKeys.multitableRecords(context, note),
+    });
+  }, [hint, identity, ready, recovery.length, state, structure.data, client, context, note]);
   useEffect(() => {
     const stop = (event: BeforeUnloadEvent) => {
       if (queue.current.length) {
@@ -296,6 +315,7 @@ export function useTableDocument(
     resume,
     ready,
     context,
+    identity,
     scope,
     access,
     disabled: !ready || !!recovery.length || blocked.current,
