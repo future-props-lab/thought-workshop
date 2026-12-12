@@ -8,10 +8,9 @@ import {
   RotateCcw,
   Trash2,
 } from "lucide-react";
-import { ProjectLibraryCard } from "@shared/ui/project-library/ProjectLibraryCard";
+import { ProjectLibraryCard, ProjectCoverPreview } from "@shared/ui/project-library/cards";
 import { KnowledgeActionMenu, type TopbarAction } from "./KnowledgeActionMenu";
 import { KnowledgeCover } from "./KnowledgeCover";
-import { ProjectCoverPreview } from "@shared/ui/project-library/ProjectCoverPreview";
 import type { KnowledgeBase } from "./api";
 import "./knowledge-library-card.css";
 

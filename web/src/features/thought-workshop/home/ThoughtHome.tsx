@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, FolderOpen, Layers, Plus } from "lucide-react";
 import { listKnowledge, createKnowledge } from "../knowledgeApi";
 import { thoughtKeys } from "../queryKeys";
 import { relativeTime } from "@shared/lib/date";
-import { ProjectCoverPreview } from "@shared/ui/project-library/ProjectCoverPreview";
+import { ProjectCoverPreview } from "@shared/ui/project-library/cards";
 import { TextInputDialog } from "@fpl/controls";
 import "./home.css";
 import hero from "./assets/hero.png";

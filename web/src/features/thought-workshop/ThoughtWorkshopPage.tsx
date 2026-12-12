@@ -25,7 +25,7 @@ import { KnowledgeSections, type KnowledgeSection } from "./KnowledgeSections";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
 import { NoteReaderPane } from "./NoteReaderPane";
 import { useDocumentChrome } from "./document-layout/useDocumentChrome";
-import { ProjectLibraryCard } from "@shared/ui/project-library/ProjectLibraryCard";
+import { ProjectLibraryCard } from "@shared/ui/project-library/cards";
 import {
   deleteNote,
   downloadBackup,

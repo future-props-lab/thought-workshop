@@ -26,7 +26,7 @@ vi.mock("../src/features/thought-workshop/knowledgeApi", () => ({
 vi.mock("../src/features/thought-workshop/KnowledgeCover", () => ({
   KnowledgeCover: ({ fallback }: any) => fallback,
 }));
-vi.mock("../src/shared/ui/project-library/ProjectCoverPreview", () => ({
+vi.mock("../src/shared/ui/project-library/cards", () => ({
   ProjectCoverPreview: () => <span data-owner={useAccountId()} />,
 }));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
