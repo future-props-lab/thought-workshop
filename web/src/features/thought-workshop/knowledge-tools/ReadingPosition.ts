@@ -1,3 +1,6 @@
+import { getEditorSessionId, useEditorSave } from "@fpl/core-ui/lifecycle";
+import { APPLICATION_ID } from "@platform/api/studioAuth";
+import { ApiError } from "@platform/api/errors";
 import { useDocumentAccess } from "../DocumentAccess";
 import { useEffect, useRef } from "react";
 import {
@@ -6,6 +9,14 @@ import {
 } from "@platform/auth/AccountAccess";
 import { getReading, recordReading } from "./api";
 
+function reportFailure(error: unknown) {
+  // Never include the document title, text or the server response.
+  console.warn(
+    "阅读位置同步失败",
+    error instanceof ApiError ? error.status : "请求失败",
+  );
+}
+
 export function useReadingPosition(
   resourceId: string | undefined,
   title: string,
@@ -13,22 +24,31 @@ export function useReadingPosition(
   contentReady = true,
 ) {
   const access = useDocumentAccess();
-  const root = useRef<HTMLElement | null>(null),
-    user = useAccountId(),
-    workspace = useAccountId();
+  const root = useRef<HTMLElement | null>(null);
+  const user = useAccountId();
   const canReadAccount = useAccountPermission("content.read");
   const local =
     access.community ||
     (!!resourceId?.startsWith("official/") && !canReadAccount);
   const latest = useRef({ title, revision });
   latest.current = { title, revision };
-  const owner = useRef({ user, workspace, resourceId });
-  owner.current = { user, workspace, resourceId };
+  const owner = useRef({ user, resourceId, local });
+  owner.current = { user, resourceId, local };
+  const suspend = useRef<(() => void) | null>(null);
+  // During shutdown only document writes are admitted. Leave issued requests
+  // to the shared request tracker and retire optional work before acknowledging.
+  useEditorSave(
+    async () => suspend.current?.(),
+    !local && !!user && !!resourceId && contentReady,
+  );
   useEffect(() => {
-    if (!contentReady || !resourceId || !user || !workspace || !root.current)
-      return;
+    if (!contentReady || !resourceId || !user || !root.current) return;
     const key = local ? `fpl-reading:${user}:${resourceId}` : null;
     const element = root.current;
+    // A new provider remounts the reader; cleanup still sees the old props.
+    // Only the session that scheduled a remote write may send it.
+    const session = () => getEditorSessionId(APPLICATION_ID);
+    let scheduledBy = session();
     let scroller: HTMLElement | null = element;
     while (
       scroller &&
@@ -43,14 +63,15 @@ export function useReadingPosition(
       timer: number | undefined;
     const paragraphs = () =>
       Array.from(element.querySelectorAll<HTMLElement>("p,h1,h2,h3,h4,li"));
+    const current = () =>
+      active &&
+      owner.current.user === user &&
+      owner.current.resourceId === resourceId &&
+      owner.current.local === local &&
+      (local || !element.closest("[inert]"));
     const save = () => {
-      if (
-        !active ||
-        restoring ||
-        owner.current.user !== user ||
-        owner.current.workspace !== workspace ||
-        owner.current.resourceId !== resourceId
-      )
+      timer = undefined;
+      if (!current() || restoring || (!local && session() !== scheduledBy))
         return;
       const top =
         target === document.documentElement
@@ -75,74 +96,76 @@ export function useReadingPosition(
         }
       } else
         void recordReading(resourceId, latest.current.title, position).catch(
-          () => {},
+          reportFailure,
         );
     };
     const scroll = () => {
-      if (restoring) return;
+      if (restoring || !current()) return;
       clearTimeout(timer);
+      scheduledBy = session();
       timer = window.setTimeout(save, 1000);
     };
-    const restore = window.setTimeout(
-      () =>
-        void (
-          key
-            ? Promise.resolve().then(
-                () =>
-                  JSON.parse(localStorage.getItem(key) ?? "null") as Awaited<
-                    ReturnType<typeof getReading>
-                  >,
-              )
-            : getReading(resourceId)
-        )
-          .then((reading) => {
-            if (!active) return;
-            if (
-              reading &&
-              !location.hash &&
-              !new URLSearchParams(location.search).has("find")
-            ) {
-              const position = reading.position;
-              // The ratio preserves the offset inside long blocks on the same revision.
-              const sameRevision =
-                position?.note_revision != null &&
-                position.note_revision === latest.current.revision;
-              const anchor = sameRevision
-                ? undefined
-                : paragraphs().find(
-                    (node) =>
-                      !!position?.paragraph &&
-                      node.textContent?.slice(0, 240) === position.paragraph,
-                  );
-              if (anchor)
-                target.scrollTop +=
-                  anchor.getBoundingClientRect().top -
-                  (target === document.documentElement
-                    ? 0
-                    : target.getBoundingClientRect().top);
-              else
-                target.scrollTop =
-                  (position?.ratio ?? 0) *
-                  Math.max(0, target.scrollHeight - target.clientHeight);
-            }
-          })
-          .catch(() => {})
-          .finally(() => {
-            if (active) {
-              restoring = false;
-              save();
-              eventTarget.addEventListener("scroll", scroll, { passive: true });
-            }
-          }),
-      120,
-    );
-    return () => {
-      save();
-      active = false;
+    eventTarget.addEventListener("scroll", scroll, { passive: true });
+    const restore = window.setTimeout(async () => {
+      try {
+        if (!current()) return;
+        const reading = key
+          ? (JSON.parse(localStorage.getItem(key) ?? "null") as Awaited<
+              ReturnType<typeof getReading>
+            >)
+          : await getReading(resourceId);
+        if (!restoring || !current() || (!local && session() !== scheduledBy))
+          return;
+        if (
+          reading &&
+          !location.hash &&
+          !new URLSearchParams(location.search).has("find")
+        ) {
+          const position = reading.position;
+          // The ratio preserves the offset inside long blocks on the same revision.
+          const sameRevision =
+            position?.note_revision != null &&
+            position.note_revision === latest.current.revision;
+          const anchor = sameRevision
+            ? undefined
+            : paragraphs().find(
+                (node) =>
+                  !!position?.paragraph &&
+                  node.textContent?.slice(0, 240) === position.paragraph,
+              );
+          if (anchor)
+            target.scrollTop +=
+              anchor.getBoundingClientRect().top -
+              (target === document.documentElement
+                ? 0
+                : target.getBoundingClientRect().top);
+          else
+            target.scrollTop =
+              (position?.ratio ?? 0) *
+              Math.max(0, target.scrollHeight - target.clientHeight);
+        }
+        restoring = false;
+        save();
+      } catch (error) {
+        if (!key) reportFailure(error);
+      } finally {
+        restoring = false;
+      }
+    }, 120);
+    suspend.current = () => {
       clearTimeout(restore);
       clearTimeout(timer);
+      timer = undefined;
+      restoring = false;
+    };
+    return () => {
+      clearTimeout(timer);
+      if (local || timer !== undefined) save();
+      active = false;
+      suspend.current = null;
+      clearTimeout(restore);
       eventTarget.removeEventListener("scroll", scroll);
     };
-  }, [resourceId, user, workspace, contentReady, local]);
+  }, [resourceId, user, contentReady, local]);
   return root;
 }

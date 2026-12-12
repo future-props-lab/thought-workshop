@@ -1,3 +1,4 @@
+import { brandAsset } from "@platform/programAsset";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { ArrowLeft, BookOpen, Home, Search, Trash2, X } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode, type Ref } from "react";
@@ -77,7 +78,7 @@ export function KnowledgeSidebar({
         backSubtitle={inside ? undefined : "思绪工坊"}
         brand={
           <ResponsiveImage
-            src="/brand/thought-workshop-mark.png"
+            src={brandAsset}
             alt=""
             aria-hidden
             draggable={false}

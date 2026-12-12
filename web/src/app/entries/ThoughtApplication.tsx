@@ -8,10 +8,8 @@ import {
 } from "react";
 import { useStudioSession } from "@app/StudioAuthGate";
 import { WorkshopUtilities } from "@fpl/theme/workshop-utilities";
-import {
-  AmadeusPageProvider,
-  AmadeusWorkspace,
-} from "@features/amadeus/PageProvider";
+import { WorkshopAssistant } from "@fpl/assistant-runtime/workshop-entry";
+import * as assistantLayout from "@features/amadeus/PageProvider";
 import {
   useAccountId,
   useAccountPermission,
@@ -19,7 +17,6 @@ import {
 import type { KnowledgeSection } from "@features/thought-workshop/KnowledgeSections";
 import type { NavigationGuard } from "@features/thought-workshop/NoteEditorPane";
 import { THOUGHT_WORKSHOP_MODULE as thought } from "@features/thought-workshop/module";
-import { NavigationProtection } from "@fpl/navigation";
 import { useNavigationProtection } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
@@ -189,23 +186,15 @@ function ThoughtContent() {
 
 export default function ThoughtApplication() {
   const session = useStudioSession();
-  const assistantOnly = location.pathname.replace(/\/+$/, "") === "/amadeus";
   return (
-    <AmadeusPageProvider
-      key={session.me.user.id}
+    <WorkshopAssistant
+      layout={assistantLayout}
       session={session}
-      workspaceOnly={assistantOnly}
+      update={<ApplicationUpdate />}
     >
-      <NavigationProtection>
-        <ApplicationUpdate />
-        {assistantOnly ? (
-          <AmadeusWorkspace session={session} />
-        ) : (
-          <ApplicationPage>
-            <ThoughtContent />
-          </ApplicationPage>
-        )}
-      </NavigationProtection>
-    </AmadeusPageProvider>
+      <ApplicationPage>
+        <ThoughtContent />
+      </ApplicationPage>
+    </WorkshopAssistant>
   );
 }
