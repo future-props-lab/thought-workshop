@@ -36,7 +36,6 @@ import {
   type Note,
 } from "./api";
 import {
-  createKnowledge,
   createDocument,
   getDirectory,
   listKnowledge,
@@ -50,6 +49,7 @@ import { KnowledgeCover } from "./KnowledgeCover";
 import { KnowledgeLibraryCard } from "./KnowledgeLibraryCard";
 import { KnowledgeDocumentResults } from "./KnowledgeDocumentResults";
 import { DeleteDocumentDialog } from "./DeleteDocumentDialog";
+import { useKnowledgeCreate } from "./useKnowledgeCreate";
 import { KnowledgeTopbar } from "./KnowledgeTopbar";
 import { ArticleSyncPanel } from "./external-sync/ArticleSyncPanel";
 import { DiscoveryPanel } from "./knowledge-tools/DiscoveryPanel";
@@ -159,6 +159,10 @@ export function ThoughtWorkshopPage({
     refetchOnMount: "always",
     refetchOnWindowFocus: true,
   });
+  const creation = useKnowledgeCreate(
+    !projectId && page !== "thought-workshop-legacy" && canPublish ? accountId : null,
+    onNavigate,
+  );
   const directory = useQuery({
     retry: false,
     queryKey: thoughtKeys.directory(projectId || ""),
@@ -326,6 +330,7 @@ export function ThoughtWorkshopPage({
           "知识库及其内容将整体隐藏。恢复后保留原目录和文档回收站状态。",
         apply: async () => {
           await trashKnowledge(p);
+          creation.markRemoved(p.id);
           if (projectId) {
             registerNavigationGuard(null);
             editorGuard.current = null;
@@ -553,7 +558,7 @@ export function ThoughtWorkshopPage({
           }
           documentToolsRef={documentUI.toolsRef}
           noteMode={noteMode}
-          busy={busy}
+          busy={busy || creation.pending}
           projectTitle={project?.title}
           libraryTitle={
             !projectId && page !== "thought-workshop-legacy"
@@ -589,15 +594,7 @@ export function ThoughtWorkshopPage({
           onTemplates={() => guarded(() => setTemplatesOpen(true))}
           onCreateDocument={(kind) => void create(null, kind)}
           onBackup={() => void backup()}
-          onCreateKnowledge={() =>
-            setInput({
-              title: "创建知识库",
-              apply: async (title) => {
-                const created = await createKnowledge(title);
-                onNavigate(created.id);
-              },
-            })
-          }
+          onCreateKnowledge={creation.start}
           onNoteAction={noteMoreAction}
           onProjectAction={(value) =>
             project ? projectAction(value, project) : undefined
@@ -628,6 +625,7 @@ export function ThoughtWorkshopPage({
         )}
         {!projectId && page !== "thought-workshop-legacy" ? (
           <section className="knowledge-library">
+            {creation.feedback}
             <div
               className={trash ? "knowledge-cards" : "knowledge-library-grid"}
             >

@@ -253,7 +253,7 @@ func TestKnownImportCommitResumesAfterFileOrBusinessPublicationFailure(t *testin
 			t.Fatal("known commit converted to abort", state, err)
 		}
 		if failBusiness {
-			if _, err := store.CreateKnowledge(ctx, "owner", "while-pending", knowledgeInput(t, "Blocked"), Author{}); err == nil {
+			if _, err := store.CreateKnowledge(ctx, "owner", "while-pending", knowledgeInput(t, "Blocked"), Author{}, context.Context.Err); err == nil {
 				t.Fatal("new write bypassed a pending commit")
 			}
 			if _, err := db.Exec("DROP TRIGGER injected_import_publish"); err != nil {

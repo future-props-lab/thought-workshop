@@ -70,10 +70,21 @@ func performWithReceipt[T any](ctx context.Context, s *Store, scope operations.S
 // authority check after reference preparation. The write callback must recheck
 // local versions, and must not perform external calls inside its transaction.
 func performBeforeWrite[T any](ctx context.Context, s *Store, scope operations.Scope, changes []referenceOutcome, beforeWrite func(context.Context) error, write func(*sql.Tx) (T, error), eraseResult bool) (result T, err error) {
+	checks := transactionChecks[T]{beforeWrite: beforeWrite, read: func(q operations.Query) (T, bool, error) { return replay[T](ctx, q, scope) }}
+	return performChecked(ctx, s, scope, changes, checks, write, eraseResult)
+}
+
+type transactionChecks[T any] struct {
+	read         func(operations.Query) (T, bool, error)
+	beforeWrite  func(context.Context) error
+	beforeCommit func(context.Context) error
+}
+
+func performChecked[T any](ctx context.Context, s *Store, scope operations.Scope, changes []referenceOutcome, checks transactionChecks[T], write func(*sql.Tx) (T, error), eraseResult bool) (result T, err error) {
 	if s.References == nil {
 		return result, fault.New(503, "thought_retention_unavailable", "素材引用协调器尚未连接")
 	}
-	if saved, found, err := replay[T](ctx, s.db, scope); found || err != nil {
+	if saved, found, err := checks.read(s.db); found || err != nil {
 		return saved, err
 	}
 	if err := operations.Reserve(ctx, s.db, scope); err != nil {
@@ -89,14 +100,14 @@ func performBeforeWrite[T any](ctx context.Context, s *Store, scope operations.S
 			return result, err
 		}
 	}
-	if beforeWrite != nil {
-		if err := beforeWrite(ctx); err != nil {
+	if checks.beforeWrite != nil {
+		if err := checks.beforeWrite(ctx); err != nil {
 			s.abort(ctx, prepared, err)
 			return result, err
 		}
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
-		if saved, found, err := replay[T](ctx, tx, scope); found || err != nil {
+		if saved, found, err := checks.read(tx); found || err != nil {
 			result = saved
 			return err
 		}
@@ -111,12 +122,21 @@ func performBeforeWrite[T any](ctx context.Context, s *Store, scope operations.S
 			}
 		}
 		if eraseResult {
-			return operations.RecordErased(ctx, tx, scope)
+			err = operations.RecordErased(ctx, tx, scope)
+		} else {
+			err = operations.Record(ctx, tx, scope, result)
 		}
-		return operations.Record(ctx, tx, scope, result)
+		if err == nil && checks.beforeCommit != nil {
+			return checks.beforeCommit(ctx)
+		}
+		return err
 	})
 	if err != nil {
 		s.abort(ctx, prepared, err)
+		if checks.beforeCommit != nil {
+			var zero T
+			result = zero
+		}
 		return result, err
 	}
 	for _, p := range prepared {

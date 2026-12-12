@@ -185,7 +185,7 @@ export function KnowledgeTopbar({
   onCreateDocument: (kind?: "note" | "multitable") => void;
   onTemplates?: () => void;
   onBackup: () => void;
-  onCreateKnowledge: () => void;
+  onCreateKnowledge?: () => void;
   onNoteAction: (value: string) => void;
   onProjectAction: (value: string) => void;
   documentToolsRef?: Ref<HTMLDivElement>;
@@ -228,7 +228,7 @@ export function KnowledgeTopbar({
       />
       <button
         className="btn primary"
-        disabled={busy}
+        disabled={busy || !onCreateKnowledge}
         onClick={onCreateKnowledge}
       >
         <Plus size={16} aria-hidden="true" />

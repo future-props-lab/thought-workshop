@@ -8367,6 +8367,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/app/file-projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the active projects visible to the current account */
+        get: operations["list_file_projects_v1_app_file_projects_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/app/file-projects/{project}/references": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List distinct file identifiers referenced by the current project */
+        get: operations["file_project_references_v1_app_file_projects__project__references_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -24390,8 +24424,86 @@ export interface components {
             /** Width */
             width?: number | null;
         };
+        ProjectAccessProblem: {
+            code: string;
+            detail: string;
+            status?: number;
+        };
+        ProjectWriteProblem: {
+            code: string;
+            detail: string;
+            status: number;
+            expected_revision?: number;
+            current_revision?: number;
+            current?: unknown;
+        };
+        FileProjectSummary: {
+            id: string;
+            title: string;
+        };
+        FileProjectList: {
+            items: components["schemas"]["FileProjectSummary"][];
+        };
+        FileProjectReferences: {
+            asset_ids: string[];
+        };
     };
-    responses: never;
+    responses: {
+        /** @description The current session is unavailable or expired. */
+        ProjectSessionRequired: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ProjectAccessProblem"];
+            };
+        };
+        /** @description This account cannot perform the requested operation. */
+        ProjectWriteForbidden: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ProjectAccessProblem"];
+            };
+        };
+        /** @description The knowledge base is in the trash. Restore it before opening it again. */
+        ProjectResourceNotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ProjectWriteProblem"];
+            };
+        };
+        /** @description The expected revision or operation input changed. Check the current state before retrying. */
+        ProjectWriteConflict: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ProjectWriteProblem"];
+            };
+        };
+        /** @description The original creation result has expired. Check the current resource list before starting a new creation. */
+        ProjectReceiptGone: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ProjectWriteProblem"];
+            };
+        };
+        /** @description The write or its receipt could not be confirmed. Check the current state before retrying. */
+        ProjectWriteUnavailable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ProjectWriteProblem"];
+            };
+        };
+    };
     parameters: never;
     requestBodies: never;
     headers: never;
@@ -38799,7 +38911,10 @@ export interface operations {
     create_knowledge_base_v1_thought_workshop_knowledge_bases_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description Supply one identifier per operation. After a lost response, reuse the original identifier and input. Read the latest state after a replay. */
+                "X-FPL-Operation-ID"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -38812,21 +38927,29 @@ export interface operations {
             /** @description Successful Response */
             200: {
                 headers: {
+                    /** @description The identifier used for this operation. */
+                    "X-FPL-Operation-ID"?: string;
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": components["schemas"]["KnowledgeBaseOut"];
                 };
             };
-            /** @description Validation Error */
+            401: components["responses"]["ProjectSessionRequired"];
+            403: components["responses"]["ProjectWriteForbidden"];
+            404: components["responses"]["ProjectResourceNotFound"];
+            409: components["responses"]["ProjectWriteConflict"];
+            410: components["responses"]["ProjectReceiptGone"];
+            /** @description The request is invalid. */
             422: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["HTTPValidationError"] | components["schemas"]["ProjectWriteProblem"];
                 };
             };
+            503: components["responses"]["ProjectWriteUnavailable"];
         };
     };
     knowledge_base_v1_thought_workshop_knowledge_bases__project_id__get: {
@@ -44330,6 +44453,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_file_projects_v1_app_file_projects_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List the active projects visible to the current account */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileProjectList"];
+                };
+            };
+            401: components["responses"]["ProjectSessionRequired"];
+            /** @description This account cannot read this collection. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectAccessProblem"];
+                };
+            };
+            /** @description The project directory or asset service is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectAccessProblem"];
+                };
+            };
+        };
+    };
+    file_project_references_v1_app_file_projects__project__references_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List distinct file identifiers referenced by the current project */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileProjectReferences"];
+                };
+            };
+            401: components["responses"]["ProjectSessionRequired"];
+            /** @description This account cannot read this collection. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectAccessProblem"];
+                };
+            };
+            /** @description The active project or a referenced asset is unavailable to this account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectAccessProblem"];
+                };
+            };
+            /** @description The stored project cannot be read as a current document. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectAccessProblem"];
+                };
+            };
+            /** @description The project directory or asset service is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectAccessProblem"];
                 };
             };
         };

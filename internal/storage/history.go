@@ -157,8 +157,7 @@ func appendHistory(ctx context.Context, tx *sql.Tx, note Note, doc document.Docu
 		name = "未知编辑者"
 	}
 	name = prefix(name, 120)
-	_, err = tx.ExecContext(ctx, "INSERT INTO thought_note_history(id,note_id,revision,title,document,schema_version,tags,author_id,author_name,source,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", id, note.ID, note.Revision, note.Title, string(note.Document), note.SchemaVersion, string(tags), authorID, name, source, now())
-	if err != nil {
+	if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_note_history(id,note_id,revision,title,document,schema_version,tags,author_id,author_name,source,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", id, note.ID, note.Revision, note.Title, string(note.Document), note.SchemaVersion, string(tags), authorID, name, source, now())); err != nil {
 		return err
 	}
 	for _, asset := range fileIDs(doc) {

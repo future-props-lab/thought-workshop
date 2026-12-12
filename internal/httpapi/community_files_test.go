@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -32,9 +33,11 @@ import (
 )
 
 type communityMediaAuthority struct {
-	revoked bool
-	checks  int
-	account string
+	blocked  atomic.Bool
+	revoked  bool
+	revokeAt int
+	checks   int
+	account  string
 }
 
 func (a *communityMediaAuthority) id() string {
@@ -50,7 +53,7 @@ func (a *communityMediaAuthority) Exchange(context.Context, string) (client.Cred
 }
 func (a *communityMediaAuthority) Introspect(context.Context, string) (client.Session, error) {
 	a.checks++
-	if a.revoked {
+	if a.blocked.Load() || a.revoked || a.checks == a.revokeAt {
 		return client.Session{}, &client.Error{Status: 401, Code: "unauthorized", Detail: "reader revoked"}
 	}
 	return client.Session{Account: protocol.Account{ID: a.id(), Role: "user", Active: true}, ID: "reader-browser", Expires: time.Now().Add(time.Hour).Unix()}, nil
@@ -162,7 +165,7 @@ func communityMediaFixture(t *testing.T, renderer *mediarender.Renderer, svg boo
 	if err != nil {
 		t.Fatal(err)
 	}
-	base, err := store.CreateKnowledge(ctx, "owner", "media-library", body, storage.Author{})
+	base, err := store.CreateKnowledge(ctx, "owner", "media-library", body, storage.Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

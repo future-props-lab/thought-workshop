@@ -28,7 +28,7 @@ func TestCommunityEmbeddedTableRequiresIndependentTargetArticleGrant(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
-	parentBase, err := store.CreateKnowledge(ctx, "owner", "parent-library", libraryBody, Author{})
+	parentBase, err := store.CreateKnowledge(ctx, "owner", "parent-library", libraryBody, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -29,10 +29,22 @@ export const getDirectory = async (id: string, signal?: AbortSignal) =>
       ),
     signal,
   );
-export const createKnowledge = async (title: string) =>
+export const getKnowledge = (id: string, signal?: AbortSignal) =>
+  read(
+    async (signal) =>
+      unwrap(
+        await api.GET("/v1/thought-workshop/knowledge-bases/{project_id}", {
+          params: { path: { project_id: id } },
+          signal,
+        }),
+      ),
+    signal,
+  );
+export const createKnowledge = async (title: string, operationId?: string) =>
   unwrap(
     await api.POST("/v1/thought-workshop/knowledge-bases", {
       body: { title, description: "" },
+      headers: operationId ? { "X-FPL-Operation-ID": operationId } : undefined,
     }),
   );
 export const updateKnowledge = async (

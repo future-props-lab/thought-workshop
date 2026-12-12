@@ -10,7 +10,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func (s *Store) CreateKnowledge(ctx context.Context, owner, request string, body document.KnowledgeInput, author Author) (KnowledgeBase, error) {
+func (s *Store) CreateKnowledge(ctx context.Context, owner, request string, body document.KnowledgeInput, author Author, refresh func(context.Context) error) (KnowledgeBase, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return KnowledgeBase{}, err
@@ -21,20 +21,27 @@ func (s *Store) CreateKnowledge(ctx context.Context, owner, request string, body
 		return KnowledgeBase{}, err
 	}
 	id := uuid.NewSHA1(uuid.NameSpaceURL, []byte("thought-knowledge-create\x00"+owner+"\x00"+request)).String()
-	home := uuid.NewSHA1(uuid.NameSpaceURL, []byte("thought-knowledge-home\x00"+id)).String()
+	home := knowledgeHomeID(id)
 	scope := operations.Scope{Owner: owner, Kind: "thought-knowledge-create", Resource: id, Request: request, Fingerprint: hash}
-	if result, found, err := replay[KnowledgeBase](ctx, s.db, scope); found || err != nil {
+	read := operations.AuthorizedReplay(ctx, scope, refresh, replayKnowledgeCreation)
+	if result, found, err := read(s.db); found || err != nil {
 		return result, err
+	}
+	if err := refresh(ctx); err != nil {
+		return KnowledgeBase{}, err
 	}
 	cover, err := s.cover(ctx, owner, body.CoverID)
 	if err != nil {
 		return KnowledgeBase{}, err
 	}
 	changes := []referenceOutcome{{Kind: "knowledge-base", ID: id, Expected: -1, Revision: 0, Assets: cover}, {Kind: "note", ID: home, Expected: -1, Revision: 0, Assets: []string{}}}
-	return perform(ctx, s, scope, changes, func(tx *sql.Tx) (KnowledgeBase, error) {
+	checks := transactionChecks[KnowledgeBase]{read: read, beforeCommit: refresh}
+	return performChecked(ctx, s, scope, changes, checks, func(tx *sql.Tx) (KnowledgeBase, error) {
+		if err := refresh(ctx); err != nil {
+			return KnowledgeBase{}, err
+		}
 		stamp := now()
-		_, err := tx.ExecContext(ctx, "INSERT INTO thought_knowledge_bases(id,owner_user_id,title,description,cover_asset_id,home_note_id,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,0,?,?)", id, owner, body.Title, body.Description, body.CoverID, home, stamp, stamp)
-		if err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_knowledge_bases(id,owner_user_id,title,description,cover_asset_id,home_note_id,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,0,?,?)", id, owner, body.Title, body.Description, body.CoverID, home, stamp, stamp)); err != nil {
 			return KnowledgeBase{}, err
 		}
 		doc := document.Empty()
@@ -42,8 +49,7 @@ func (s *Store) CreateKnowledge(ctx context.Context, owner, request string, body
 		if err != nil {
 			return KnowledgeBase{}, err
 		}
-		_, err = tx.ExecContext(ctx, "INSERT INTO thought_notes(id,owner_user_id,knowledge_base_id,position,is_home,title,kind,document,schema_version,search_text,tags,pinned,favorite,revision,created_at,updated_at) VALUES(?,?,?,0,1,'首页','note',?,2,'','[]',0,0,0,?,?)", home, owner, id, string(raw), stamp, stamp)
-		if err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_notes(id,owner_user_id,knowledge_base_id,position,is_home,title,kind,document,schema_version,search_text,tags,pinned,favorite,revision,created_at,updated_at) VALUES(?,?,?,0,1,'首页','note',?,2,'','[]',0,0,0,?,?)", home, owner, id, string(raw), stamp, stamp)); err != nil {
 			return KnowledgeBase{}, err
 		}
 		note, _, err := loadNote(ctx, tx, owner, home)
@@ -54,7 +60,36 @@ func (s *Store) CreateKnowledge(ctx context.Context, owner, request string, body
 			return KnowledgeBase{}, err
 		}
 		return loadKnowledge(ctx, tx, owner, id, false)
-	})
+	}, false)
+}
+
+func knowledgeHomeID(id string) string {
+	return uuid.NewSHA1(uuid.NameSpaceURL, []byte("thought-knowledge-home\x00"+id)).String()
+}
+
+// A knowledge base in the trash can still be restored. Keep its original
+// receipt and fingerprint, but do not publish it as an active project.
+func replayKnowledgeCreation(ctx context.Context, q operations.Query, scope operations.Scope) (KnowledgeBase, bool, error) {
+	saved, found, err := replay[KnowledgeBase](ctx, q, scope)
+	if err != nil || !found {
+		return KnowledgeBase{}, found, err
+	}
+	home := knowledgeHomeID(scope.Resource)
+	if saved.ID != scope.Resource || saved.HomeID != home {
+		return KnowledgeBase{}, false, fault.New(503, "invalid_creation_receipt", "知识库创建回执不匹配")
+	}
+	var deleted sql.NullString
+	err = q.QueryRowContext(ctx, "SELECT deleted_at FROM thought_knowledge_bases WHERE owner_user_id=? AND id=?", scope.Owner, scope.Resource).Scan(&deleted)
+	if err == sql.ErrNoRows {
+		return KnowledgeBase{}, false, fault.New(404, "not_found", "知识库不存在")
+	}
+	if err != nil {
+		return KnowledgeBase{}, false, err
+	}
+	if deleted.Valid {
+		return KnowledgeBase{}, false, fault.New(404, "knowledge_base_trashed", "知识库已移至回收站，可恢复后打开")
+	}
+	return saved, true, nil
 }
 func reserveKnowledge(ctx context.Context, tx *sql.Tx, owner, id string, expected int64, includeDeleted bool) (KnowledgeBase, error) {
 	current, err := loadKnowledge(ctx, tx, owner, id, includeDeleted)

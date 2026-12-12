@@ -1,8 +1,10 @@
 package httpapi
 
 import (
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/thought-workshop/internal/document"
+	"github.com/google/uuid"
 	"net/http"
 )
 
@@ -37,9 +39,15 @@ func (a Thought) installKnowledge(mux *http.ServeMux) {
 		if err != nil {
 			return err
 		}
-		request := operation(r)
+		request, err := operations.ProjectRequestID(r.Header)
+		if err != nil {
+			return err
+		}
+		if request == "" {
+			request = uuid.NewString()
+		}
 		w.Header().Set("X-FPL-Operation-ID", request)
-		result, err := a.Store.CreateKnowledge(r.Context(), p.OwnerID, request, body, author(p))
+		result, err := a.Store.CreateKnowledge(r.Context(), p.OwnerID, request, body, author(p), p.Refresh)
 		if err != nil {
 			return err
 		}

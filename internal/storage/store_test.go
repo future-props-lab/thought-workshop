@@ -51,7 +51,7 @@ func knowledge(t *testing.T, store *Store) KnowledgeBase {
 	if err != nil {
 		t.Fatal(err)
 	}
-	result, err := store.CreateKnowledge(context.Background(), "owner", "library-once", body, Author{ID: "actor", Name: "Synthetic author"})
+	result, err := store.CreateKnowledge(context.Background(), "owner", "library-once", body, Author{ID: "actor", Name: "Synthetic author"}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -90,7 +90,7 @@ func TestKnowledgeCreationReplaysOnceAndPreservesHomeHistory(t *testing.T) {
 	ids := make(chan string, 12)
 	for range 12 {
 		group.Go(func() {
-			result, err := store.CreateKnowledge(ctx, "owner", "once", body, Author{ID: "actor", Name: "Synthetic author"})
+			result, err := store.CreateKnowledge(ctx, "owner", "once", body, Author{ID: "actor", Name: "Synthetic author"}, context.Context.Err)
 			if err != nil {
 				t.Error(err)
 				return

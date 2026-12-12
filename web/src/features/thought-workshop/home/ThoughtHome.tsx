@@ -1,9 +1,12 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  ProjectCreateRecovery,
+  useProjectHome,
+} from "@fpl/project-library/management";
 import { WorkshopHomeFrame, type CoreHomeProps } from "@fpl/core-ui";
 import { AccountAccessProvider } from "@platform/auth/AccountAccess";
 import { ArrowRight, BookOpen, FolderOpen, Layers, Plus } from "lucide-react";
-import { listKnowledge, createKnowledge } from "../knowledgeApi";
+import { listKnowledge, createKnowledge, getKnowledge } from "../knowledgeApi";
 import { thoughtKeys } from "../queryKeys";
 import { relativeTime } from "@shared/lib/date";
 import { ProjectCoverPreview } from "@shared/ui/project-library/cards";
@@ -12,29 +15,35 @@ import "./home.css";
 import hero from "./assets/hero.png";
 import { KnowledgeCover } from "../KnowledgeCover";
 
-function HomeContent({ mascot, account }: CoreHomeProps) {
-  const writable = account.permissions.includes("content.write");
-  const client = useQueryClient();
+function HomeContent({
+  mascot,
+  account,
+  writable,
+}: CoreHomeProps & { writable: boolean }) {
   const [error, setError] = useState("");
   const [dialog, setDialog] = useState(false);
-  const projects = useQuery({
+  const { projects, create } = useProjectHome({
+    owner: account.id,
+    enabled: writable,
     queryKey: thoughtKeys.projects("", false),
-    queryFn: ({ signal }) => listKnowledge("", false, signal),
-    refetchOnMount: "always",
-  });
-  const create = useMutation({
-    mutationFn: (value: string) => createKnowledge(value.trim()),
-    onSuccess: (project) => {
-      void client.invalidateQueries({
-        queryKey: thoughtKeys.projects("", false),
-      });
-      window.location.assign(
-        `/apps/thought-workshop/knowledge-bases/${encodeURIComponent(project.id)}`,
-      );
+    listProjects: (signal) => listKnowledge("", false, signal),
+    prepare: (value: string, operationId: string) => {
+      const name = value.trim();
+      return () => createKnowledge(name, operationId);
     },
+    reload: (id) => getKnowledge(id),
+    onOpen: (id) =>
+      window.location.assign(
+        `/apps/thought-workshop/knowledge-bases/${encodeURIComponent(id)}`,
+      ),
     onError: (error) =>
       setError(error instanceof Error ? error.message : "创建失败，请重试。"),
+    onUnconfirmed: () => {
+      setDialog(false);
+      setError("");
+    },
   });
+  const blocked = create.isPending || create.needsReview;
   const recent = [...(projects.data ?? [])]
     .sort(
       (a, b) =>
@@ -73,6 +82,7 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
         secondaryAction={
           writable && (
             <button
+              disabled={blocked}
               onClick={() => {
                 setError("");
                 setDialog(true);
@@ -85,6 +95,7 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
         illustration={{ src: hero, alt: "思绪工坊的创作场景插画" }}
         mascot={mascot}
       >
+        <ProjectCreateRecovery create={create} />
         {error && !dialog && (
           <p className="workshop-home-frame__notice" role="alert">
             {error}
@@ -205,26 +216,30 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
         confirmLabel="创建并打开"
         maxLength={120}
         pending={create.isPending}
-        confirmDisabled={create.isPending}
+        confirmDisabled={blocked}
         error={error}
         onCancel={() => {
-          if (!create.isPending) setDialog(false);
+          if (!create.running()) setDialog(false);
         }}
         onConfirm={(value) => {
-          if (writable && value.trim() && !create.isPending)
-            create.mutate(value);
+          if (writable && value.trim() && !blocked) create.mutate(value);
         }}
       />
     </>
   );
 }
 export default function ThoughtHome(props: CoreHomeProps) {
+  const writable = props.account.permissions.includes("content.write");
   return (
     <AccountAccessProvider
       userId={props.account.id}
       permissions={props.account.permissions}
     >
-      <HomeContent {...props} />
+      <HomeContent
+        key={`${props.account.id}:${writable}`}
+        {...props}
+        writable={writable}
+      />
     </AccountAccessProvider>
   );
 }
