@@ -3,4 +3,5 @@ import { resolve } from "node:path";
 
 await buildWorkshopWeb(resolve(import.meta.dirname, ".."), {
   local: process.argv.includes("--local"),
+  brand: { mark: "thought-workshop-mark.png" },
 });

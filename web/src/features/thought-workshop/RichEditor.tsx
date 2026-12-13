@@ -362,6 +362,75 @@ export function RichEditor({
   if (!editor) return <LoadingState label="编辑器加载中…" variant="region" />;
   const link = () =>
     setDialog({ kind: "link", value: editor.getAttributes("link").href || "" });
+  const tools = (
+    <div className="thought-tools">
+      <button
+        className="btn small"
+        aria-label="文内查找"
+        onClick={() => setFind("find")}
+      >
+        <Search size={15} aria-hidden />
+        查找
+      </button>
+      {!readOnly && (
+        <ProductFilePicker
+          key={readingId}
+          projectId={libraryId || undefined}
+          accept={"image/*," + attachmentAccept}
+          multiple
+          onSelect={async (items, signal, readFile) => {
+            for (const item of items) {
+              signal.throwIfAborted();
+              if (item.source === "core") {
+                const file = await readFile(item);
+                signal.throwIfAborted();
+                uploadRef.current([file], editor.state.selection.from);
+              } else
+                editor.commands.insertContent(
+                  item.kind === "image"
+                    ? {
+                        type: "image",
+                        attrs: {
+                          assetId: item.id,
+                          alt: item.name,
+                          width: 480,
+                        },
+                      }
+                    : {
+                        type: "attachment",
+                        attrs: {
+                          assetId: item.id,
+                          filename: item.name,
+                          mimeType: item.mimeType,
+                          byteSize: item.size,
+                        },
+                      },
+                );
+            }
+          }}
+        />
+      )}
+      {!readOnly && (
+        <KnowledgeActionMenu
+          ariaLabel="正文工具"
+          groups={[
+            [
+              { value: "replace", label: "查找替换", icon: TextSearch },
+              { value: "reference", label: "引用文档", icon: Link2 },
+            ],
+          ]}
+          onAction={(value) =>
+            value === "replace"
+              ? setFind("replace")
+              : setReferenceRange({
+                  from: editor.state.selection.from,
+                  to: editor.state.selection.to,
+                })
+          }
+        />
+      )}
+    </div>
+  );
   return (
     <div
       ref={(node) => {
@@ -389,144 +458,10 @@ export function RichEditor({
           title={outlineTitle}
           chrome={documentChrome}
           onDockChange={setOutlineDocked}
-          tools={
-            <div className="thought-tools">
-              <button
-                className="btn small"
-                aria-label="文内查找"
-                onClick={() => setFind("find")}
-              >
-                <Search size={15} aria-hidden />
-                查找
-              </button>
-              {!readOnly && (
-                <ProductFilePicker
-                  key={readingId}
-                  projectId={libraryId || undefined}
-                  accept={"image/*," + attachmentAccept}
-                  multiple
-                  onSelect={async (items, signal, readFile) => {
-                    for (const item of items) {
-                      signal.throwIfAborted();
-                      if (item.source === "core") {
-                        const file = await readFile(item);
-                        signal.throwIfAborted();
-                        uploadRef.current([file], editor.state.selection.from);
-                      } else
-                        editor.commands.insertContent(
-                          item.kind === "image"
-                            ? {
-                                type: "image",
-                                attrs: {
-                                  assetId: item.id,
-                                  alt: item.name,
-                                  width: 480,
-                                },
-                              }
-                            : {
-                                type: "attachment",
-                                attrs: {
-                                  assetId: item.id,
-                                  filename: item.name,
-                                  mimeType: item.mimeType,
-                                  byteSize: item.size,
-                                },
-                              },
-                        );
-                    }
-                  }}
-                />
-              )}
-              {!readOnly && (
-                <KnowledgeActionMenu
-                  ariaLabel="正文工具"
-                  groups={[
-                    [
-                      { value: "replace", label: "查找替换", icon: TextSearch },
-                      { value: "reference", label: "引用文档", icon: Link2 },
-                    ],
-                  ]}
-                  onAction={(value) =>
-                    value === "replace"
-                      ? setFind("replace")
-                      : setReferenceRange({
-                          from: editor.state.selection.from,
-                          to: editor.state.selection.to,
-                        })
-                  }
-                />
-              )}
-            </div>
-          }
+          tools={tools}
         />
       ) : (
-        <div className="thought-tools">
-          <button
-            className="btn small"
-            aria-label="文内查找"
-            onClick={() => setFind("find")}
-          >
-            <Search size={15} aria-hidden />
-            查找
-          </button>
-          {!readOnly && (
-            <ProductFilePicker
-              key={readingId}
-              projectId={libraryId || undefined}
-              accept={"image/*," + attachmentAccept}
-              multiple
-              onSelect={async (items, signal, readFile) => {
-                for (const item of items) {
-                  signal.throwIfAborted();
-                  if (item.source === "core") {
-                    const file = await readFile(item);
-                    signal.throwIfAborted();
-                    uploadRef.current([file], editor.state.selection.from);
-                  } else
-                    editor.commands.insertContent(
-                      item.kind === "image"
-                        ? {
-                            type: "image",
-                            attrs: {
-                              assetId: item.id,
-                              alt: item.name,
-                              width: 480,
-                            },
-                          }
-                        : {
-                            type: "attachment",
-                            attrs: {
-                              assetId: item.id,
-                              filename: item.name,
-                              mimeType: item.mimeType,
-                              byteSize: item.size,
-                            },
-                          },
-                    );
-                }
-              }}
-            />
-          )}
-          {!readOnly && (
-            <KnowledgeActionMenu
-              ariaLabel="正文工具"
-              groups={[
-                [
-                  { value: "replace", label: "查找替换", icon: TextSearch },
-                  { value: "reference", label: "引用文档", icon: Link2 },
-                ],
-              ]}
-              onAction={(value) =>
-                value === "replace"
-                  ? setFind("replace")
-                  : setReferenceRange({
-                      from: editor.state.selection.from,
-                      to: editor.state.selection.to,
-                    })
-              }
-            />
-          )}
-        </div>
+        tools
       )}
       {find && (
         <FindPanel
