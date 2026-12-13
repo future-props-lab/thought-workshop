@@ -4,11 +4,13 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+
 	"slices"
 	"strings"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/thought-workshop/internal/multitable"
 	"github.com/google/uuid"
 )
@@ -336,15 +338,8 @@ func (s *Store) commitTablesGuarded(ctx context.Context, scope operations.Scope,
 			return result, err
 		}
 		update, err := tx.ExecContext(ctx, "UPDATE thought_notes SET revision=revision+1,updated_at=?,search_text=? WHERE id=? AND owner_user_id=? AND revision=? AND deleted_at IS NULL", now(), tableSearchText(after), note.ID, scope.Owner, note.Revision)
-		if err != nil {
+		if err := sqlite.RequireOne(update, err, fault.New(409, "revision_conflict", "表格已被修改")); err != nil {
 			return result, err
-		}
-		count, err := update.RowsAffected()
-		if err != nil {
-			return result, err
-		}
-		if count != 1 {
-			return result, fault.New(409, "revision_conflict", "表格已被修改")
 		}
 		if err := persistTableState(ctx, tx, note.ID, before, after); err != nil {
 			return result, err

@@ -6,6 +6,7 @@ import (
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 	"github.com/google/uuid"
 )
@@ -114,15 +115,8 @@ func reserveKnowledge(ctx context.Context, tx *sql.Tx, owner, id string, expecte
 		return current, fault.Revision(expected, current.Revision, current)
 	}
 	changed, err := tx.ExecContext(ctx, "UPDATE thought_knowledge_bases SET revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=?", now(), owner, id, expected)
-	if err != nil {
+	if err := sqlite.RequireOne(changed, err, fault.New(409, "revision_conflict", "知识库目录已更新")); err != nil {
 		return current, err
-	}
-	count, err := changed.RowsAffected()
-	if err != nil {
-		return current, err
-	}
-	if count != 1 {
-		return current, fault.New(409, "revision_conflict", "知识库目录已更新")
 	}
 	return loadKnowledge(ctx, tx, owner, id, includeDeleted)
 }
