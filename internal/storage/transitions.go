@@ -6,6 +6,7 @@ import (
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 )
 
 func (s *Store) TransitionKnowledge(ctx context.Context, owner, id, request string, expected int64, restore bool, refresh func(context.Context) error) (KnowledgeBase, error) {
@@ -182,21 +183,7 @@ func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, e
 		}
 		targets := []string{id}
 		if cascade {
-			rows, err := tx.QueryContext(ctx, `WITH RECURSIVE tree(id) AS (SELECT ? UNION SELECT n.id FROM thought_notes n JOIN tree t ON n.parent_id=t.id WHERE n.owner_user_id=? AND n.knowledge_base_id=? AND n.is_home=0 AND n.deleted_at IS NULL) SELECT id FROM tree`, id, owner, fresh.KnowledgeID)
-			if err != nil {
-				return Note{}, err
-			}
-			targets = []string{}
-			for rows.Next() {
-				var child string
-				if err := rows.Scan(&child); err != nil {
-					rows.Close()
-					return Note{}, err
-				}
-				targets = append(targets, child)
-			}
-			err = rows.Err()
-			rows.Close()
+			targets, err = sqlite.Strings(ctx, tx, `WITH RECURSIVE tree(id) AS (SELECT ? UNION SELECT n.id FROM thought_notes n JOIN tree t ON n.parent_id=t.id WHERE n.owner_user_id=? AND n.knowledge_base_id=? AND n.is_home=0 AND n.deleted_at IS NULL) SELECT id FROM tree`, id, owner, fresh.KnowledgeID)
 			if err != nil {
 				return Note{}, err
 			}

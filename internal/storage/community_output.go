@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"slices"
 
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/thought-workshop/internal/community"
 )
 
@@ -180,21 +181,7 @@ func publicationConfig(ctx context.Context, q tableQuery, access CommunityAccess
 		return result, err
 	}
 	result.Publication = &output
-	rows, err := q.QueryContext(ctx, "SELECT n.id FROM thought_published_articles c JOIN thought_notes n ON n.id=c.note_id WHERE c.publication_id=? AND n.owner_user_id=? AND n.knowledge_base_id=? AND n.deleted_at IS NULL ORDER BY n.position,n.id", pub.ID, owner, knowledge)
-	if err != nil {
-		return result, err
-	}
-	ids := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return result, err
-		}
-		ids = append(ids, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	ids, err := sqlite.Strings(ctx, q, "SELECT n.id FROM thought_published_articles c JOIN thought_notes n ON n.id=c.note_id WHERE c.publication_id=? AND n.owner_user_id=? AND n.knowledge_base_id=? AND n.deleted_at IS NULL ORDER BY n.position,n.id", pub.ID, owner, knowledge)
 	if err != nil {
 		return result, err
 	}

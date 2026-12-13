@@ -55,21 +55,7 @@ func (s *Store) CommunityPublications(ctx context.Context, access CommunityAcces
 		}
 	}
 	pageArgs := append(slices.Clone(args), input.Limit, input.Offset)
-	rows, err := tx.QueryContext(ctx, `SELECT p.id FROM thought_publications p JOIN thought_knowledge_bases k ON k.id=p.knowledge_base_id AND k.owner_user_id=p.owner_user_id WHERE `+filter+` ORDER BY p.updated_at DESC,p.id LIMIT ? OFFSET ?`, pageArgs...)
-	if err != nil {
-		return result, err
-	}
-	ids := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return result, err
-		}
-		ids = append(ids, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	ids, err := sqlite.Strings(ctx, tx, `SELECT p.id FROM thought_publications p JOIN thought_knowledge_bases k ON k.id=p.knowledge_base_id AND k.owner_user_id=p.owner_user_id WHERE `+filter+` ORDER BY p.updated_at DESC,p.id LIMIT ? OFFSET ?`, pageArgs...)
 	if err != nil {
 		return result, err
 	}

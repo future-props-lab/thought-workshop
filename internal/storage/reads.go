@@ -11,6 +11,7 @@ import (
 
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 )
@@ -116,21 +117,7 @@ func (s *Store) KnowledgeBases(ctx context.Context, owner, term string, trash bo
 	if trash {
 		filter = "deleted_at IS NOT NULL"
 	}
-	rows, err := s.db.QueryContext(ctx, `SELECT id FROM thought_knowledge_bases WHERE owner_user_id=? AND `+filter+` AND title LIKE ? ESCAPE '\' ORDER BY updated_at DESC,id`, owner, literal(term))
-	if err != nil {
-		return result, err
-	}
-	ids := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return result, err
-		}
-		ids = append(ids, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	ids, err := sqlite.Strings(ctx, s.db, `SELECT id FROM thought_knowledge_bases WHERE owner_user_id=? AND `+filter+` AND title LIKE ? ESCAPE '\' ORDER BY updated_at DESC,id`, owner, literal(term))
 	if err != nil {
 		return result, err
 	}

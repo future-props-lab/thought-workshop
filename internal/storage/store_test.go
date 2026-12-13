@@ -19,12 +19,27 @@ import (
 
 func fixture(t *testing.T) (*Store, *sql.DB, *sql.DB) {
 	t.Helper()
-	ctx := context.Background()
-	root, _ := filepath.EvalSymlinks(t.TempDir())
-	os.Chmod(root, 0700)
-	if err := schema.Initialize(ctx, root); err != nil {
+	return openStorageFixture(t, newStorageRoot(t))
+}
+
+func newStorageRoot(t *testing.T) string {
+	t.Helper()
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
 		t.Fatal(err)
 	}
+	if err := os.Chmod(root, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := schema.Initialize(t.Context(), root); err != nil {
+		t.Fatal(err)
+	}
+	return root
+}
+
+func openStorageFixture(t *testing.T, root string) (*Store, *sql.DB, *sql.DB) {
+	t.Helper()
+	ctx := t.Context()
 	db, err := schema.Open(ctx, root, "thought")
 	if err != nil {
 		t.Fatal(err)

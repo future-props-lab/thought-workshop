@@ -318,6 +318,13 @@ func (s *Store) deliverThoughtImport(ctx context.Context, owner string, key asse
 	if state == "published" {
 		return result, nil
 	}
+	// A recovered plan already owns its reservation. After a restart the
+	// SQLite connection is new, and Reserve has not prepared its TEMP store.
+	if state == "commit" && plan.Protocol == 2 {
+		if err := operations.PrepareSession(ctx, s.db); err != nil {
+			return result, fault.New(503, "archive_pending", "归档已保存，等待业务发布")
+		}
+	}
 	if _, err := s.Assets.SettleThoughtArchive(ctx, owner, key, state == "commit", digest.String); err != nil {
 		return result, fault.New(503, "archive_pending", "归档已保存，等待素材结算")
 	}

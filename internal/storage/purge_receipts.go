@@ -5,6 +5,7 @@ import (
 	"database/sql"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 )
 
 func eraseNoteReceipts(ctx context.Context, tx *sql.Tx, current operations.Scope, knowledge string) error {
@@ -25,21 +26,7 @@ func eraseNoteReceipts(ctx context.Context, tx *sql.Tx, current operations.Scope
 	// Publication configuration receipts contain article titles. Erasing a
 	// document also invalidates these cached configurations, without changing
 	// the current permissions or another publication's stored facts.
-	rows, err := tx.QueryContext(ctx, "SELECT id FROM thought_publications WHERE owner_user_id=? AND knowledge_base_id=?", current.Owner, knowledge)
-	if err != nil {
-		return err
-	}
-	ids := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return err
-		}
-		ids = append(ids, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	ids, err := sqlite.Strings(ctx, tx, "SELECT id FROM thought_publications WHERE owner_user_id=? AND knowledge_base_id=?", current.Owner, knowledge)
 	if err != nil {
 		return err
 	}

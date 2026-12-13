@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/thought-workshop/internal/community"
 )
 
@@ -121,21 +122,7 @@ func articleRole(ctx context.Context, q query, pub publicationRow, actor communi
 }
 func visibleArticles(ctx context.Context, q tableQuery, pub publicationRow, actor community.Actor, term string) ([]publishedRow, error) {
 	result := []publishedRow{}
-	rows, err := q.QueryContext(ctx, `SELECT n.id FROM thought_notes n JOIN thought_published_articles c ON c.note_id=n.id AND c.publication_id=? LEFT JOIN thought_article_members m ON m.publication_id=c.publication_id AND m.note_id=c.note_id AND m.user_id=? WHERE n.owner_user_id=? AND n.knowledge_base_id=? AND n.deleted_at IS NULL AND c.active=1 AND (c.visibility='public' OR m.user_id IS NOT NULL OR ?=1) AND (n.title LIKE ? ESCAPE '/' OR n.search_text LIKE ? ESCAPE '/') ORDER BY n.position,n.id`, pub.ID, actor.UserID, pub.Owner, pub.Knowledge, actor.Owns(pub.Owner), searchLike(term), searchLike(term))
-	if err != nil {
-		return result, err
-	}
-	ids := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return result, err
-		}
-		ids = append(ids, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	ids, err := sqlite.Strings(ctx, q, `SELECT n.id FROM thought_notes n JOIN thought_published_articles c ON c.note_id=n.id AND c.publication_id=? LEFT JOIN thought_article_members m ON m.publication_id=c.publication_id AND m.note_id=c.note_id AND m.user_id=? WHERE n.owner_user_id=? AND n.knowledge_base_id=? AND n.deleted_at IS NULL AND c.active=1 AND (c.visibility='public' OR m.user_id IS NOT NULL OR ?=1) AND (n.title LIKE ? ESCAPE '/' OR n.search_text LIKE ? ESCAPE '/') ORDER BY n.position,n.id`, pub.ID, actor.UserID, pub.Owner, pub.Knowledge, actor.Owns(pub.Owner), searchLike(term), searchLike(term))
 	if err != nil {
 		return result, err
 	}

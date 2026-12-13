@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/stopcheck"
 	"github.com/future-props-lab/fpl-core/packages/go/protocol"
 )
 
@@ -41,29 +42,14 @@ func (s *Store) LifecycleBlockers(ctx context.Context) ([]protocol.LifecycleBloc
 	for _, state := range states {
 		result = append(result, protocol.LifecycleBlocker{Kind: "thought_upload_intents", Error: state})
 	}
-	for _, check := range []struct{ table, column, terminal string }{
-		{"thought_archive_imports", "state", "'published','discarded'"},
-		{"thought_community_upload_intents", "state", "'published','discarded'"},
-		{"thought_reference_mutations", "state", "'delivered','aborted'"},
-		{"thought_sync_tasks", "status", "'succeeded','cancelled','failed','conflict','preview'"},
-	} {
-		rows, err := s.db.QueryContext(ctx, "SELECT DISTINCT "+check.column+" FROM "+check.table+" WHERE "+check.column+" NOT IN ("+check.terminal+")")
-		if err != nil {
-			return nil, err
-		}
-		for rows.Next() {
-			var value string
-			if err := rows.Scan(&value); err != nil {
-				rows.Close()
-				return nil, err
-			}
-			result = append(result, protocol.LifecycleBlocker{Kind: check.table, Error: value})
-		}
-		err = rows.Err()
-		rows.Close()
-		if err != nil {
-			return nil, err
-		}
+	local, err := stopcheck.Ledgers(ctx, []stopcheck.Ledger{
+		{DB: s.db, Table: "thought_archive_imports", Column: "state", Terminal: []string{"published", "discarded"}},
+		{DB: s.db, Table: "thought_community_upload_intents", Column: "state", Terminal: []string{"published", "discarded"}},
+		{DB: s.db, Table: "thought_reference_mutations", Column: "state", Terminal: []string{"delivered", "aborted"}},
+		{DB: s.db, Table: "thought_sync_tasks", Column: "status", Terminal: []string{"succeeded", "cancelled", "failed", "conflict", "preview"}},
+	})
+	if err != nil {
+		return nil, err
 	}
-	return result, nil
+	return append(result, local...), nil
 }
