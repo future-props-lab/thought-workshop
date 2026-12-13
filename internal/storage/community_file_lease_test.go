@@ -20,11 +20,11 @@ func communityLeaseFixture(t *testing.T) (*Store, string, string, string) {
 		t.Fatal(err)
 	}
 	doc := map[string]any{"type": "doc", "content": []any{map[string]any{"type": "image", "attrs": map[string]any{"assetId": file.ID}}}}
-	first, err := s.CreateNote(ctx, "owner", "lease-first", noteBody(t, base.ID, 0, doc), Author{})
+	first, err := s.CreateNote(ctx, "owner", "lease-first", noteBody(t, base.ID, 0, doc), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := s.CreateNote(ctx, "owner", "lease-second", noteBody(t, base.ID, 1, doc), Author{})
+	second, err := s.CreateNote(ctx, "owner", "lease-second", noteBody(t, base.ID, 1, doc), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

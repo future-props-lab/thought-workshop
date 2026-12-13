@@ -17,11 +17,11 @@ func TestCommunitySnapshotFollowsReaderVisibility(t *testing.T) {
 		t.Fatal(err)
 	}
 	doc := map[string]any{"type": "doc", "content": []any{map[string]any{"type": "image", "attrs": map[string]any{"assetId": file.ID}}}}
-	article, err := store.CreateNote(ctx, "owner", "snapshot-article", noteBody(t, base.ID, base.Revision, doc), Author{})
+	article, err := store.CreateNote(ctx, "owner", "snapshot-article", noteBody(t, base.ID, base.Revision, doc), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	hidden, err := store.CreateNote(ctx, "owner", "snapshot-hidden", noteBody(t, base.ID, base.Revision+1, nil), Author{})
+	hidden, err := store.CreateNote(ctx, "owner", "snapshot-hidden", noteBody(t, base.ID, base.Revision+1, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

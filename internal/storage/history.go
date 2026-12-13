@@ -102,7 +102,7 @@ func (s *Store) History(ctx context.Context, owner, note string, cursor *string,
 	}
 	return result, nil
 }
-func (s *Store) RestoreHistory(ctx context.Context, owner, note, id, request string, expected int64, author Author) (Note, error) {
+func (s *Store) RestoreHistory(ctx context.Context, owner, note, id, request string, expected int64, author Author, refresh func(context.Context) error) (Note, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return Note{}, err
@@ -113,7 +113,8 @@ func (s *Store) RestoreHistory(ctx context.Context, owner, note, id, request str
 		return Note{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "thought-history-restore", Resource: note, Request: request, Fingerprint: hash}
-	if saved, found, err := replay[Note](ctx, s.db, scope); found || err != nil {
+	change := s.noteWrite(ctx, scope, expected+1, refresh)
+	if saved, found, err := change.read(s.db); found || err != nil {
 		return saved, err
 	}
 	current, _, err := loadNote(ctx, s.db, owner, note)
@@ -129,7 +130,7 @@ func (s *Store) RestoreHistory(ctx context.Context, owner, note, id, request str
 		return Note{}, err
 	}
 	body := document.NoteInput{Kind: current.Kind, Title: selected.Title, KnowledgeBaseID: current.KnowledgeID, ParentID: current.ParentID, SchemaVersion: selected.SchemaVersion, Document: doc, Tags: selected.Tags, Pinned: current.Pinned, Favorite: current.Favorite, Expected: &expected}
-	return s.saveNote(ctx, scope, body, author, true)
+	return s.saveNote(ctx, change, body, author, true, nil)
 }
 
 type HistorySummary struct {

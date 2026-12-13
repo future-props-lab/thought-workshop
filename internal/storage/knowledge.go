@@ -23,23 +23,16 @@ func (s *Store) CreateKnowledge(ctx context.Context, owner, request string, body
 	id := uuid.NewSHA1(uuid.NameSpaceURL, []byte("thought-knowledge-create\x00"+owner+"\x00"+request)).String()
 	home := knowledgeHomeID(id)
 	scope := operations.Scope{Owner: owner, Kind: "thought-knowledge-create", Resource: id, Request: request, Fingerprint: hash}
-	read := operations.AuthorizedReplay(ctx, scope, refresh, replayKnowledgeCreation)
-	if result, found, err := read(s.db); found || err != nil {
+	change := s.knowledgeEdit(ctx, scope, 0, refresh)
+	if result, found, err := change.start(ctx, s.db); found || err != nil {
 		return result, err
-	}
-	if err := refresh(ctx); err != nil {
-		return KnowledgeBase{}, err
 	}
 	cover, err := s.cover(ctx, owner, body.CoverID)
 	if err != nil {
 		return KnowledgeBase{}, err
 	}
 	changes := []referenceOutcome{{Kind: "knowledge-base", ID: id, Expected: -1, Revision: 0, Assets: cover}, {Kind: "note", ID: home, Expected: -1, Revision: 0, Assets: []string{}}}
-	checks := transactionChecks[KnowledgeBase]{read: read, beforeCommit: refresh}
-	return performChecked(ctx, s, scope, changes, checks, func(tx *sql.Tx) (KnowledgeBase, error) {
-		if err := refresh(ctx); err != nil {
-			return KnowledgeBase{}, err
-		}
+	return change.commit(ctx, s, changes, func(tx *sql.Tx) (KnowledgeBase, error) {
 		stamp := now()
 		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_knowledge_bases(id,owner_user_id,title,description,cover_asset_id,home_note_id,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,0,?,?)", id, owner, body.Title, body.Description, body.CoverID, home, stamp, stamp)); err != nil {
 			return KnowledgeBase{}, err
@@ -60,37 +53,55 @@ func (s *Store) CreateKnowledge(ctx context.Context, owner, request string, body
 			return KnowledgeBase{}, err
 		}
 		return loadKnowledge(ctx, tx, owner, id, false)
-	}, false)
+	})
 }
 
 func knowledgeHomeID(id string) string {
 	return uuid.NewSHA1(uuid.NameSpaceURL, []byte("thought-knowledge-home\x00"+id)).String()
 }
 
-// A knowledge base in the trash can still be restored. Keep its original
-// receipt and fingerprint, but do not publish it as an active project.
-func replayKnowledgeCreation(ctx context.Context, q operations.Query, scope operations.Scope) (KnowledgeBase, bool, error) {
-	saved, found, err := replay[KnowledgeBase](ctx, q, scope)
-	if err != nil || !found {
-		return KnowledgeBase{}, found, err
+// Active knowledge bases can replay the original creation or edit even after
+// later changes. Trashing the knowledge base hides both until restoration.
+func (s *Store) knowledgeEdit(ctx context.Context, scope operations.Scope, revision int64, refresh func(context.Context) error) knowledgeWrite[KnowledgeBase] {
+	return newKnowledgeWrite(ctx, scope, refresh, func(q operations.Query, saved KnowledgeBase) error {
+		return s.checkKnowledgeReceipt(ctx, q, scope, revision, saved)
+	})
+}
+
+func (s *Store) checkKnowledgeReceipt(ctx context.Context, q operations.Query, scope operations.Scope, revision int64, saved KnowledgeBase) error {
+	home, err := activeKnowledgeHome(ctx, q, scope.Owner, scope.Resource)
+	if err != nil {
+		return err
 	}
-	home := knowledgeHomeID(scope.Resource)
-	if saved.ID != scope.Resource || saved.HomeID != home {
-		return KnowledgeBase{}, false, fault.New(503, "invalid_creation_receipt", "知识库创建回执不匹配")
+	if saved.ID != scope.Resource || saved.HomeID != home || saved.Revision != revision || saved.Deleted != nil || (revision == 0 && home != knowledgeHomeID(scope.Resource)) {
+		if revision == 0 {
+			return fault.New(503, "invalid_creation_receipt", "知识库创建回执不匹配")
+		}
+		return fault.New(503, "invalid_save_receipt", "知识库保存回执不匹配")
 	}
+	err = s.References.CheckDelivery(ctx, q, scope.Owner, scope.Resource, revision, "knowledge-base")
+	if err == nil && revision == 0 {
+		err = s.References.CheckInitialDelivery(ctx, q, scope.Owner, home, "note")
+	}
+	return confirmedReferences(err)
+}
+
+func activeKnowledgeHome(ctx context.Context, q operations.Query, owner, id string) (string, error) {
+	var home string
 	var deleted sql.NullString
-	err = q.QueryRowContext(ctx, "SELECT deleted_at FROM thought_knowledge_bases WHERE owner_user_id=? AND id=?", scope.Owner, scope.Resource).Scan(&deleted)
+	err := q.QueryRowContext(ctx, "SELECT home_note_id,deleted_at FROM thought_knowledge_bases WHERE owner_user_id=? AND id=?", owner, id).Scan(&home, &deleted)
 	if err == sql.ErrNoRows {
-		return KnowledgeBase{}, false, fault.New(404, "not_found", "知识库不存在")
+		return "", fault.New(404, "not_found", "知识库不存在")
 	}
 	if err != nil {
-		return KnowledgeBase{}, false, err
+		return "", err
 	}
 	if deleted.Valid {
-		return KnowledgeBase{}, false, fault.New(404, "knowledge_base_trashed", "知识库已移至回收站，可恢复后打开")
+		return "", fault.New(404, "knowledge_base_trashed", "知识库已移至回收站，可恢复后打开")
 	}
-	return saved, true, nil
+	return home, nil
 }
+
 func reserveKnowledge(ctx context.Context, tx *sql.Tx, owner, id string, expected int64, includeDeleted bool) (KnowledgeBase, error) {
 	current, err := loadKnowledge(ctx, tx, owner, id, includeDeleted)
 	if err != nil {
@@ -115,7 +126,8 @@ func reserveKnowledge(ctx context.Context, tx *sql.Tx, owner, id string, expecte
 	}
 	return loadKnowledge(ctx, tx, owner, id, includeDeleted)
 }
-func (s *Store) PutKnowledge(ctx context.Context, owner, id, request string, body document.KnowledgeInput) (KnowledgeBase, error) {
+
+func (s *Store) PutKnowledge(ctx context.Context, owner, id, request string, body document.KnowledgeInput, refresh func(context.Context) error) (KnowledgeBase, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return KnowledgeBase{}, err
@@ -130,7 +142,8 @@ func (s *Store) PutKnowledge(ctx context.Context, owner, id, request string, bod
 		return KnowledgeBase{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "thought-knowledge-save", Resource: id, Request: request, Fingerprint: hash}
-	if result, found, err := replay[KnowledgeBase](ctx, s.db, scope); found || err != nil {
+	change := s.knowledgeEdit(ctx, scope, expected+1, refresh)
+	if result, found, err := change.start(ctx, s.db); found || err != nil {
 		return result, err
 	}
 	current, err := loadKnowledge(ctx, s.db, owner, id, false)
@@ -145,11 +158,8 @@ func (s *Store) PutKnowledge(ctx context.Context, owner, id, request string, bod
 		return KnowledgeBase{}, err
 	}
 	changes := []referenceOutcome{{Kind: "knowledge-base", ID: id, Expected: expected, Revision: expected + 1, Assets: cover}}
-	return perform(ctx, s, scope, changes, func(tx *sql.Tx) (KnowledgeBase, error) {
-		if _, err := reserveKnowledge(ctx, tx, owner, id, expected, false); err != nil {
-			return KnowledgeBase{}, err
-		}
-		if _, err := tx.ExecContext(ctx, "UPDATE thought_knowledge_bases SET title=?,description=?,cover_asset_id=? WHERE owner_user_id=? AND id=?", body.Title, body.Description, body.CoverID, owner, id); err != nil {
+	return change.commit(ctx, s, changes, func(tx *sql.Tx) (KnowledgeBase, error) {
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_knowledge_bases SET title=?,description=?,cover_asset_id=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND deleted_at IS NULL AND revision=?", body.Title, body.Description, body.CoverID, now(), owner, id, expected)); err != nil {
 			return KnowledgeBase{}, err
 		}
 		return loadKnowledge(ctx, tx, owner, id, false)

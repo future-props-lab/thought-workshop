@@ -6,7 +6,6 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"time"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
@@ -42,28 +41,29 @@ func replay[T any](ctx context.Context, q operations.Query, scope operations.Sco
 	err = json.Unmarshal(raw, &result)
 	return result, true, err
 }
-func (s *Store) abort(ctx context.Context, prepared []retention.Prepared, cause error) {
-	var uncertain *sqlite.CommitError
-	if errors.As(cause, &uncertain) {
-		return
+
+func pendingReferences() error {
+	return fault.New(503, "thought_retention_unavailable", "内容已保存，素材引用结果仍待核对；请读取原操作")
+}
+
+func confirmedReferences(err error) error {
+	if e, ok := err.(*fault.Error); ok && e.Code == "retention_unconfirmed" {
+		return pendingReferences()
 	}
+	return err
+}
+
+func (s *Store) abort(ctx context.Context, prepared []retention.Prepared, cause error) {
 	background, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
 	defer cancel()
-	for _, p := range prepared {
-		if s.References.AbortAfterRollback(background, p) == nil {
-			_ = s.References.Deliver(background, p.Owner, p.RequestID)
-		}
-	}
+	s.References.AbortBatchOnError(background, cause, prepared)
 }
 
 // perform joins the provider's mutation, all reference outcomes and its receipt
 // in one business transaction. Callers hold the provider's write gate across
 // validation and preparation; no paid operation runs under this gate.
 func perform[T any](ctx context.Context, s *Store, scope operations.Scope, changes []referenceOutcome, write func(*sql.Tx) (T, error)) (result T, err error) {
-	return performWithReceipt(ctx, s, scope, changes, write, false)
-}
-func performWithReceipt[T any](ctx context.Context, s *Store, scope operations.Scope, changes []referenceOutcome, write func(*sql.Tx) (T, error), eraseResult bool) (result T, err error) {
-	return performBeforeWrite(ctx, s, scope, changes, nil, write, eraseResult)
+	return performBeforeWrite(ctx, s, scope, changes, nil, write, false)
 }
 
 // beforeWrite may release/reacquire the caller's gate for a bounded external
@@ -141,7 +141,7 @@ func performChecked[T any](ctx context.Context, s *Store, scope operations.Scope
 	}
 	for _, p := range prepared {
 		if err := s.References.Deliver(ctx, p.Owner, p.RequestID); err != nil {
-			return result, fault.New(503, "thought_retention_unavailable", "内容已保存，素材引用结果仍待核对；请读取原操作")
+			return result, pendingReferences()
 		}
 	}
 	return result, nil

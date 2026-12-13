@@ -44,7 +44,7 @@ func TestFileProjectReferencesActivityAndRevision(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	base, err = s.PutKnowledge(ctx, "owner", base.ID, "cover", body)
+	base, err = s.PutKnowledge(ctx, "owner", base.ID, "cover", body, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,7 +58,7 @@ func TestFileProjectReferencesActivityAndRevision(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := s.PutNote(ctx, "owner", id, "update-"+id, body, Author{}); err != nil {
+		if _, err := s.PutNote(ctx, "owner", id, "update-"+id, body, Author{}, context.Context.Err); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -67,7 +67,7 @@ func TestFileProjectReferencesActivityAndRevision(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	note, err := s.CreateNote(ctx, "owner", "new-note", noteBody(t, base.ID, base.Revision, doc(image)), Author{})
+	note, err := s.CreateNote(ctx, "owner", "new-note", noteBody(t, base.ID, base.Revision, doc(image)), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -84,7 +84,7 @@ func TestFileProjectReferencesActivityAndRevision(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		note, err = s.TransitionNote(ctx, "owner", note.ID, "note-"+action, note.Revision, current.Revision, action, false)
+		note, err = s.TransitionNote(ctx, "owner", note.ID, "note-"+action, note.Revision, current.Revision, action, false, context.Context.Err)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -103,14 +103,14 @@ func TestFileProjectReferencesActivityAndRevision(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	deleted, err := s.TransitionKnowledge(ctx, "owner", base.ID, "trash-base", base.Revision, false)
+	deleted, err := s.TransitionKnowledge(ctx, "owner", base.ID, "trash-base", base.Revision, false, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got, err := s.FileProjectReferences(ctx, "owner", base.ID); err == nil || got != nil {
 		t.Fatal("deleted knowledge base was visible")
 	}
-	if _, err = s.TransitionKnowledge(ctx, "owner", base.ID, "restore-base", deleted.Revision, true); err != nil {
+	if _, err = s.TransitionKnowledge(ctx, "owner", base.ID, "restore-base", deleted.Revision, true, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	assertBrowserIDs(t, s, base.ID, cover, home)

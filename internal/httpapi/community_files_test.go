@@ -174,7 +174,7 @@ func communityMediaFixture(t *testing.T, renderer *mediarender.Renderer, svg boo
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "set-media-cover", cover); err != nil {
+	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "set-media-cover", cover, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	raw, _ = json.Marshal(map[string]any{"knowledge_base_id": base.ID, "expected_knowledge_revision": 1, "title": "Image article", "document": map[string]any{"type": "doc", "content": []any{map[string]any{"type": "image", "attrs": map[string]any{"assetId": file.ID}}}}})
@@ -182,7 +182,7 @@ func communityMediaFixture(t *testing.T, renderer *mediarender.Renderer, svg boo
 	if err != nil {
 		t.Fatal(err)
 	}
-	note, err := store.CreateNote(ctx, "owner", "media-note", noteBody, storage.Author{})
+	note, err := store.CreateNote(ctx, "owner", "media-note", noteBody, storage.Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -15,7 +15,7 @@ func TestCheckpointCASDoesNotChangeNoteAndPreferencesArePersonal(t *testing.T) {
 	store, db, _ := fixture(t)
 	ctx := context.Background()
 	base := knowledge(t, store)
-	note, err := store.CreateNote(ctx, "owner", "note", noteBody(t, base.ID, 0, nil), Author{})
+	note, err := store.CreateNote(ctx, "owner", "note", noteBody(t, base.ID, 0, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -140,7 +140,7 @@ func TestSearchReferencesBacklinksAndSnippetPreserveScope(t *testing.T) {
 		body.Title = title
 		body.ParentID = parent
 		body.Tags = tags
-		note, err := store.CreateNote(ctx, "owner", request, body, Author{})
+		note, err := store.CreateNote(ctx, "owner", request, body, Author{}, context.Context.Err)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -179,7 +179,7 @@ func TestSearchReferencesBacklinksAndSnippetPreserveScope(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	linked, err := store.CreateNote(ctx, "owner", "linked", reference, Author{})
+	linked, err := store.CreateNote(ctx, "owner", "linked", reference, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

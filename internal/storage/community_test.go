@@ -59,20 +59,20 @@ func TestCommunityArticleVisibilityDoesNotGrantSourceAccountAccess(t *testing.T)
 	base := knowledge(t, store)
 	parentBody := noteBody(t, base.ID, 0, nil)
 	parentBody.Title = "Private parent"
-	parent, err := store.CreateNote(ctx, "owner", "private-parent", parentBody, Author{})
+	parent, err := store.CreateNote(ctx, "owner", "private-parent", parentBody, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
 	childBody := noteBody(t, base.ID, 1, nil)
 	childBody.Title = "Public child"
 	childBody.ParentID = &parent.ID
-	child, err := store.CreateNote(ctx, "owner", "public-child", childBody, Author{})
+	child, err := store.CreateNote(ctx, "owner", "public-child", childBody, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
 	secretBody := noteBody(t, base.ID, 2, nil)
 	secretBody.Title = "Members only"
-	secret, err := store.CreateNote(ctx, "owner", "secret", secretBody, Author{})
+	secret, err := store.CreateNote(ctx, "owner", "secret", secretBody, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -206,11 +206,11 @@ func TestCommunityPublicationWriteRollsBackAllSettingsAndRestrictsOfficialFlags(
 	store, db, _ := fixture(t)
 	ctx := context.Background()
 	base := knowledge(t, store)
-	a, err := store.CreateNote(ctx, "owner", "a", noteBody(t, base.ID, 0, nil), Author{})
+	a, err := store.CreateNote(ctx, "owner", "a", noteBody(t, base.ID, 0, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := store.CreateNote(ctx, "owner", "b", noteBody(t, base.ID, 1, nil), Author{})
+	b, err := store.CreateNote(ctx, "owner", "b", noteBody(t, base.ID, 1, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

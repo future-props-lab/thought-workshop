@@ -22,11 +22,11 @@ func TestLibraryExportSnapshotCollectsDocumentsAndAssets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "export-cover", coverBody); err != nil {
+	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "export-cover", coverBody, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	doc := map[string]any{"type": "doc", "content": []any{map[string]any{"type": "image", "attrs": map[string]any{"assetId": image.ID}}}}
-	note, err := store.CreateNote(ctx, "owner", "export-note", noteBody(t, base.ID, base.Revision+1, doc), Author{})
+	note, err := store.CreateNote(ctx, "owner", "export-note", noteBody(t, base.ID, base.Revision+1, doc), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

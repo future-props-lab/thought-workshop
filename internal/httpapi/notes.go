@@ -1,11 +1,13 @@
 package httpapi
 
 import (
+	"net/http"
+
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/thought-workshop/internal/document"
 	"github.com/future-props-lab/thought-workshop/internal/storage"
-	"net/http"
 )
 
 func (a Thought) installNotes(mux *http.ServeMux) {
@@ -28,11 +30,7 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 		}
 		q := r.URL.Query()
 		result, err := a.Store.Notes(r.Context(), p.OwnerID, storage.NoteQuery{KnowledgeID: q.Get("knowledge_base_id"), Query: q.Get("query"), ParentID: q.Get("parent_id"), Tag: q.Get("tag"), View: q.Get("view"), Sort: q.Get("sort"), Offset: int(offset), Limit: int(limit)})
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		return projecthttp.WriteRead(w, r, p, result, err)
 	}))
 	mux.HandleFunc("POST "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -49,12 +47,8 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 		}
 		request := operation(r)
 		w.Header().Set("X-FPL-Operation-ID", request)
-		result, err := a.Store.CreateNote(r.Context(), p.OwnerID, request, body, author(p))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		result, err := a.Store.CreateNote(r.Context(), p.OwnerID, request, body, author(p), p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, result, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{note}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -62,11 +56,7 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 			return err
 		}
 		result, err := a.Store.GetNote(r.Context(), p.OwnerID, r.PathValue("note"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		return projecthttp.WriteRead(w, r, p, result, err)
 	}))
 	mux.HandleFunc("PUT "+base+"/{note}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -83,12 +73,8 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 		}
 		request := operation(r)
 		w.Header().Set("X-FPL-Operation-ID", request)
-		result, err := a.Store.PutNote(r.Context(), p.OwnerID, r.PathValue("note"), request, body, author(p))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		result, err := a.Store.PutNote(r.Context(), p.OwnerID, r.PathValue("note"), request, body, author(p), p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, result, err)
 	}))
 	mux.HandleFunc("POST "+base+"/{note}/operations", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -104,12 +90,8 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 			return err
 		}
 		w.Header().Set("X-FPL-Operation-ID", batch.Request)
-		result, err := a.Store.EditNote(r.Context(), p.OwnerID, r.PathValue("note"), batch, author(p))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		result, err := a.Store.EditNote(r.Context(), p.OwnerID, r.PathValue("note"), batch, author(p), p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, result, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{note}/history", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -121,11 +103,7 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 			return err
 		}
 		result, err := a.Store.History(r.Context(), p.OwnerID, r.PathValue("note"), pointer(r.URL.Query().Get("cursor")), int(limit))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		return projecthttp.WriteRead(w, r, p, result, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{note}/history/{history}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -133,11 +111,7 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 			return err
 		}
 		result, err := a.Store.HistoryDetail(r.Context(), p.OwnerID, r.PathValue("note"), r.PathValue("history"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		return projecthttp.WriteRead(w, r, p, result, err)
 	}))
 	mux.HandleFunc("POST "+base+"/{note}/history/{history}/restore", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -155,12 +129,8 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 		}
 		request := operation(r)
 		w.Header().Set("X-FPL-Operation-ID", request)
-		result, err := a.Store.RestoreHistory(r.Context(), p.OwnerID, r.PathValue("note"), r.PathValue("history"), request, int64(*body.Expected), author(p))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		result, err := a.Store.RestoreHistory(r.Context(), p.OwnerID, r.PathValue("note"), r.PathValue("history"), request, int64(*body.Expected), author(p), p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, result, err)
 	}))
 	mux.HandleFunc("DELETE "+base+"/{note}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -189,12 +159,8 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 		}
 		request := operation(r)
 		w.Header().Set("X-FPL-Operation-ID", request)
-		result, err := a.Store.TransitionNote(r.Context(), p.OwnerID, r.PathValue("note"), request, expected, knowledge, action, cascade)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		result, err := a.Store.TransitionNote(r.Context(), p.OwnerID, r.PathValue("note"), request, expected, knowledge, action, cascade, p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, result, err)
 	}))
 	mux.HandleFunc("POST "+base+"/{note}/restore", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -213,11 +179,7 @@ func (a Thought) installNotes(mux *http.ServeMux) {
 		}
 		request := operation(r)
 		w.Header().Set("X-FPL-Operation-ID", request)
-		result, err := a.Store.TransitionNote(r.Context(), p.OwnerID, r.PathValue("note"), request, int64(*body.Expected), int64(*body.Knowledge), "restore", false)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, result)
-		return nil
+		result, err := a.Store.TransitionNote(r.Context(), p.OwnerID, r.PathValue("note"), request, int64(*body.Expected), int64(*body.Knowledge), "restore", false, p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, result, err)
 	}))
 }

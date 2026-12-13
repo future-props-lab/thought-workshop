@@ -9,7 +9,7 @@ func TestCommunityUploadRequiresArticleEditAndRecordsGrant(t *testing.T) {
 	store, db, _ := fixture(t)
 	ctx := context.Background()
 	base := knowledge(t, store)
-	article, err := store.CreateNote(ctx, "owner", "upload-article", noteBody(t, base.ID, base.Revision, nil), Author{})
+	article, err := store.CreateNote(ctx, "owner", "upload-article", noteBody(t, base.ID, base.Revision, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -23,7 +23,7 @@ func TestBackupStreamsThroughValidatedPrivateStagingWithExactOriginals(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.CreateNote(ctx, "owner", "staged-note", noteBody(t, base.ID, base.Revision, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": asset.ID}}}}), Author{}); err != nil {
+	if _, err := store.CreateNote(ctx, "owner", "staged-note", noteBody(t, base.ID, base.Revision, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": asset.ID}}}}), Author{}, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	staging := t.TempDir()

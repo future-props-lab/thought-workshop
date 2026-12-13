@@ -38,7 +38,7 @@ func insertNote(ctx context.Context, tx *sql.Tx, owner, id string, body document
 		return Note{}, err
 	}
 	stamp := now()
-	_, err = tx.ExecContext(ctx, "INSERT INTO thought_notes(id,owner_user_id,knowledge_base_id,parent_id,position,is_home,title,kind,document,schema_version,search_text,tags,pinned,favorite,revision,created_at,updated_at) VALUES(?,?,?,?,?,0,?,?,?,3,?,?,?,?,0,?,?)", id, owner, body.KnowledgeBaseID, body.ParentID, position, body.Title, body.Kind, string(raw), body.Document.Text(), string(tags), body.Pinned, body.Favorite, stamp, stamp)
+	err = operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO thought_notes(id,owner_user_id,knowledge_base_id,parent_id,position,is_home,title,kind,document,schema_version,search_text,tags,pinned,favorite,revision,created_at,updated_at) VALUES(?,?,?,?,?,0,?,?,?,3,?,?,?,?,0,?,?)", id, owner, body.KnowledgeBaseID, body.ParentID, position, body.Title, body.Kind, string(raw), body.Document.Text(), string(tags), body.Pinned, body.Favorite, stamp, stamp))
 	if err != nil {
 		return Note{}, err
 	}
@@ -51,13 +51,13 @@ func insertNote(ctx context.Context, tx *sql.Tx, owner, id string, body document
 	note, _, err := loadNote(ctx, tx, owner, id)
 	return note, err
 }
-func (s *Store) CreateNote(ctx context.Context, owner, request string, body document.NoteInput, author Author) (Note, error) {
-	return s.createNote(ctx, owner, request, body, author, false)
+func (s *Store) CreateNote(ctx context.Context, owner, request string, body document.NoteInput, author Author, refresh func(context.Context) error) (Note, error) {
+	return s.createNote(ctx, owner, request, body, author, false, refresh)
 }
-func (s *Store) CreateDocument(ctx context.Context, owner, request string, body document.NoteInput, author Author) (Note, error) {
-	return s.createNote(ctx, owner, request, body, author, true)
+func (s *Store) CreateDocument(ctx context.Context, owner, request string, body document.NoteInput, author Author, refresh func(context.Context) error) (Note, error) {
+	return s.createNote(ctx, owner, request, body, author, true, refresh)
 }
-func (s *Store) createNote(ctx context.Context, owner, request string, body document.NoteInput, author Author, directory bool) (Note, error) {
+func (s *Store) createNote(ctx context.Context, owner, request string, body document.NoteInput, author Author, directory bool, refresh func(context.Context) error) (Note, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return Note{}, err
@@ -76,7 +76,8 @@ func (s *Store) createNote(ctx context.Context, owner, request string, body docu
 	}
 	id := uuid.NewSHA1(uuid.NameSpaceURL, []byte(kind+"\x00"+owner+"\x00"+request)).String()
 	scope := operations.Scope{Owner: owner, Kind: kind, Resource: id, Request: request, Fingerprint: hash}
-	if saved, found, err := replay[Note](ctx, s.db, scope); found || err != nil {
+	change := s.noteWrite(ctx, scope, 0, refresh)
+	if saved, found, err := change.start(ctx, s.db); found || err != nil {
 		return saved, err
 	}
 	knowledge, err := loadKnowledge(ctx, s.db, owner, body.KnowledgeBaseID, false)
@@ -93,7 +94,7 @@ func (s *Store) createNote(ctx context.Context, owner, request string, body docu
 	body.Document = doc
 	body.SchemaVersion = 3
 	changes := []referenceOutcome{{Kind: "note", ID: id, Expected: -1, Revision: 0, Assets: ids}}
-	return perform(ctx, s, scope, changes, func(tx *sql.Tx) (Note, error) {
+	return change.commit(ctx, s, changes, func(tx *sql.Tx) (Note, error) {
 		if _, err := reserveKnowledge(ctx, tx, owner, body.KnowledgeBaseID, *body.ExpectedKnowledge, false); err != nil {
 			return Note{}, err
 		}
@@ -136,7 +137,28 @@ func equalDocument(left, right document.Document) bool {
 	}
 	return reflect.DeepEqual(first, second)
 }
-func (s *Store) PutNote(ctx context.Context, owner, id, request string, body document.NoteInput, author Author) (Note, error) {
+
+// Creation, replacement, operations and history restore each keep their own
+// input fingerprint. A retry reads the version recorded by that operation.
+func (s *Store) noteWrite(ctx context.Context, scope operations.Scope, revision int64, refresh func(context.Context) error) knowledgeWrite[Note] {
+	return newKnowledgeWrite(ctx, scope, refresh, func(q operations.Query, saved Note) error {
+		if saved.ID != scope.Resource || saved.KnowledgeID == "" || (revision == 0 && saved.Home) || saved.Revision != revision || saved.Deleted != nil {
+			return fault.New(503, "invalid_note_receipt", "文档回执不匹配")
+		}
+		var active bool
+		if err := q.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM thought_notes n
+            JOIN thought_knowledge_bases k ON k.id=n.knowledge_base_id AND k.owner_user_id=n.owner_user_id
+            WHERE n.owner_user_id=? AND n.id=? AND n.knowledge_base_id=? AND n.deleted_at IS NULL AND k.deleted_at IS NULL)`, scope.Owner, scope.Resource, saved.KnowledgeID).Scan(&active); err != nil {
+			return err
+		}
+		if !active {
+			return fault.New(404, "not_found", "文档不存在")
+		}
+		return confirmedReferences(s.References.CheckDelivery(ctx, q, scope.Owner, scope.Resource, revision, "note"))
+	})
+}
+
+func (s *Store) PutNote(ctx context.Context, owner, id, request string, body document.NoteInput, author Author, refresh func(context.Context) error) (Note, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return Note{}, err
@@ -147,9 +169,13 @@ func (s *Store) PutNote(ctx context.Context, owner, id, request string, body doc
 		return Note{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "thought-note-save", Resource: id, Request: request, Fingerprint: hash}
-	return s.saveNote(ctx, scope, body, author, false)
+	if body.Expected == nil || *body.Expected < 0 {
+		return Note{}, fault.New(422, "validation_error", "需要笔记修订版本")
+	}
+	change := s.noteWrite(ctx, scope, *body.Expected+1, refresh)
+	return s.saveNote(ctx, change, body, author, false, nil)
 }
-func (s *Store) EditNote(ctx context.Context, owner, id string, batch document.Batch, author Author) (Note, error) {
+func (s *Store) EditNote(ctx context.Context, owner, id string, batch document.Batch, author Author, refresh func(context.Context) error) (Note, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return Note{}, err
@@ -160,7 +186,8 @@ func (s *Store) EditNote(ctx context.Context, owner, id string, batch document.B
 		return Note{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "thought", Resource: id, Request: batch.Request, Fingerprint: hash}
-	if saved, found, err := replay[Note](ctx, s.db, scope); found || err != nil {
+	change := s.noteWrite(ctx, scope, int64(batch.Expected)+1, refresh)
+	if saved, found, err := change.read(s.db); found || err != nil {
 		return saved, err
 	}
 	current, doc, err := loadNote(ctx, s.db, owner, id)
@@ -176,15 +203,13 @@ func (s *Store) EditNote(ctx context.Context, owner, id string, batch document.B
 		return Note{}, err
 	}
 	body := document.NoteInput{Kind: current.Kind, Title: current.Title, KnowledgeBaseID: current.KnowledgeID, ParentID: current.ParentID, SchemaVersion: current.SchemaVersion, Document: candidate, Tags: current.Tags, Pinned: current.Pinned, Favorite: current.Favorite, Expected: &expected}
-	return s.saveNote(ctx, scope, body, author, false)
-}
-func (s *Store) saveNote(ctx context.Context, scope operations.Scope, body document.NoteInput, author Author, restoring bool) (Note, error) {
-	return s.saveNoteGuarded(ctx, scope, body, author, restoring, nil)
+	return s.saveNote(ctx, change, body, author, false, nil)
 }
 
 type noteWriteGuard func(context.Context, tableQuery, Note, document.Document) error
 
-func (s *Store) saveNoteGuarded(ctx context.Context, scope operations.Scope, body document.NoteInput, author Author, restoring bool, guard noteWriteGuard) (Note, error) {
+func (s *Store) saveNote(ctx context.Context, change knowledgeWrite[Note], body document.NoteInput, author Author, restoring bool, guard noteWriteGuard) (Note, error) {
+	scope := change.scope
 	if guard != nil {
 		current, doc, err := loadNote(ctx, s.db, scope.Owner, scope.Resource)
 		if err != nil {
@@ -194,7 +219,7 @@ func (s *Store) saveNoteGuarded(ctx context.Context, scope operations.Scope, bod
 			return current, err
 		}
 	}
-	if saved, found, err := replay[Note](ctx, s.db, scope); found || err != nil {
+	if saved, found, err := change.start(ctx, s.db); found || err != nil {
 		return saved, err
 	}
 	if body.Expected == nil || *body.Expected < 0 {
@@ -231,7 +256,7 @@ func (s *Store) saveNoteGuarded(ctx context.Context, scope operations.Scope, bod
 		return Note{}, err
 	}
 	changes := []referenceOutcome{{Kind: "note", ID: scope.Resource, Expected: expected, Revision: expected + 1, Assets: pins}}
-	return perform(ctx, s, scope, changes, func(tx *sql.Tx) (Note, error) {
+	return change.commit(ctx, s, changes, func(tx *sql.Tx) (Note, error) {
 		fresh, old, err := loadNote(ctx, tx, scope.Owner, scope.Resource)
 		if err != nil {
 			return fresh, err
@@ -261,7 +286,7 @@ func (s *Store) saveNoteGuarded(ctx context.Context, scope operations.Scope, bod
 		if err != nil {
 			return Note{}, err
 		}
-		_, err = tx.ExecContext(ctx, "UPDATE thought_notes SET title=?,document=?,schema_version=3,search_text=?,tags=?,pinned=?,favorite=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=? AND deleted_at IS NULL", body.Title, string(raw), doc.Text(), string(tags), body.Pinned, body.Favorite, now(), scope.Owner, scope.Resource, expected)
+		err = operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_notes SET title=?,document=?,schema_version=3,search_text=?,tags=?,pinned=?,favorite=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=? AND deleted_at IS NULL", body.Title, string(raw), doc.Text(), string(tags), body.Pinned, body.Favorite, now(), scope.Owner, scope.Resource, expected))
 		if err != nil {
 			return Note{}, err
 		}
@@ -284,7 +309,7 @@ func (s *Store) saveNoteGuarded(ctx context.Context, scope operations.Scope, bod
 				return Note{}, err
 			}
 		}
-		if _, err := tx.ExecContext(ctx, "UPDATE thought_knowledge_bases SET updated_at=? WHERE owner_user_id=? AND id=?", now(), scope.Owner, body.KnowledgeBaseID); err != nil {
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_knowledge_bases SET updated_at=? WHERE owner_user_id=? AND id=? AND deleted_at IS NULL", now(), scope.Owner, body.KnowledgeBaseID)); err != nil {
 			return Note{}, err
 		}
 		if _, err := tx.ExecContext(ctx, "UPDATE thought_publications SET updated_at=? WHERE active=1 AND EXISTS(SELECT 1 FROM thought_published_articles a WHERE a.publication_id=thought_publications.id AND a.note_id=? AND a.active=1)", now(), scope.Resource); err != nil {

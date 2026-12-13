@@ -15,11 +15,11 @@ func TestPurgeErasesCachedContentAndPreventsCreateEditAndDeleteReplays(t *testin
 	base := knowledge(t, store)
 	secret := "Synthetic private content to erase"
 	body := noteBody(t, base.ID, 0, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "paragraph", "content": []any{map[string]any{"type": "text", "text": secret}}}}})
-	note, err := store.CreateNote(ctx, "owner", "erased-create", body, Author{})
+	note, err := store.CreateNote(ctx, "owner", "erased-create", body, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	moved, err := store.Move(ctx, "owner", base.ID, "erased-move", note.ID, 1, nil, nil)
+	moved, err := store.Move(ctx, "owner", base.ID, "erased-move", note.ID, 1, nil, nil, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +27,7 @@ func TestPurgeErasesCachedContentAndPreventsCreateEditAndDeleteReplays(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	trashed, err := store.TransitionNote(ctx, "owner", note.ID, "erased-trash", current.Revision, moved.Knowledge.Revision, "trash", false)
+	trashed, err := store.TransitionNote(ctx, "owner", note.ID, "erased-trash", current.Revision, moved.Knowledge.Revision, "trash", false, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -35,7 +35,7 @@ func TestPurgeErasesCachedContentAndPreventsCreateEditAndDeleteReplays(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	deleted, err := store.TransitionNote(ctx, "owner", note.ID, "erased-purge", trashed.Revision, currentBase.Revision, "purge", false)
+	deleted, err := store.TransitionNote(ctx, "owner", note.ID, "erased-purge", trashed.Revision, currentBase.Revision, "purge", false, context.Context.Err)
 	if err != nil || !strings.Contains(string(deleted.Document), secret) {
 		t.Fatal("initial deletion snapshot contract changed", err)
 	}
@@ -44,13 +44,16 @@ func TestPurgeErasesCachedContentAndPreventsCreateEditAndDeleteReplays(t *testin
 		t.Fatal("permanent purge retained cached body", retained, err)
 	}
 	for _, retry := range []func() error{
-		func() error { _, err := store.CreateNote(ctx, "owner", "erased-create", body, Author{}); return err },
 		func() error {
-			_, err := store.Move(ctx, "owner", base.ID, "erased-move", note.ID, 1, nil, nil)
+			_, err := store.CreateNote(ctx, "owner", "erased-create", body, Author{}, context.Context.Err)
 			return err
 		},
 		func() error {
-			_, err := store.TransitionNote(ctx, "owner", note.ID, "erased-purge", trashed.Revision, currentBase.Revision, "purge", false)
+			_, err := store.Move(ctx, "owner", base.ID, "erased-move", note.ID, 1, nil, nil, context.Context.Err)
+			return err
+		},
+		func() error {
+			_, err := store.TransitionNote(ctx, "owner", note.ID, "erased-purge", trashed.Revision, currentBase.Revision, "purge", false, context.Context.Err)
 			return err
 		},
 	} {

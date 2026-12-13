@@ -41,13 +41,13 @@ func TestCommunityEditGuardsHiddenFilesReferencesCASAndCachedResults(t *testing.
 	store, db, _ := fixture(t)
 	ctx := context.Background()
 	base := knowledge(t, store)
-	parent, err := store.CreateNote(ctx, "owner", "hidden-parent", noteBody(t, base.ID, 0, nil), Author{})
+	parent, err := store.CreateNote(ctx, "owner", "hidden-parent", noteBody(t, base.ID, 0, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
 	body := noteBody(t, base.ID, 1, nil)
 	body.ParentID = &parent.ID
-	note, err := store.CreateNote(ctx, "owner", "editable", body, Author{})
+	note, err := store.CreateNote(ctx, "owner", "editable", body, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -101,7 +101,7 @@ func TestCommunityEditRechecksArticleAfterAssetPreparation(t *testing.T) {
 	store, db, files := fixture(t)
 	ctx := context.Background()
 	base := knowledge(t, store)
-	note, err := store.CreateNote(ctx, "owner", "editable", noteBody(t, base.ID, 0, nil), Author{})
+	note, err := store.CreateNote(ctx, "owner", "editable", noteBody(t, base.ID, 0, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

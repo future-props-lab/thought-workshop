@@ -110,7 +110,8 @@ func (s *Store) SaveCommunityNote(ctx context.Context, access CommunityAccess, i
 		}
 		return nil
 	}
-	value, err := s.saveNoteGuarded(ctx, scope, candidate, author, false, guard)
+	change := s.noteWrite(ctx, scope, int64(body.Expected)+1, access.current)
+	value, err := s.saveNote(ctx, change, candidate, author, false, guard)
 	if err != nil {
 		var public *fault.Error
 		if errors.As(err, &public) && public.Code == "revision_conflict" && len(public.Current) > 0 {

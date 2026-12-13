@@ -28,17 +28,17 @@ func TestCommunityFilesRequireCurrentPublishedBodyAndFreshArticleGrant(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "set-cover", coverBody); err != nil {
+	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "set-cover", coverBody, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	imageDoc := func(id string) map[string]any {
 		return map[string]any{"type": "doc", "content": []any{map[string]any{"type": "image", "attrs": map[string]any{"assetId": id}}}}
 	}
-	publicNote, err := store.CreateNote(ctx, "owner", "public-note", noteBody(t, base.ID, 1, imageDoc(publicFile.ID)), Author{})
+	publicNote, err := store.CreateNote(ctx, "owner", "public-note", noteBody(t, base.ID, 1, imageDoc(publicFile.ID)), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	secretNote, err := store.CreateNote(ctx, "owner", "secret-note", noteBody(t, base.ID, 2, imageDoc(secretFile.ID)), Author{})
+	secretNote, err := store.CreateNote(ctx, "owner", "secret-note", noteBody(t, base.ID, 2, imageDoc(secretFile.ID)), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -88,7 +88,7 @@ func TestCommunityFilesRequireCurrentPublishedBodyAndFreshArticleGrant(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "remove-private-cover", coverBody); err != nil {
+	if _, err := store.PutKnowledge(ctx, "owner", base.ID, "remove-private-cover", coverBody, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	file, metadata, err = store.OpenCommunityFile(ctx, reader, pub, "", "", true)
@@ -104,7 +104,7 @@ func TestCommunityFilesRequireCurrentPublishedBodyAndFreshArticleGrant(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.PutNote(ctx, "owner", publicNote.ID, "remove-public-image", remove, Author{}); err != nil {
+	if _, err := store.PutNote(ctx, "owner", publicNote.ID, "remove-public-image", remove, Author{}, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	if file, _, err := store.OpenCommunityFile(ctx, reader, pub, publicFile.ID, publicNote.ID, false); err == nil {

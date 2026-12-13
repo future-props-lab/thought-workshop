@@ -8,7 +8,7 @@ import (
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 )
 
-func (s *Store) TransitionKnowledge(ctx context.Context, owner, id, request string, expected int64, restore bool) (KnowledgeBase, error) {
+func (s *Store) TransitionKnowledge(ctx context.Context, owner, id, request string, expected int64, restore bool, refresh func(context.Context) error) (KnowledgeBase, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return KnowledgeBase{}, err
@@ -19,7 +19,16 @@ func (s *Store) TransitionKnowledge(ctx context.Context, owner, id, request stri
 		return KnowledgeBase{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "thought-knowledge-transition", Resource: id, Request: request, Fingerprint: hash}
-	return perform(ctx, s, scope, nil, func(tx *sql.Tx) (KnowledgeBase, error) {
+	change := newKnowledgeWrite(ctx, scope, refresh, func(_ operations.Query, saved KnowledgeBase) error {
+		if saved.ID != id || saved.Revision != expected+1 || (saved.Deleted == nil) != restore {
+			return fault.New(503, "invalid_transition_receipt", "知识库操作回执不匹配")
+		}
+		return nil
+	})
+	if result, found, err := change.start(ctx, s.db); found || err != nil {
+		return result, err
+	}
+	return change.commit(ctx, s, nil, func(tx *sql.Tx) (KnowledgeBase, error) {
 		if _, err := reserveKnowledge(ctx, tx, owner, id, expected, true); err != nil {
 			return KnowledgeBase{}, err
 		}
@@ -28,17 +37,32 @@ func (s *Store) TransitionKnowledge(ctx context.Context, owner, id, request stri
 			stamp := now()
 			deleted = &stamp
 		}
-		if _, err := tx.ExecContext(ctx, "UPDATE thought_knowledge_bases SET deleted_at=? WHERE owner_user_id=? AND id=?", deleted, owner, id); err != nil {
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_knowledge_bases SET deleted_at=? WHERE owner_user_id=? AND id=? AND revision=?", deleted, owner, id, expected+1)); err != nil {
 			return KnowledgeBase{}, err
 		}
 		if !restore {
-			if _, err := tx.ExecContext(ctx, "UPDATE thought_publications SET active=0,revision=revision+1 WHERE owner_user_id=? AND knowledge_base_id=?", owner, id); err != nil {
+			if err := unpublishKnowledge(ctx, tx, owner, id); err != nil {
 				return KnowledgeBase{}, err
 			}
 		}
 		return loadKnowledge(ctx, tx, owner, id, true)
 	})
 }
+
+// A knowledge base can have at most one publication. Missing is valid, but
+// skipping an existing publication must roll back the whole transition.
+func unpublishKnowledge(ctx context.Context, tx *sql.Tx, owner, id string) error {
+	var revision int64
+	err := tx.QueryRowContext(ctx, "SELECT revision FROM thought_publications WHERE owner_user_id=? AND knowledge_base_id=?", owner, id).Scan(&revision)
+	if err == sql.ErrNoRows {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	return operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_publications SET active=0,revision=revision+1 WHERE owner_user_id=? AND knowledge_base_id=? AND revision=?", owner, id, revision))
+}
+
 func siblings(ctx context.Context, tx *sql.Tx, owner, knowledge string, parent *string, exclude string) ([]string, error) {
 	rows, err := tx.QueryContext(ctx, "SELECT id FROM thought_notes WHERE owner_user_id=? AND knowledge_base_id=? AND parent_id IS ? AND is_home=0 AND deleted_at IS NULL AND id!=? ORDER BY position,id", owner, knowledge, parent, exclude)
 	if err != nil {
@@ -57,13 +81,13 @@ func siblings(ctx context.Context, tx *sql.Tx, owner, knowledge string, parent *
 }
 func reorder(ctx context.Context, tx *sql.Tx, owner string, ids []string) error {
 	for position, id := range ids {
-		if _, err := tx.ExecContext(ctx, "UPDATE thought_notes SET position=? WHERE owner_user_id=? AND id=?", position, owner, id); err != nil {
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_notes SET position=? WHERE owner_user_id=? AND id=?", position, owner, id)); err != nil {
 			return err
 		}
 	}
 	return nil
 }
-func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, expected, knowledgeRevision int64, action string, cascade bool) (Note, error) {
+func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, expected, knowledgeRevision int64, action string, cascade bool, refresh func(context.Context) error) (Note, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return Note{}, err
@@ -80,7 +104,14 @@ func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, e
 		return Note{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "thought-note-transition", Resource: id, Request: request, Fingerprint: hash}
-	if saved, found, err := replay[Note](ctx, s.db, scope); found || err != nil {
+	change := newKnowledgeWrite(ctx, scope, refresh, func(_ operations.Query, saved Note) error {
+		if action == "purge" || saved.ID != id || saved.Home || saved.Revision != expected+1 || (saved.Deleted != nil) != (action == "trash") {
+			return fault.New(503, "invalid_transition_receipt", "文档操作回执不匹配")
+		}
+		return nil
+	})
+	change.eraseResult = action == "purge"
+	if saved, found, err := change.start(ctx, s.db); found || err != nil {
 		return saved, err
 	}
 	current, _, err := loadNote(ctx, s.db, owner, id)
@@ -100,7 +131,7 @@ func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, e
 	if action == "purge" {
 		changes = append(changes, referenceOutcome{Kind: "note", ID: id, Expected: expected, Revision: expected + 1, Deleted: true, Assets: []string{}})
 	}
-	return performWithReceipt(ctx, s, scope, changes, func(tx *sql.Tx) (Note, error) {
+	return change.commit(ctx, s, changes, func(tx *sql.Tx) (Note, error) {
 		fresh, _, err := loadNote(ctx, tx, owner, id)
 		if err != nil {
 			return fresh, err
@@ -131,7 +162,7 @@ func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, e
 			if count > 0 {
 				return Note{}, fault.New(409, "scope_mismatch", "子文档归属冲突，不能执行级联关系修改")
 			}
-			if _, err := tx.ExecContext(ctx, "DELETE FROM thought_notes WHERE owner_user_id=? AND id=? AND revision=?", owner, id, expected); err != nil {
+			if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "DELETE FROM thought_notes WHERE owner_user_id=? AND id=? AND revision=?", owner, id, expected)); err != nil {
 				return Note{}, err
 			}
 			if err := eraseNoteReceipts(ctx, tx, scope, fresh.KnowledgeID); err != nil {
@@ -140,7 +171,7 @@ func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, e
 			return fresh, nil
 		}
 		if action == "restore" {
-			if _, err := tx.ExecContext(ctx, "UPDATE thought_notes SET deleted_at=NULL,updated_at=?,revision=revision+1 WHERE owner_user_id=? AND id=? AND revision=?", now(), owner, id, expected); err != nil {
+			if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_notes SET deleted_at=NULL,updated_at=?,revision=revision+1 WHERE owner_user_id=? AND id=? AND revision=?", now(), owner, id, expected)); err != nil {
 				return Note{}, err
 			}
 			result, _, err := loadNote(ctx, tx, owner, id)
@@ -175,7 +206,7 @@ func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, e
 			}
 		}
 		for _, target := range targets {
-			if _, err := tx.ExecContext(ctx, "UPDATE thought_notes SET deleted_at=?,updated_at=?,revision=revision+1 WHERE owner_user_id=? AND id=? AND deleted_at IS NULL", now(), now(), owner, target); err != nil {
+			if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_notes SET deleted_at=?,updated_at=?,revision=revision+1 WHERE owner_user_id=? AND id=? AND deleted_at IS NULL", now(), now(), owner, target)); err != nil {
 				return Note{}, err
 			}
 			if _, err := tx.ExecContext(ctx, "UPDATE thought_published_articles SET active=0,revision=revision+1 WHERE note_id=?", target); err != nil {
@@ -191,5 +222,5 @@ func (s *Store) TransitionNote(ctx context.Context, owner, id, request string, e
 		}
 		result, _, err := loadNote(ctx, tx, owner, id)
 		return result, err
-	}, action == "purge")
+	})
 }

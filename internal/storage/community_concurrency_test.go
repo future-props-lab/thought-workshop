@@ -17,7 +17,7 @@ func TestCommunityDirectoryAndFinalAuthorityDoNotBlockOtherNotes(t *testing.T) {
 			store, db, _ := fixture(t)
 			base := knowledge(t, store)
 			ctx := context.Background()
-			note, err := store.CreateNote(ctx, "owner", "source", noteBody(t, base.ID, 0, nil), Author{})
+			note, err := store.CreateNote(ctx, "owner", "source", noteBody(t, base.ID, 0, nil), Author{}, context.Context.Err)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -63,7 +63,7 @@ func TestCommunityDirectoryAndFinalAuthorityDoNotBlockOtherNotes(t *testing.T) {
 				t.Fatal("publication never reached controlled external call")
 			}
 			independent, cancel := context.WithTimeout(ctx, time.Second)
-			_, writeErr := store.CreateNote(independent, "owner", "independent-write", noteBody(t, base.ID, 1, nil), Author{})
+			_, writeErr := store.CreateNote(independent, "owner", "independent-write", noteBody(t, base.ID, 1, nil), Author{}, context.Context.Err)
 			cancel()
 			close(release)
 			select {
@@ -87,7 +87,7 @@ func TestCommunityRevocationAfterPreparationAbortsWithoutPublishing(t *testing.T
 	store, db, files := fixture(t)
 	base := knowledge(t, store)
 	ctx := context.Background()
-	note, err := store.CreateNote(ctx, "owner", "source", noteBody(t, base.ID, 0, nil), Author{})
+	note, err := store.CreateNote(ctx, "owner", "source", noteBody(t, base.ID, 0, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -121,7 +121,7 @@ func TestPublicationCASRecheckedAfterUnlockedDirectoryRead(t *testing.T) {
 	store, db, _ := fixture(t)
 	base := knowledge(t, store)
 	ctx := context.Background()
-	note, err := store.CreateNote(ctx, "owner", "source", noteBody(t, base.ID, 0, nil), Author{})
+	note, err := store.CreateNote(ctx, "owner", "source", noteBody(t, base.ID, 0, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

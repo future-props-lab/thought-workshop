@@ -17,7 +17,7 @@ func tableFixture(t *testing.T, store *Store) (Note, multitable.Table) {
 	base := knowledge(t, store)
 	body := noteBody(t, base.ID, base.Revision, nil)
 	body.Kind = "multitable"
-	note, err := store.CreateNote(context.Background(), "owner", "table-once", body, Author{ID: "actor"})
+	note, err := store.CreateNote(context.Background(), "owner", "table-once", body, Author{ID: "actor"}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -87,7 +87,7 @@ func TestTableMembersHistoricalOriginalsEntityOwnershipAndCSV(t *testing.T) {
 	}
 	body := noteBody(t, base.ID, base.Revision, nil)
 	body.Kind = "multitable"
-	other, err := store.CreateNote(ctx, "owner", "other-table", body, Author{})
+	other, err := store.CreateNote(ctx, "owner", "other-table", body, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

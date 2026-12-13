@@ -41,7 +41,7 @@ func portableImportFixture(t *testing.T) []byte {
 	if err != nil {
 		t.Fatal(err)
 	}
-	plain, err := store.CreateNote(ctx, "owner", "portable-plain", noteBody(t, base.ID, base.Revision, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": asset.ID}}}}), Author{ID: "old-account", Name: "Preserved name"})
+	plain, err := store.CreateNote(ctx, "owner", "portable-plain", noteBody(t, base.ID, base.Revision, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": asset.ID}}}}), Author{ID: "old-account", Name: "Preserved name"}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +64,7 @@ func portableImportFixture(t *testing.T) []byte {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.TransitionKnowledge(ctx, "owner", base.ID, "portable-trash", base.Revision, false); err != nil {
+	if _, err := store.TransitionKnowledge(ctx, "owner", base.ID, "portable-trash", base.Revision, false, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	backup, err := store.ExportBackup(ctx, "owner", "", t.TempDir())
@@ -117,7 +117,7 @@ func TestPortableImportRestoresWholeClosureWithIndependentIDsAndImmutableReceipt
 	if _, err := store.GetNote(ctx, "destination", result.Notes[0]); err == nil {
 		t.Fatal("import reopened a trashed source library")
 	}
-	if _, err := store.TransitionKnowledge(ctx, "destination", result.Knowledge[0], "restore-imported", 0, true); err != nil {
+	if _, err := store.TransitionKnowledge(ctx, "destination", result.Knowledge[0], "restore-imported", 0, true, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	var tableID string

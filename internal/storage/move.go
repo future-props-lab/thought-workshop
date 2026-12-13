@@ -3,11 +3,13 @@ package storage
 import (
 	"context"
 	"database/sql"
+	"slices"
+
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 )
 
-func (s *Store) Move(ctx context.Context, owner, knowledge, request, item string, expected int64, parent, before *string) (Directory, error) {
+func (s *Store) Move(ctx context.Context, owner, knowledge, request, item string, expected int64, parent, before *string, refresh func(context.Context) error) (Directory, error) {
 	unlock, err := s.lock(ctx)
 	if err != nil {
 		return Directory{}, err
@@ -18,7 +20,20 @@ func (s *Store) Move(ctx context.Context, owner, knowledge, request, item string
 		return Directory{}, err
 	}
 	scope := operations.Scope{Owner: owner, Kind: "thought-directory-move", Resource: knowledge, Request: request, Fingerprint: hash}
-	return perform(ctx, s, scope, nil, func(tx *sql.Tx) (Directory, error) {
+	change := newKnowledgeWrite(ctx, scope, refresh, func(q operations.Query, saved Directory) error {
+		home, err := activeKnowledgeHome(ctx, q, owner, knowledge)
+		if err != nil {
+			return err
+		}
+		if saved.Knowledge.ID != knowledge || saved.Knowledge.HomeID != home || saved.Knowledge.Revision != expected+1 || saved.Knowledge.Deleted != nil {
+			return fault.New(503, "invalid_move_receipt", "目录移动回执不匹配")
+		}
+		return nil
+	})
+	if result, found, err := change.start(ctx, s.db); found || err != nil {
+		return result, err
+	}
+	return change.commit(ctx, s, nil, func(tx *sql.Tx) (Directory, error) {
 		if _, err := reserveKnowledge(ctx, tx, owner, knowledge, expected, false); err != nil {
 			return Directory{}, err
 		}
@@ -54,47 +69,18 @@ func (s *Store) Move(ctx context.Context, owner, knowledge, request, item string
 		}
 		index := len(ids)
 		if before != nil {
-			index = -1
-			for i, id := range ids {
-				if id == *before {
-					index = i
-					break
-				}
-			}
+			index = slices.Index(ids, *before)
 			if index < 0 {
 				return Directory{}, fault.New(422, "thought_error", "排序目标不存在或不在同一目录")
 			}
 		}
-		if _, err := tx.ExecContext(ctx, "UPDATE thought_notes SET parent_id=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=?", parent, now(), owner, item); err != nil {
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE thought_notes SET parent_id=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=?", parent, now(), owner, item, current.Revision)); err != nil {
 			return Directory{}, err
 		}
-		ids = append(ids, "")
-		copy(ids[index+1:], ids[index:])
-		ids[index] = item
+		ids = slices.Insert(ids, index, item)
 		if err := reorder(ctx, tx, owner, ids); err != nil {
 			return Directory{}, err
 		}
-		return directoryIn(ctx, tx, owner, knowledge)
+		return directory(ctx, tx, owner, knowledge)
 	})
-}
-func directoryIn(ctx context.Context, tx *sql.Tx, owner, id string) (Directory, error) {
-	result := Directory{Documents: []NoteSummary{}}
-	knowledge, err := loadKnowledge(ctx, tx, owner, id, false)
-	if err != nil {
-		return result, err
-	}
-	result.Knowledge = knowledge
-	rows, err := tx.QueryContext(ctx, "SELECT "+noteColumns+" FROM thought_notes n WHERE n.owner_user_id=? AND n.knowledge_base_id=? AND n.deleted_at IS NULL AND n.is_home=0 ORDER BY n.position,n.id", owner, id)
-	if err != nil {
-		return result, err
-	}
-	defer rows.Close()
-	for rows.Next() {
-		note, _, err := scanNote(rows)
-		if err != nil {
-			return result, err
-		}
-		result.Documents = append(result.Documents, note.NoteSummary)
-	}
-	return result, rows.Err()
 }

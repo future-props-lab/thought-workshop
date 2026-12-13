@@ -142,7 +142,7 @@ func TestNoteEditingRetainsHistoricalOriginalsAndOneReceipt(t *testing.T) {
 	}
 	doc := map[string]any{"type": "doc", "content": []any{map[string]any{"type": "paragraph", "content": []any{map[string]any{"type": "text", "text": "中文🧭"}}}, map[string]any{"type": "image", "attrs": map[string]any{"assetId": image.ID}}, map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": attachment.ID, "filename": "untrusted.txt", "mimeType": "application/octet-stream", "byteSize": 999}}}}
 	body := noteBody(t, base.ID, 0, doc)
-	created, err := store.CreateNote(ctx, "owner", "create-once", body, Author{ID: "actor", Name: "Author"})
+	created, err := store.CreateNote(ctx, "owner", "create-once", body, Author{ID: "actor", Name: "Author"}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -153,7 +153,7 @@ func TestNoteEditingRetainsHistoricalOriginalsAndOneReceipt(t *testing.T) {
 		t.Fatal("attachment metadata was not obtained from owning library")
 	}
 	hashDoc := string(created.Document)
-	replay, err := store.CreateNote(ctx, "owner", "create-once", body, Author{ID: "actor", Name: "Author"})
+	replay, err := store.CreateNote(ctx, "owner", "create-once", body, Author{ID: "actor", Name: "Author"}, context.Context.Err)
 	if err != nil || replay.ID != created.ID || string(replay.Document) != hashDoc {
 		t.Fatal("creation replay changed document", err)
 	}
@@ -169,7 +169,7 @@ func TestNoteEditingRetainsHistoricalOriginalsAndOneReceipt(t *testing.T) {
 	var group sync.WaitGroup
 	for range 12 {
 		group.Go(func() {
-			result, err := store.EditNote(ctx, "owner", created.ID, batch, Author{ID: "actor", Name: "Author"})
+			result, err := store.EditNote(ctx, "owner", created.ID, batch, Author{ID: "actor", Name: "Author"}, context.Context.Err)
 			if err != nil || result.Revision != 1 {
 				t.Error("edit replay", result.Revision, err)
 			}
@@ -193,7 +193,7 @@ func TestNoteEditingRetainsHistoricalOriginalsAndOneReceipt(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = store.PutNote(ctx, "owner", created.ID, "stale", stale, Author{})
+	_, err = store.PutNote(ctx, "owner", created.ID, "stale", stale, Author{}, context.Context.Err)
 	if public, ok := err.(*fault.Error); !ok || public.Status != 409 || len(public.Current) == 0 {
 		t.Fatal("stale save lost safe current snapshot", err)
 	}
@@ -206,7 +206,7 @@ func TestNoteHistoryFailureRollsBackContentDirectoryAndReferenceOutcomes(t *test
 		t.Fatal(err)
 	}
 	body := noteBody(t, base.ID, 0, nil)
-	if _, err := store.CreateNote(ctx, "owner", "failing-create", body, Author{}); err == nil {
+	if _, err := store.CreateNote(ctx, "owner", "failing-create", body, Author{}, context.Context.Err); err == nil {
 		t.Fatal("failed history append reported success")
 	}
 	current, err := store.GetKnowledge(ctx, "owner", base.ID)
@@ -217,7 +217,7 @@ func TestNoteHistoryFailureRollsBackContentDirectoryAndReferenceOutcomes(t *test
 		t.Fatal(err)
 	}
 	body.Kind = "multitable"
-	created, err := store.CreateDocument(ctx, "owner", "table-create", body, Author{})
+	created, err := store.CreateDocument(ctx, "owner", "table-create", body, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

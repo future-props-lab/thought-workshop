@@ -33,11 +33,11 @@ func TestCommunityEmbeddedTableRequiresIndependentTargetArticleGrant(t *testing.
 		t.Fatal(err)
 	}
 	embed := map[string]any{"type": "doc", "content": []any{map[string]any{"type": "multitableView", "attrs": map[string]any{"noteId": target.ID, "tableId": table.ID, "viewId": table.Views[0].ID}}}}
-	parent, err := store.CreateNote(ctx, "owner", "parent-document", noteBody(t, parentBase.ID, 0, embed), Author{})
+	parent, err := store.CreateNote(ctx, "owner", "parent-document", noteBody(t, parentBase.ID, 0, embed), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	unrelated, err := store.CreateNote(ctx, "owner", "unrelated-document", noteBody(t, parentBase.ID, 1, nil), Author{})
+	unrelated, err := store.CreateNote(ctx, "owner", "unrelated-document", noteBody(t, parentBase.ID, 1, nil), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -16,14 +16,14 @@ func TestDuplicateTreeRemapsReferencesAndPreservesTableHistory(t *testing.T) {
 	store, db, _ := fixture(t)
 	ctx := context.Background()
 	base := knowledge(t, store)
-	root, err := store.CreateNote(ctx, "owner", "copy-root", noteBody(t, base.ID, 0, nil), Author{ID: "author"})
+	root, err := store.CreateNote(ctx, "owner", "copy-root", noteBody(t, base.ID, 0, nil), Author{ID: "author"}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
 	childBody := noteBody(t, base.ID, 1, nil)
 	childBody.Kind = "multitable"
 	childBody.ParentID = &root.ID
-	child, err := store.CreateNote(ctx, "owner", "copy-child", childBody, Author{ID: "author"})
+	child, err := store.CreateNote(ctx, "owner", "copy-child", childBody, Author{ID: "author"}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -50,7 +50,7 @@ func TestDuplicateTreeRemapsReferencesAndPreservesTableHistory(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.PutNote(ctx, "owner", root.ID, "embed-child", edited, Author{}); err != nil {
+	if _, err := store.PutNote(ctx, "owner", root.ID, "embed-child", edited, Author{}, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	snapshot, err := store.CopySnapshot(ctx, "owner", root.ID, true)
@@ -135,14 +135,14 @@ func TestDuplicateRollbackRetryAndPerDocumentSourceGuard(t *testing.T) {
 		t.Fatal(err)
 	}
 	rootBody := noteBody(t, base.ID, 0, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "image", "attrs": map[string]any{"assetId": image.ID}}}})
-	root, err := store.CreateNote(ctx, "owner", "rollback-root", rootBody, Author{})
+	root, err := store.CreateNote(ctx, "owner", "rollback-root", rootBody, Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
 	childBody := noteBody(t, base.ID, 1, nil)
 	childBody.ParentID = &root.ID
 	childBody.Title = "Injected failure child"
-	if _, err := store.CreateNote(ctx, "owner", "rollback-child", childBody, Author{}); err != nil {
+	if _, err := store.CreateNote(ctx, "owner", "rollback-child", childBody, Author{}, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	makeBody := func(snapshot DuplicateSnapshot) knowledgetools.DuplicateInput {
@@ -188,7 +188,7 @@ func TestDuplicateRollbackRetryAndPerDocumentSourceGuard(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.PutNote(ctx, "owner", root.ID, "change-source", edit, Author{}); err != nil {
+	if _, err := store.PutNote(ctx, "owner", root.ID, "change-source", edit, Author{}, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	current, err = store.GetKnowledge(ctx, "owner", base.ID)

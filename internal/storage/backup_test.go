@@ -80,7 +80,7 @@ func TestBackupContainsTrashHistoriesTemplatesCheckpointsAndRemovedTableFiles(t 
 		t.Fatal(err)
 	}
 	body := noteBody(t, base.ID, base.Revision, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": current.ID}}}})
-	plain, err := store.CreateNote(ctx, "owner", "plain", body, Author{ID: "editor", Name: "Original name"})
+	plain, err := store.CreateNote(ctx, "owner", "plain", body, Author{ID: "editor", Name: "Original name"}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -107,7 +107,7 @@ func TestBackupContainsTrashHistoriesTemplatesCheckpointsAndRemovedTableFiles(t 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.TransitionKnowledge(ctx, "owner", base.ID, "trash-library", base.Revision, false); err != nil {
+	if _, err := store.TransitionKnowledge(ctx, "owner", base.ID, "trash-library", base.Revision, false, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := store.GetNote(ctx, "owner", note.ID); err == nil {
@@ -194,7 +194,7 @@ func TestBackupRejectsMissingOriginalCorruptHistoryAndCancelledRequestsWithoutAr
 	if err != nil {
 		t.Fatal(err)
 	}
-	plain, err := store.CreateNote(ctx, "owner", "missing-original-note", noteBody(t, base.ID, base.Revision, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": asset.ID}}}}), Author{})
+	plain, err := store.CreateNote(ctx, "owner", "missing-original-note", noteBody(t, base.ID, base.Revision, map[string]any{"type": "doc", "content": []any{map[string]any{"type": "attachment", "attrs": map[string]any{"assetId": asset.ID}}}}), Author{}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

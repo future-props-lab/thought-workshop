@@ -2,6 +2,7 @@ package storage
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"testing"
 
@@ -78,13 +79,13 @@ func TestIgnoredHistoryAssetRollsBackNoteCreation(t *testing.T) {
 	if _, err := db.Exec("CREATE TRIGGER ignore_asset BEFORE INSERT ON thought_history_assets BEGIN SELECT RAISE(IGNORE); END"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.CreateNote(t.Context(), "owner", "history-asset", body, Author{}); err == nil || rows(t, db, "SELECT count(*) FROM thought_notes WHERE is_home=0") != 0 {
+	if _, err := store.CreateNote(t.Context(), "owner", "history-asset", body, Author{}, context.Context.Err); err == nil || rows(t, db, "SELECT count(*) FROM thought_notes WHERE is_home=0") != 0 {
 		t.Fatal("note committed without a history asset", err)
 	}
 	if _, err := db.Exec("DROP TRIGGER ignore_asset"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := store.CreateNote(t.Context(), "owner", "history-asset", body, Author{}); err != nil || rows(t, db, "SELECT count(*) FROM thought_history_assets") != 1 {
+	if _, err := store.CreateNote(t.Context(), "owner", "history-asset", body, Author{}, context.Context.Err); err != nil || rows(t, db, "SELECT count(*) FROM thought_history_assets") != 1 {
 		t.Fatal("note retry did not restore the attachment", err)
 	}
 }
