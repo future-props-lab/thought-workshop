@@ -11,6 +11,34 @@ export const fieldTypes = [
   { value: "note", label: "笔记引用" },
   { value: "person", label: "人员" },
 ];
+export function conditionOperators(field: Field) {
+  return [
+    { value: "eq", label: "等于" },
+    { value: "ne", label: "不等于" },
+    { value: "empty", label: "为空" },
+    { value: "not_empty", label: "不为空" },
+    ...([
+      "text",
+      "url",
+      "single",
+      "multi",
+      "attachment",
+      "note",
+      "person",
+    ].includes(field.type)
+      ? [{ value: "contains", label: "包含" }]
+      : []),
+    ...(["number", "date"].includes(field.type)
+      ? [
+          { value: "gt", label: "大于" },
+          { value: "gte", label: "大于等于" },
+          { value: "lt", label: "小于" },
+          { value: "lte", label: "小于等于" },
+        ]
+      : []),
+  ];
+}
+
 export const uid = () => crypto.randomUUID();
 export const newTable = (position: number): Table => ({
   id: uid(),

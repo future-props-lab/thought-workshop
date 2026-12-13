@@ -1,39 +1,11 @@
 import { Plus, X } from "lucide-react";
 import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 import { CustomDateInput } from "@fpl/controls/date-input";
-import type { Config, Field, Table } from "./api";
-import { uid } from "./model";
+import type { Config, Table } from "./api";
+import { conditionOperators, uid } from "./model";
 import { PersonChoices } from "./PersonField";
 
 type Rule = NonNullable<Config["color_rules"]>[number];
-
-function operators(field: Field) {
-  return [
-    { value: "eq", label: "等于" },
-    { value: "ne", label: "不等于" },
-    { value: "empty", label: "为空" },
-    { value: "not_empty", label: "不为空" },
-    ...([
-      "text",
-      "url",
-      "single",
-      "multi",
-      "attachment",
-      "note",
-      "person",
-    ].includes(field.type)
-      ? [{ value: "contains", label: "包含" }]
-      : []),
-    ...(["number", "date"].includes(field.type)
-      ? [
-          { value: "gt", label: "大于" },
-          { value: "gte", label: "大于等于" },
-          { value: "lt", label: "小于" },
-          { value: "lte", label: "小于等于" },
-        ]
-      : []),
-  ];
-}
 
 export function ColorRuleEditor({
   table,
@@ -79,7 +51,7 @@ export function ColorRuleEditor({
                 <CustomSelect
                   ariaLabel={`填色 ${index + 1} 条件`}
                   value={rule.operator}
-                  options={operators(field)}
+                  options={conditionOperators(field)}
                   onChange={(operator) =>
                     patch({ operator: operator as Rule["operator"] })
                   }

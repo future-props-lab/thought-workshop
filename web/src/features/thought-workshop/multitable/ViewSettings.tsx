@@ -19,6 +19,7 @@ import type { ViewSection } from "./Toolbar";
 import { ColorRuleEditor } from "./ColorRuleEditor";
 import { PersonChoices } from "./PersonField";
 import { Modal } from "./Modal";
+import { conditionOperators } from "./model";
 import "./view-settings.css";
 
 const sections: [ViewSection, string, LucideIcon][] = [
@@ -263,31 +264,6 @@ export function ViewSettings({
           <div className="multitable-rule-list">
             {filters.map((f, i) => {
               const field = table.fields.find((x) => x.id === f.field_id)!;
-              const operators = [
-                { value: "eq", label: "等于" },
-                { value: "ne", label: "不等于" },
-                { value: "empty", label: "为空" },
-                { value: "not_empty", label: "不为空" },
-                ...([
-                  "text",
-                  "url",
-                  "single",
-                  "multi",
-                  "attachment",
-                  "note",
-                  "person",
-                ].includes(field.type)
-                  ? [{ value: "contains", label: "包含" }]
-                  : []),
-                ...(["number", "date"].includes(field.type)
-                  ? [
-                      { value: "gt", label: "大于" },
-                      { value: "gte", label: "大于等于" },
-                      { value: "lt", label: "小于" },
-                      { value: "lte", label: "小于等于" },
-                    ]
-                  : []),
-              ];
               const patch = (v: Partial<typeof f>) =>
                 setConfig({
                   filters: filters.map((x, j) =>
@@ -307,7 +283,7 @@ export function ViewSettings({
                   <CustomSelect
                     ariaLabel={`筛选 ${i + 1} 条件`}
                     value={f.operator}
-                    options={operators}
+                    options={conditionOperators(field)}
                     onChange={(v) =>
                       patch({ operator: v as typeof f.operator })
                     }
