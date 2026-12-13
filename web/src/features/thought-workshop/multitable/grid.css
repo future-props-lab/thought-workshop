@@ -45,7 +45,7 @@
   height: 36px;
 }
 .multitable-grid-row.is-filled {
-  background: color-mix(in srgb, var(--row-fill) 32%, transparent);
+  --row-background: color-mix(in srgb, var(--row-fill) 32%, var(--table-bg));
 }
 .multitable-grid-header > div:not(.multitable-row-number) {
   position: relative;
@@ -77,7 +77,8 @@
   box-sizing: border-box;
 }
 .multitable-grid-row {
-  background: var(--table-bg);
+  --row-background: var(--table-bg);
+  background: var(--row-background);
 }
 .multitable-grid-row > [role="gridcell"] {
   padding: 4px 8px;
@@ -86,11 +87,11 @@
   overflow: hidden;
   gap: 4px;
   font-size: 13px;
-  background: var(--table-bg);
+  background: var(--row-background);
 }
 .multitable-grid-row:hover > [role="gridcell"],
 .multitable-grid-row:hover > .multitable-row-number {
-  background: color-mix(in srgb, var(--text) 4%, var(--table-bg));
+  background: color-mix(in srgb, var(--text) 4%, var(--row-background));
 }
 .multitable-grid-row > [aria-selected="true"],
 .multitable-grid-row:hover > [aria-selected="true"] {
@@ -105,7 +106,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: var(--table-bg);
+  background: var(--row-background, var(--table-bg));
   color: var(--faint);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
