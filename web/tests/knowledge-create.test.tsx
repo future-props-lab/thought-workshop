@@ -13,7 +13,8 @@ const api = vi.hoisted(() => ({
   GET: vi.fn(),
   DELETE: vi.fn(),
 }));
-vi.mock("@platform/api/client", () => ({
+vi.mock("@platform/api/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@platform/api/client")>()),
   api,
   requestApi: () => {
     throw new Error("unexpected request");

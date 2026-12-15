@@ -8,7 +8,8 @@ import { AccountAccessProvider } from "@platform/auth/AccountAccess";
 import { ThoughtWorkshopPage } from "@features/thought-workshop/ThoughtWorkshopPage";
 
 const api = vi.hoisted(() => ({ GET: vi.fn(), POST: vi.fn() }));
-vi.mock("@platform/api/client", () => ({
+vi.mock("@platform/api/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@platform/api/client")>()),
   api,
   fetchApiBlob: vi.fn(),
   requestApi: vi.fn(),
