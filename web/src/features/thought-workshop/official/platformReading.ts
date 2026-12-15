@@ -25,7 +25,7 @@ export const PLATFORM_READING: Record<
   },
   "general/accounts": {
     summary:
-      "确认当前空间、区分阅读和管理权限，并安全处理成员变更与自动化凭证。",
+      "确认当前账号与私人资源归属，区分社区文章授权和管理权限，并安全使用自动化凭证。",
     related: [
       {
         libraryId: "general",
@@ -274,7 +274,7 @@ export const PLATFORM_READING: Record<
   },
   "presentation-workshop/delivery": {
     summary:
-      "预检导入 PPTX 与文稿包，交付原生对象、图片和打印 PDF，核对转换报告与跨空间素材。",
+      "预检导入 PPTX 与文稿包，交付原生对象、图片和打印 PDF，核对转换报告与导入后的素材引用。",
     related: [
       {
         libraryId: "presentation-workshop",
