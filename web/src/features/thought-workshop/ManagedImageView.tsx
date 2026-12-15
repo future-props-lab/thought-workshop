@@ -1,6 +1,7 @@
 import { LoadingState } from "@shared/ui/LoadingState";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { useDocumentAccess } from "./DocumentAccess";
+import { trackPointerSession } from "./pointerSession";
 import { selectMediaNode } from "./selectMediaNode";
 import {
   useEffect,
@@ -105,36 +106,14 @@ export function ManagedImageView({
   }, [originalImage.url]);
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const resize = useRef<{
-    startX: number;
-    startWidth: number;
-    direction: 1 | -1;
-  } | null>(null);
+  const resize = useRef<(() => void) | null>(null);
   const crop = readCrop(node.attrs);
   const align = readAlign(node.attrs.align);
   const displayWidth = Number(node.attrs.width) || 480;
   const caption = String(node.attrs.caption || "");
   const alt = String(node.attrs.alt || "");
 
-  useEffect(() => {
-    const onMove = (event: PointerEvent) => {
-      if (!resize.current) return;
-      const next = clampWidth(
-        resize.current.startWidth +
-          resize.current.direction * (event.clientX - resize.current.startX),
-      );
-      updateAttributes({ width: next });
-    };
-    const onUp = () => {
-      resize.current = null;
-    };
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-    };
-  }, [updateAttributes]);
+  useEffect(() => () => resize.current?.(), []);
 
   useEffect(() => {
     if (!selected || !editor.isEditable || cropping) return;
@@ -211,14 +190,23 @@ export function ManagedImageView({
   };
 
   const beginResize = (event: ReactPointerEvent, direction: 1 | -1) => {
+    if (resize.current || !editor.isEditable) return;
     event.preventDefault();
     event.stopPropagation();
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-    resize.current = {
-      startX: event.clientX,
-      startWidth: frameRef.current?.offsetWidth || displayWidth,
-      direction,
+    const startX = event.clientX;
+    const startWidth = frameRef.current?.offsetWidth || displayWidth;
+    const done = () => {
+      resize.current = null;
     };
+    resize.current = trackPointerSession({
+      pointerId: event.pointerId,
+      capture: event.currentTarget as HTMLElement,
+      move: (pointer) => updateAttributes({
+        width: clampWidth(startWidth + direction * (pointer.clientX - startX)),
+      }),
+      finish: done,
+      cancel: done,
+    });
   };
   const cropAspect =
     crop && natural.width > 0 && natural.height > 0
