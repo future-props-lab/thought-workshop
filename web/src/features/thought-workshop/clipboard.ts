@@ -1,4 +1,28 @@
 import {
+  THOUGHT_CLIPBOARD_MIME,
+  THOUGHT_CLIPBOARD_WEB_MIME,
+  THOUGHT_CLIPBOARD_VERSION,
+  THOUGHT_CLIPBOARD_MAX_BYTES,
+  ThoughtClipboardFormatError,
+  uniqueImageIds,
+  isPayload,
+  parsePayloadText,
+  rewriteAssetIds,
+  validateImageAssets,
+  type ClipboardAsset,
+  type ThoughtClipboardPayload,
+} from "./clipboardModel";
+import {
+  htmlWithInlineAssets,
+  hasInlineImageData,
+  imageSourceScope,
+  inThoughtFigure,
+  readCanvasHTML,
+  htmlAssetKey,
+  sanitizeThoughtPastedHTML,
+  hasUnrecoverableManagedImage,
+} from "./clipboardHtml";
+import {
   bytesToBase64,
   base64ToBytes,
   resolveImageMime,
@@ -19,33 +43,6 @@ import {
 } from "@tiptap/pm/model";
 import { fetchApiBlob } from "@platform/api/client";
 import { uploadImage } from "./api";
-
-export const THOUGHT_CLIPBOARD_MIME =
-  "application/vnd.future-props-lab.thought+json";
-/** Chromium/Electron ClipboardItem key; paste events cannot read this via getData. */
-export const THOUGHT_CLIPBOARD_WEB_MIME = `web ${THOUGHT_CLIPBOARD_MIME}`;
-export const THOUGHT_CLIPBOARD_VERSION = 1;
-export const THOUGHT_CLIPBOARD_MAX_BYTES = 128 * 1024 * 1024;
-
-export class ThoughtClipboardFormatError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "ThoughtClipboardFormatError";
-  }
-}
-
-type ClipboardAsset = {
-  mimeType: string;
-  data: string;
-  filename: string;
-};
-
-export type ThoughtClipboardPayload = {
-  version: 1;
-  sourceScopeId: string | null;
-  fragment: { type: "doc"; content: JSONContent[] };
-  assets: Record<string, ClipboardAsset>;
-};
 
 type ClipboardSelection = {
   fragment: Fragment;
@@ -68,20 +65,6 @@ function rememberSessionPayload(payload: ThoughtClipboardPayload) {
   sessionPayload = payload;
 }
 
-function uniqueImageIds(content: JSONContent[], result = new Set<string>()) {
-  if (!Array.isArray(content)) return [...result];
-  for (const node of content) {
-    if (node.type === "image" && typeof node.attrs?.assetId === "string")
-      result.add(node.attrs.assetId);
-    if (node.type === "canvas")
-      canvasAssetIds(parseCanvasScene(node.attrs?.scene)).forEach((id) =>
-        result.add(id),
-      );
-    if (node.content) uniqueImageIds(node.content, result);
-  }
-  return [...result];
-}
-
 function selectionContent(editor: Editor): ClipboardSelection {
   const fragment = editor.state.selection.content().content;
   const wrapper = document.createElement("div");
@@ -95,41 +78,6 @@ function selectionContent(editor: Editor): ClipboardSelection {
     text: fragment.textBetween(0, fragment.size, "\n\n"),
     imageIds: uniqueImageIds(Array.isArray(content) ? content : [content]),
   };
-}
-
-function hasInlineImageData(image: Element) {
-  return /^data:[^;,]+;base64,/i.test(image.getAttribute("src") || "");
-}
-
-function imageSourceScope(image: Element) {
-  const figure = image.closest("figure[data-thought-image]");
-  return (
-    image.getAttribute("data-fpl-source-scope") ??
-    figure?.getAttribute("data-fpl-source-scope")
-  );
-}
-
-function inThoughtFigure(image: Element) {
-  return Boolean(image.closest("figure[data-thought-image]"));
-}
-
-function scopeDiffers(image: Element, targetScopeId?: string) {
-  return imageSourceScope(image) !== (targetScopeId ?? "");
-}
-
-function isMigratableInlineImage(
-  image: Element,
-  targetScopeId?: string,
-  preserveMigratableImages = false,
-) {
-  if (!preserveMigratableImages || !hasInlineImageData(image)) return false;
-  const assetId = image.getAttribute("data-asset-id");
-  if (assetId) return scopeDiffers(image, targetScopeId);
-  return inThoughtFigure(image);
-}
-
-function dataUrl(mimeType: string, data: string) {
-  return `data:${mimeType || "application/octet-stream"};base64,${data}`;
 }
 
 function assetFilename(node: JSONContent[], assetId: string) {
@@ -192,40 +140,6 @@ async function serializeSelection(
     fragment: { type: "doc", content },
     assets,
   };
-}
-
-function htmlWithInlineAssets(html: string, payload: ThoughtClipboardPayload) {
-  const parsed = new DOMParser().parseFromString(html, "text/html");
-  parsed
-    .querySelectorAll(
-      "span[data-document-reference],div[data-document-card],div[data-document-directory]",
-    )
-    .forEach((reference) => {
-      reference.setAttribute(
-        "data-fpl-source-scope",
-        payload.sourceScopeId || "",
-      );
-    });
-  parsed.querySelectorAll("pre[data-fpl-canvas]").forEach((canvas) => {
-    const scene = parseCanvasScene(JSON.parse(canvas.textContent || ""));
-    const assets = Object.fromEntries(
-      canvasAssetIds(scene).map((id) => [id, payload.assets[id]]),
-    );
-    canvas.setAttribute("data-fpl-source-scope", payload.sourceScopeId || "");
-    if (Object.keys(assets).length)
-      canvas.setAttribute("data-fpl-canvas-assets", JSON.stringify(assets));
-  });
-  parsed.querySelectorAll("img[data-asset-id]").forEach((image) => {
-    const assetId = image.getAttribute("data-asset-id");
-    const asset = assetId ? payload.assets[assetId] : undefined;
-    if (!asset) return;
-    image.setAttribute("src", dataUrl(asset.mimeType, asset.data));
-    image.setAttribute("data-fpl-source-scope", payload.sourceScopeId || "");
-    const figure = image.closest("figure[data-thought-image]");
-    if (figure)
-      figure.setAttribute("data-fpl-source-scope", payload.sourceScopeId || "");
-  });
-  return parsed.body.innerHTML;
 }
 
 function clipboardJson(payload: ThoughtClipboardPayload) {
@@ -325,305 +239,6 @@ export async function writeThoughtClipboard(
   }
   if (legacyCopy(selected.text)) return;
   throw new Error("当前浏览器不允许访问剪贴板");
-}
-
-function removeManagedImage(image: Element) {
-  const figure = image.closest("figure[data-thought-image]");
-  (figure ?? image).remove();
-}
-
-function readCanvasHTML(canvas: Element, targetScopeId?: string) {
-  let scene;
-  try {
-    scene = parseCanvasScene(JSON.parse(canvas.textContent || ""));
-  } catch {
-    throw new ThoughtClipboardFormatError("剪贴板画板数据无效或版本不支持。");
-  }
-  const sourceScope = canvas.getAttribute("data-fpl-source-scope");
-  const needsMigration =
-    canvasAssetIds(scene).length > 0 &&
-    (!sourceScope || sourceScope !== targetScopeId);
-  let assets: Record<string, ClipboardAsset> = {};
-  if (needsMigration) {
-    try {
-      const value: unknown = JSON.parse(
-        canvas.getAttribute("data-fpl-canvas-assets") || "null",
-      );
-      if (!value || typeof value !== "object" || Array.isArray(value))
-        throw new Error();
-      assets = value as Record<string, ClipboardAsset>;
-      validateImageAssets([{ type: "canvas", attrs: { scene } }], assets);
-    } catch {
-      throw new Error(
-        "剪贴板画板中的图片缺少可迁移数据，请重新复制或使用导出导入。",
-      );
-    }
-  }
-  return { scene, assets, sourceScope, needsMigration };
-}
-
-function htmlAssetKey(sourceScope: string | null | undefined, assetId: string) {
-  return JSON.stringify([sourceScope ?? null, assetId]);
-}
-
-export function sanitizeThoughtPastedHTML(
-  html: string,
-  targetScopeId?: string,
-  options: { preserveMigratableImages?: boolean } = {},
-) {
-  const parsed = new DOMParser().parseFromString(html, "text/html");
-  parsed
-    .querySelectorAll("script,iframe,object,embed,style")
-    .forEach((node) => node.remove());
-  parsed.querySelectorAll("pre[data-fpl-canvas]").forEach((canvas) => {
-    try {
-      const { scene, needsMigration } = readCanvasHTML(canvas, targetScopeId);
-      if (needsMigration && !options.preserveMigratableImages) {
-        canvas.remove();
-        return;
-      }
-      // Keep only validated scene JSON, never markup nested in the pre block.
-      canvas.textContent = JSON.stringify(scene);
-      if (!needsMigration) canvas.removeAttribute("data-fpl-canvas-assets");
-    } catch {
-      canvas.remove();
-    }
-  });
-  parsed.querySelectorAll("img").forEach((image) => {
-    const assetId = image.getAttribute("data-asset-id");
-    const sourceScope = imageSourceScope(image);
-    const migratable = isMigratableInlineImage(
-      image,
-      targetScopeId,
-      options.preserveMigratableImages,
-    );
-    if (
-      !assetId &&
-      !(
-        options.preserveMigratableImages &&
-        inThoughtFigure(image) &&
-        hasInlineImageData(image)
-      )
-    ) {
-      removeManagedImage(image);
-      return;
-    }
-    if (sourceScope && sourceScope !== (targetScopeId ?? "") && !migratable) {
-      removeManagedImage(image);
-      return;
-    }
-    if (!migratable) image.removeAttribute("src");
-  });
-  parsed
-    .querySelectorAll('span[data-document-reference][data-ref-kind="note"]')
-    .forEach((reference) => {
-      if (
-        !targetScopeId ||
-        reference.getAttribute("data-fpl-source-scope") !== targetScopeId
-      )
-        reference.replaceWith(
-          document.createTextNode(reference.textContent || "文档引用"),
-        );
-    });
-  parsed
-    .querySelectorAll<HTMLElement>(
-      'div[data-document-card][data-navigation-kind="note"]',
-    )
-    .forEach((node) => {
-      if (!targetScopeId || node.dataset.fplSourceScope !== targetScopeId)
-        node.removeAttribute("data-navigation-noteid");
-    });
-  parsed
-    .querySelectorAll<HTMLElement>("div[data-document-directory]")
-    .forEach((node) => {
-      if (!targetScopeId || node.dataset.fplSourceScope !== targetScopeId)
-        node.removeAttribute("data-navigation-parentid");
-    });
-  parsed.querySelectorAll("*").forEach((node) =>
-    Array.from(node.attributes).forEach((attribute) => {
-      const name = attribute.name.toLowerCase();
-      const allowedImageAttrs = new Set([
-        "data-asset-id",
-        "data-caption",
-        "data-fpl-source-scope",
-        "alt",
-        "title",
-        "width",
-        "height",
-        ...(options.preserveMigratableImages ? ["src"] : []),
-      ]);
-      const allowedFigureAttrs = new Set([
-        "data-thought-image",
-        "data-fpl-source-scope",
-        "data-align",
-        "data-crop-left",
-        "data-crop-top",
-        "data-crop-width",
-        "data-crop-height",
-      ]);
-      const allowed =
-        (node.matches("aside[data-callout],div[data-callout]") &&
-          (name === "data-callout" || name === "data-callout-title")) ||
-        (node.matches("div[data-card-grid]") && name === "data-card-grid") ||
-        (node.matches("div[data-document-card],div[data-document-directory]") &&
-          (name === "data-document-card" ||
-            name === "data-document-directory" ||
-            name === "data-fpl-source-scope" ||
-            [
-              "kind",
-              "noteid",
-              "libraryid",
-              "documentid",
-              "style",
-              "eyebrow",
-              "parentid",
-            ].some((key) => name === `data-navigation-${key}`))) ||
-        (node.matches("span[data-document-reference]") &&
-          (name === "data-document-reference" ||
-            [
-              "kind",
-              "noteid",
-              "libraryid",
-              "documentid",
-              "label",
-              "customlabel",
-            ].some((key) => name === `data-ref-${key}`))) ||
-        (node.tagName === "IMG" && allowedImageAttrs.has(name)) ||
-        (node.matches("figure[data-thought-image]") &&
-          allowedFigureAttrs.has(name)) ||
-        (node.matches("pre[data-fpl-canvas]") &&
-          (name === "data-fpl-canvas" ||
-            name === "data-fpl-source-scope" ||
-            (options.preserveMigratableImages &&
-              name === "data-fpl-canvas-assets")));
-      if (name.startsWith("on") || (name.startsWith("data-") && !allowed))
-        node.removeAttribute(attribute.name);
-    }),
-  );
-  parsed.querySelectorAll("figure[data-thought-image]").forEach((figure) => {
-    const image = figure.querySelector("img");
-    const keepInline =
-      options.preserveMigratableImages &&
-      image &&
-      hasInlineImageData(image) &&
-      !image.getAttribute("data-asset-id");
-    if (!figure.querySelector("img[data-asset-id]") && !keepInline)
-      figure.remove();
-  });
-  return parsed.body.innerHTML;
-}
-
-export function htmlNeedsManagedMigration(
-  html: string,
-  targetScopeId?: string,
-) {
-  const parsed = new DOMParser().parseFromString(html, "text/html");
-  if (
-    [...parsed.querySelectorAll("pre[data-fpl-canvas]")].some((canvas) => {
-      try {
-        return readCanvasHTML(canvas, targetScopeId).needsMigration;
-      } catch {
-        // Route malformed or incomplete scenes through the explicit error path.
-        return true;
-      }
-    })
-  )
-    return true;
-  return [...parsed.querySelectorAll("img")].some((image) => {
-    const assetId = image.getAttribute("data-asset-id");
-    if (assetId) return scopeDiffers(image, targetScopeId);
-    return inThoughtFigure(image) && hasInlineImageData(image);
-  });
-}
-
-function hasUnrecoverableManagedImage(html: string, targetScopeId?: string) {
-  const parsed = new DOMParser().parseFromString(html, "text/html");
-  return [...parsed.querySelectorAll("img")].some((image) => {
-    const assetId = image.getAttribute("data-asset-id");
-    if (assetId)
-      return scopeDiffers(image, targetScopeId) && !hasInlineImageData(image);
-    return inThoughtFigure(image) && !hasInlineImageData(image);
-  });
-}
-
-function isPayload(value: unknown): value is ThoughtClipboardPayload {
-  if (!value || typeof value !== "object") return false;
-  const payload = value as Partial<ThoughtClipboardPayload>;
-  return (
-    payload.version === THOUGHT_CLIPBOARD_VERSION &&
-    !!payload.fragment &&
-    payload.fragment.type === "doc" &&
-    Array.isArray(payload.fragment.content) &&
-    !!payload.assets &&
-    typeof payload.assets === "object"
-  );
-}
-
-function parsePayloadText(raw: string) {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    throw new ThoughtClipboardFormatError(
-      "剪贴板数据损坏，请重新复制或使用导出导入。",
-    );
-  }
-  if (!isPayload(parsed))
-    throw new ThoughtClipboardFormatError(
-      "剪贴板格式不受支持，请重新复制或使用导出导入。",
-    );
-  return parsed;
-}
-
-function rewriteAssetIds(
-  content: JSONContent[],
-  replacements: Record<string, string>,
-): JSONContent[] {
-  return content.map((node) => ({
-    ...node,
-    attrs:
-      node.type === "image" && typeof node.attrs?.assetId === "string"
-        ? {
-            ...node.attrs,
-            assetId: replacements[node.attrs.assetId] ?? node.attrs.assetId,
-          }
-        : node.type === "canvas"
-          ? {
-              scene: mapCanvasAssets(
-                parseCanvasScene(node.attrs?.scene),
-                (id) => replacements[id] ?? id,
-              ),
-            }
-          : node.attrs,
-    content: node.content
-      ? rewriteAssetIds(node.content, replacements)
-      : node.content,
-  }));
-}
-
-function validateImageAssets(
-  content: JSONContent[],
-  assets: Record<string, ClipboardAsset>,
-) {
-  let totalBytes = 0;
-  for (const assetId of uniqueImageIds(content)) {
-    const asset = assets[assetId];
-    if (
-      !asset ||
-      typeof asset.data !== "string" ||
-      typeof asset.mimeType !== "string"
-    )
-      throw new Error("剪贴板中的图片数据无效，请重新复制或使用导出导入。");
-    let bytes: Uint8Array;
-    try {
-      bytes = base64ToBytes(asset.data);
-    } catch {
-      throw new Error("剪贴板中的图片数据无效，请重新复制或使用导出导入。");
-    }
-    totalBytes += bytes.byteLength;
-    if (totalBytes > THOUGHT_CLIPBOARD_MAX_BYTES)
-      throw new Error("剪贴板中的图片过大，请重新复制或使用导出导入。");
-  }
 }
 
 export async function readThoughtClipboardPayload() {

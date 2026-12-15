@@ -1,3 +1,5 @@
+import { htmlNeedsManagedMigration, sanitizeThoughtPastedHTML } from "./clipboardHtml";
+import { ThoughtClipboardFormatError } from "./clipboardModel";
 import { ProductFilePicker } from "@shared/ui/LibraryAttachmentPicker";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { Search, TextSearch, Link2 } from "lucide-react";
@@ -29,13 +31,10 @@ import type { DocumentChrome } from "./document-layout/useDocumentChrome";
 import type { InsertCallbacks } from "./blockCommands";
 import {
   clearSessionThoughtClipboard,
-  htmlNeedsManagedMigration,
   insertThoughtClipboardPayload,
   pasteThoughtHTML,
   peekSessionThoughtClipboard,
   readThoughtClipboardPayload,
-  sanitizeThoughtPastedHTML,
-  ThoughtClipboardFormatError,
   writeThoughtClipboard,
 } from "./clipboard";
 import "./attachments.css";
